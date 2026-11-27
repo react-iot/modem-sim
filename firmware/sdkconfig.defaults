@@ -1,0 +1,13 @@
+CONFIG_IDF_TARGET="esp32s3"
+
+# PPP server on the modem UART
+CONFIG_LWIP_PPP_SUPPORT=y
+CONFIG_LWIP_PPP_SERVER_SUPPORT=y
+# Header compression does not work together with NAPT
+CONFIG_LWIP_PPP_VJ_HEADER_COMPRESSION=n
+
+# Route host traffic to WiFi with address translation
+CONFIG_LWIP_IP_FORWARD=y
+CONFIG_LWIP_IPV4_NAPT=y
+
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modem simulator</title>
+<style>
+  body { font: 15px system-ui, sans-serif; margin: 16px; max-width: 760px; color: #1c1c1c; background: #fafafa; }
+  h1 { font-size: 20px; } h2 { font-size: 15px; margin: 20px 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+  label { display: block; font-size: 12px; color: #555; }
+  select, input, button { width: 100%; box-sizing: border-box; padding: 6px; font: inherit; }
+  button { cursor: pointer; }
+  .state { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { padding: 3px 9px; border-radius: 12px; background: #ddd; font-size: 13px; }
+  .ok { background: #bfe5c4; } .bad { background: #f3c0c0; }
+  pre { background: #eee; padding: 8px; overflow-x: auto; font-size: 12px; }
+  #err { color: #b00020; min-height: 1.2em; }
+</style>
+</head>
+<body>
+<h1>Modem simulator</h1>
+<div class="state" id="state"></div>
+<div id="err"></div>
+
+<h2>SIM and network</h2>
+<div class="grid">
+  <div><label>Profile (restarts the modem)</label><select data-k="profile"><option>bg96<option>ec25<option>generic</select></div>
+  <div><label>SIM</label><select data-k="sim"><option>ready<option>absent<option>pin<option>puk<option>failure</select></div>
+  <div><label>Network</label><select data-k="net"><option>home<option>roaming<option>denied<option>none</select></div>
+  <div><label>RSSI (dBm)</label><input data-k="rssi" type="number" min="-140" max="-30"></div>
+  <div><label>RSRP (dBm)</label><input data-k="rsrp" type="number" min="-140" max="-44"></div>
+  <div><label>Operator name</label><input data-k="oper"></div>
+  <div><label>Necessary APN (empty = all)</label><input data-k="apn_required"></div>
+</div>
+
+<h2>Faults</h2>
+<div class="grid">
+  <div><label>Reply delay (ms)</label><input data-k="delay_ms" type="number" min="0"></div>
+  <div><label>No output (hang)</label><select data-k="mute"><option value="false">off<option value="true">on</select></div>
+  <div><label>Dial fails</label><select data-k="dial_fail"><option value="false">off<option value="true">on</select></div>
+  <div><label>Packet loss to host (%)</label><input data-k="loss_pct" data-g="link" type="number" min="0" max="100"></div>
+  <div><label>Latency to host (ms)</label><input data-k="latency_ms" data-g="link" type="number" min="0"></div>
+  <div><label>Boot time (ms)</label><input data-k="boot_ms" type="number" min="0"></div>
+  <div><label>Search time (ms)</label><input data-k="search_ms" type="number" min="0"></div>
+</div>
+
+<h2>Actions</h2>
+<div class="grid">
+  <button data-a="reset">Reset modem</button>
+  <button data-a="drop">Drop data session</button>
+  <button data-a="power_off">Power off</button>
+  <button data-a="defaults">Default scenario</button>
+</div>
+
+<h2>Status</h2>
+<pre id="raw"></pre>
+<script>
+const $ = (s) => document.querySelector(s);
+const fields = [...document.querySelectorAll('[data-k]')];
+function pill(text, cls) { return `<span class="pill ${cls || ''}">${text}</span>`; }
+function show(s) {
+  const m = s.modem, l = s.link;
+  $('#state').innerHTML = [
+    pill(m.profile), pill(m.powered ? (m.booted ? 'booted' : 'booting') : 'off', m.booted ? 'ok' : 'bad'),
+    pill('reg ' + m.reg, m.registered ? 'ok' : 'bad'), pill('CSQ ' + m.csq),
+    pill(m.data_mode ? 'data mode' : 'command mode', m.data_mode ? 'ok' : ''),
+    pill('APN ' + (m.apn || '-')), pill('commands ' + m.cmd_count), pill('dials ' + m.dial_count),
+  ].join('');
+  for (const f of fields) {
+    if (document.activeElement === f) continue;
+    const v = (f.dataset.g === 'link' ? l : m)[f.dataset.k];
+    if (v !== undefined) f.value = String(v);
+  }
+  $('#raw').textContent = JSON.stringify(s, null, 1);
+}
+async function call(path, opts) {
+  try {
+    const r = await fetch(path, opts);
+    if (!r.ok) throw new Error(await r.text());
+    show(await r.json());
+    $('#err').textContent = '';
+  } catch (e) { $('#err').textContent = e.message; }
+}
+function set(k, v) { call('/api/set?' + encodeURIComponent(k) + '=' + encodeURIComponent(v), { method: 'POST' }); }
+for (const f of fields) f.addEventListener('change', () => set(f.dataset.k, f.value));
+for (const b of document.querySelectorAll('[data-a]')) b.addEventListener('click', () => set('action', b.dataset.a));
+call('/api/status');
+setInterval(() => call('/api/status'), 1500);
+</script>
+</body>
+</html>

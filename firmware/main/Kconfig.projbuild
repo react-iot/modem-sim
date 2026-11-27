@@ -1,0 +1,67 @@
+menu "Modem simulator"
+
+    config MSIM_WIFI_SSID
+        string "WiFi SSID"
+        default "bench"
+
+    config MSIM_WIFI_PASSWORD
+        string "WiFi password"
+        default ""
+
+    choice MSIM_PROFILE
+        prompt "Module profile at start"
+        default MSIM_PROFILE_BG96
+        config MSIM_PROFILE_BG96
+            bool "Quectel BG96"
+        config MSIM_PROFILE_EC25
+            bool "Quectel EC25"
+        config MSIM_PROFILE_GENERIC
+            bool "Generic 3GPP modem"
+    endchoice
+
+    config MSIM_PROFILE_NAME
+        string
+        default "bg96" if MSIM_PROFILE_BG96
+        default "ec25" if MSIM_PROFILE_EC25
+        default "generic" if MSIM_PROFILE_GENERIC
+
+    menu "Modem UART (to the host under test)"
+        config MSIM_UART_NUM
+            int "UART port number"
+            default 1
+        config MSIM_UART_BAUD
+            int "Bit rate"
+            default 115200
+        config MSIM_UART_TX_GPIO
+            int "TXD output (to host RXD)"
+            default 17
+        config MSIM_UART_RX_GPIO
+            int "RXD input (from host TXD)"
+            default 18
+        config MSIM_UART_RTS_GPIO
+            int "RTS output, -1 = not used"
+            default -1
+        config MSIM_UART_CTS_GPIO
+            int "CTS input, -1 = not used"
+            default -1
+    endmenu
+
+    menu "Slot signals (-1 = not used)"
+        config MSIM_POWER_N_GPIO
+            int "RESET# / PERST# / FULL_CARD_POWER_OFF# input (low = modem off)"
+            default 4
+        config MSIM_W_DISABLE_N_GPIO
+            int "W_DISABLE# input (low = radio off)"
+            default 5
+        config MSIM_DTR_N_GPIO
+            int "DTR input (low = asserted)"
+            default 6
+        config MSIM_RI_N_GPIO
+            int "RI output (low pulse on each unsolicited result code)"
+            default 7
+        config MSIM_LED_WWAN_N_GPIO
+            int "LED_WWAN# output (open drain, low = registered)"
+            default 15
+    endmenu
+
+endmenu
