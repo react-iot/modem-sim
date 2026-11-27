@@ -11,7 +11,7 @@ Make two cards from one schematic. Some parts are only on the M.2 card.
 | Item | mPCIe card | M.2 card |
 |---|---|---|
 | Form factor | Full-size Mini PCIe, 30.0 x 50.95 mm | M.2 3042, Key B, 30 x 42 mm |
-| PCB thickness | 1.0 mm | 0.8 mm |
+| PCB thickness | 1.0 mm (Mini Card spec rev 1.2: "The PCB for this application is expected to be 1.0 mm thick") | 0.8 mm |
 | Host data interface | UART (Quectel pins) and USB 2.0 | USB 2.0 only |
 | Firmware today | Works with UART | Needs the phase 2 USB firmware |
 | Signal levels | 3.3 V | 3.3 V and 1.8 V (level buffers are necessary) |
@@ -140,10 +140,12 @@ Layout rules:
 
 - The module lies sideways with the antenna at the right long edge, so the
   screws and the socket latch at the far end stay out of its keepout. Keep
-  copper out of the antenna area on all layers. Espressif's keepout (antenna
-  end plus 15 mm along the edge on each side) is 45.4 mm long. The space between
-  the right screw hole and the right fingers is 44.2 mm, so the keepout reaches
-  1.2 mm over the right screw hole (accepted DRC error).
+  copper out of the antenna area on all layers. Espressif's keepout is the
+  antenna end plus 15 mm along the edge on each side (45.4 mm in all).
+- On this board the U1 keepout and courtyard are trimmed by 1.5 mm at each
+  end (local edit of U1 on the board): at the finger end so that slot pin 52
+  (3.3 V) can be routed, at the far end to clear the right screw hole. Copper
+  at the two ends can be about 13.5 mm from the antenna instead of 15 mm.
 - The USB-C debug connector is on the left long edge.
 - Put the USB-C connector where a cable does not touch the host board. The
   position is a layout decision: the end of the card has the antenna and the

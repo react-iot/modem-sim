@@ -16,7 +16,7 @@ KiCad files (KiCad 10; the generator can also use KiCad 9 in Docker) for the mod
 |---|---|
 | mPCIe schematic | Complete. KiCad ERC: 0 errors, 0 warnings. Not reviewed by a person. |
 | mPCIe card edge footprint | Generated. Not yet compared with the specification drawing. |
-| mPCIe PCB layout | Placed (first placement from `gen/gen_pcb.py`, then edited by hand: edit in KiCad from now on). Not routed. Module sideways, antenna at the right edge. One accepted DRC error: the keepout reaches over the right screw hole. |
+| mPCIe PCB layout | Placed (first placement from `gen/gen_pcb.py`, then edited by hand: edit in KiCad from now on). Not routed. Module sideways, antenna at the right edge. U1 keepout trimmed 1.5 mm at each end (see docs/hardware.md). |
 | M.2 card | Not started |
 
 ## The schematic is generated
