@@ -16,7 +16,7 @@ makes each of these conditions available in less than one second.
 |---|---|---|
 | 1 | AT engine, UART, PPP server, NAPT, fault injection, web page, REST API. ESP32-S3 DevKit with jumper wires. | Code complete. Hardware test is open. |
 | 2 | USB composite device: CDC-ACM AT port + CDC-ECM/NCM network port (TinyUSB). pytest fixtures for the REST API. | Not started |
-| 3 | PCB: one core board (ESP32-S3 module) and two adapters (mPCIe, M.2 Key B 3042). | Not started |
+| 3 | PCB: an mPCIe card and an M.2 Key B 3042 card from one schematic, made by JLCPCB. See `hardware.md`. | Design input and BOM written |
 | 4 | QMI and MBIM for Linux hosts with ModemManager. | Not started |
 | Optional | Programmable current load on the 3.3 V rail (real modems use peaks of about 2 A). | Idea |
 
@@ -47,27 +47,9 @@ a new transport in the firmware.
 
 A data session ends with `NO CARRIER` when the registration is lost.
 
-## Hardware notes for phase 3
+## Hardware
 
-Do a check of these pin numbers against the PCI-SIG specifications and the
-Quectel hardware design guide before the PCB layout.
-
-| Item | mPCIe | M.2 Key B (3042) |
-|---|---|---|
-| USB 2.0 | Pins 36, 38 | Pins 7, 9 |
-| Supply | 3.3 V | 3.3 V |
-| Reset | `PERST#` pin 22 | `RESET#` pin 67 |
-| Radio disable | `W_DISABLE#` pin 20 | `W_DISABLE1#` pin 8 |
-| Power off | Not applicable | `FULL_CARD_POWER_OFF#` pin 6 |
-| UART | Vendor pins (Quectel) | Not standard |
-| Card type | Not applicable | `CONFIG_0..3` must show a WWAN card |
-
-- The ESP32-S3 USB port is full-speed (12 Mbit/s). Real modems are high-speed.
-  This is sufficient for Cat-M1, Cat-1 and most Cat-4 tests.
-- The original ESP32 has no USB host. An ESP32 gateway uses the UART pins of
-  the Quectel mPCIe cards. Thus UART + PPP is the primary mode.
-- An ESP32-S3 module is almost as wide as a 30 mm card. The antenna must
-  extend past the card outline.
+See [`hardware.md`](hardware.md).
 
 ## Open items
 

@@ -1,0 +1,13 @@
+# Pin settings for the M.2 Key B card, revision A (see docs/hardware.md).
+# The M.2 slot has no UART. The UART pins go to the test header only.
+# Build: idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.board-m2" build
+CONFIG_MSIM_UART_TX_GPIO=17
+CONFIG_MSIM_UART_RX_GPIO=18
+CONFIG_MSIM_UART_RTS_GPIO=-1
+CONFIG_MSIM_UART_CTS_GPIO=-1
+CONFIG_MSIM_POWER_N_GPIO=4
+CONFIG_MSIM_RESET_N_GPIO=10
+CONFIG_MSIM_W_DISABLE_N_GPIO=5
+CONFIG_MSIM_DTR_N_GPIO=-1
+CONFIG_MSIM_RI_N_GPIO=-1
+CONFIG_MSIM_LED_WWAN_N_GPIO=15

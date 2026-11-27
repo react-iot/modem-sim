@@ -48,8 +48,11 @@ menu "Modem simulator"
 
     menu "Slot signals (-1 = not used)"
         config MSIM_POWER_N_GPIO
-            int "RESET# / PERST# / FULL_CARD_POWER_OFF# input (low = modem off)"
+            int "PERST# (mPCIe) or FULL_CARD_POWER_OFF# (M.2) input (low = modem off)"
             default 4
+        config MSIM_RESET_N_GPIO
+            int "RESET# (M.2) input (low = modem off)"
+            default -1
         config MSIM_W_DISABLE_N_GPIO
             int "W_DISABLE# input (low = radio off)"
             default 5

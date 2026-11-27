@@ -43,6 +43,7 @@ static bool high(int pin)
 void board_init(void)
 {
     input_init(CONFIG_MSIM_POWER_N_GPIO);
+    input_init(CONFIG_MSIM_RESET_N_GPIO);
     input_init(CONFIG_MSIM_W_DISABLE_N_GPIO);
     input_init(CONFIG_MSIM_DTR_N_GPIO);
     output_init(CONFIG_MSIM_RI_N_GPIO, GPIO_MODE_OUTPUT);
@@ -60,7 +61,7 @@ void board_ring(uint32_t now)
 
 void board_poll(uint32_t now)
 {
-    bool power = high(CONFIG_MSIM_POWER_N_GPIO);
+    bool power = high(CONFIG_MSIM_POWER_N_GPIO) && high(CONFIG_MSIM_RESET_N_GPIO);
     if (power != s_power) {
         s_power = power;
         if (power) {
@@ -84,7 +85,8 @@ void board_poll(uint32_t now)
 
 int board_status_json(char *buf, size_t size)
 {
-    return snprintf(buf, size, "{\"power_n\":%d,\"w_disable_n\":%d,\"dtr_n\":%d}",
-                    high(CONFIG_MSIM_POWER_N_GPIO), high(CONFIG_MSIM_W_DISABLE_N_GPIO),
+    return snprintf(buf, size, "{\"power_n\":%d,\"reset_n\":%d,\"w_disable_n\":%d,\"dtr_n\":%d}",
+                    high(CONFIG_MSIM_POWER_N_GPIO), high(CONFIG_MSIM_RESET_N_GPIO),
+                    high(CONFIG_MSIM_W_DISABLE_N_GPIO),
                     high(CONFIG_MSIM_DTR_N_GPIO));
 }

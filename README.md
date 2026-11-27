@@ -24,7 +24,7 @@ and the faults from a web page or a REST API.
 | AT command engine (`core/`) | Complete for phase 1. 160 unit test checks pass on Linux. |
 | ESP32-S3 firmware (`firmware/`) | Compiles with ESP-IDF v5.5. **Not yet tested on hardware.** |
 | USB composite device (serial + network) | Phase 2, not started |
-| mPCIe and M.2 adapter boards | Phase 3, not started |
+| mPCIe and M.2 cards | Design input and BOM are written (`docs/hardware.md`). Schematic and layout are not started. |
 | QMI / MBIM | Phase 4, not started |
 
 ## Repository layout
@@ -35,7 +35,8 @@ and the faults from a web page or a REST API.
 | `test/` | Unit tests of the core. |
 | `tools/ptysim.c` | Runs the core on a Linux pseudo-terminal. |
 | `firmware/` | ESP-IDF project: UART, PPP server, NAPT, slot signals, HTTP control. |
-| `docs/` | Specification and hardware notes. |
+| `docs/` | Specification ([`spec.md`](docs/spec.md)) and hardware design ([`hardware.md`](docs/hardware.md)). |
+| `hardware/` | JLCPCB bill of materials. |
 
 ## Quick start with no hardware
 
@@ -68,7 +69,7 @@ All signals are 3.3 V logic. Connect the grounds. Change the pins in
 |---|---|---|---|
 | GPIO17 | out | Host RXD | AT replies and PPP data |
 | GPIO18 | in | Host TXD | AT commands and PPP data |
-| GPIO4 | in, pull-up | `RESET#` / `PERST#` / `FULL_CARD_POWER_OFF#` | Low = modem off. Release = boot. |
+| GPIO4 | in, pull-up | `PERST#` / `FULL_CARD_POWER_OFF#` | Low = modem off. Release = boot. A second input for M.2 `RESET#` is optional. |
 | GPIO5 | in, pull-up | `W_DISABLE#` | Low = radio off |
 | GPIO6 | in, pull-up | `DTR` | Change from low to high ends the data session (`AT&D2`) |
 | GPIO7 | out | `RI` | 120 ms low pulse for each unsolicited result code |
