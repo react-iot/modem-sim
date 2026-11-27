@@ -4,3 +4,10 @@ firmware/sdkconfig
 firmware/sdkconfig.old
 firmware/managed_components/
 firmware/dependencies.lock
+
+# KiCad
+*-backups/
+*.kicad_prl
+*.lck
+fp-info-cache
+__pycache__/

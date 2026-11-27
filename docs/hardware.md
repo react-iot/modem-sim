@@ -1,7 +1,7 @@
 # Hardware design, revision A (draft)
 
-This document is the input for schematic capture. It is not a schematic and
-not a layout. The part numbers and the connector pins were checked against the
+This document describes the design. The KiCad schematic of the mPCIe card is
+in `hardware/mpcie/`. The PCB layout is not started. The part numbers and the connector pins were checked against the
 sources in the last section on 2026-11-27.
 
 ## Boards
@@ -131,27 +131,38 @@ Layout rules:
 
 ## Bill of materials
 
-The file [`hardware/bom-jlcpcb.csv`](../hardware/bom-jlcpcb.csv) has the
-columns that JLCPCB uses (Comment, Designator, Footprint, LCSC Part #) and
-three more columns for the card variant, the part type and notes. The
-designators are provisional until the schematic is complete.
+The BOM of the mPCIe card comes from the schematic:
+[`hardware/mpcie/out/bom-jlcpcb.csv`](../hardware/mpcie/out/bom-jlcpcb.csv).
+It has the columns that JLCPCB uses (Comment, Designator, Footprint,
+LCSC Part #).
 
-| Group | Parts |
-|---|---|
-| Module | U1 ESP32-S3-MINI-1-N8 (C2913206) |
-| Debug port | J2 USB-C (C165948), U2 CH340C (C84681), U5 USBLC6-2SC6 (C7519), Q2, Q3 SS8050 (C2150), SW1, SW2 (C318884) |
-| Power | U3 TLV75733P (C485517), Q1 AO3401A (C15127), D1 B5819W (C8598) |
-| Slot interface | U4 USBLC6-2SC6 (C7519); M.2 only: U6, U7, U8 SN74LV1T34 (C100024) |
-| Indicators | LED1 red (C2286), LED2 green (C72043) |
-| Passive parts | 0402 resistors and capacitors, 0603 and 0805 bulk capacitors (all Basic) |
+| Group | Parts | JLCPCB type |
+|---|---|---|
+| Module | U1 ESP32-S3-MINI-1-N8 (C2913206) | Extended |
+| Debug port | J2 USB-C (C165948), U2 CH340C (C84681), U5 USBLC6-2SC6 (C7519) | Extended |
+| Debug port | Q2, Q3 SS8050 (C2150), SW1, SW2 (C318884) | Basic |
+| Power | U3 TLV75733P (C485517) | Extended |
+| Power | Q1 AO3401A (C15127), D1 B5819W (C8598) | Basic |
+| Slot interface | U4 USBLC6-2SC6 (C7519) | Extended |
+| Indicators | LED1 red (C2286) Basic, LED2 green (C72043) Extended | - |
+| Passive parts | 0402 resistors and capacitors, 0603 and 0805 capacitors | Basic |
+
+The M.2 card adds three SN74LV1T34DBVR buffers (C100024, Extended), three
+100 nF capacitors and one 100k resistor.
 
 Stock was not confirmed for: CH340C, USBLC6-2SC6, TLV75733P, B5819W, the
-green LED, the 10 uF 0402 and the 10k resistor. Do a check when you upload the
-BOM.
+green LED and the 10k resistor. Do a check when you upload the BOM.
+
+## KiCad files
+
+See [`hardware/README.md`](../hardware/README.md).
 
 ## Sources
 
 - Quectel EC25 Mini PCIe Hardware Design V2.3 (pins, levels, current).
+- Mini PCIe card edge dimensions: the `mpcie-full-card` footprint of the public
+  FT4232-mpcie KiCad project, and the KiCad footprint
+  `Connector_PCBEdge:BUS_PCI_Express_Mini`.
 - Quectel BG95-M3 Mini PCIe Hardware Design V1.1. Its pins are the same as the
   EC25 for all signals in this document. The BG96 Mini PCIe document was not
   available: do a check before you order boards.

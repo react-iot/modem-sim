@@ -24,7 +24,8 @@ and the faults from a web page or a REST API.
 | AT command engine (`core/`) | Complete for phase 1. 160 unit test checks pass on Linux. |
 | ESP32-S3 firmware (`firmware/`) | Compiles with ESP-IDF v5.5. **Not yet tested on hardware.** |
 | USB composite device (serial + network) | Phase 2, not started |
-| mPCIe and M.2 cards | Design input and BOM are written (`docs/hardware.md`). Schematic and layout are not started. |
+| mPCIe card | KiCad schematic complete (ERC clean), BOM generated. PCB layout not started. |
+| M.2 card | Design described in `docs/hardware.md`. Schematic not started. |
 | QMI / MBIM | Phase 4, not started |
 
 ## Repository layout
@@ -36,7 +37,7 @@ and the faults from a web page or a REST API.
 | `tools/ptysim.c` | Runs the core on a Linux pseudo-terminal. |
 | `firmware/` | ESP-IDF project: UART, PPP server, NAPT, slot signals, HTTP control. |
 | `docs/` | Specification ([`spec.md`](docs/spec.md)) and hardware design ([`hardware.md`](docs/hardware.md)). |
-| `hardware/` | JLCPCB bill of materials. |
+| `hardware/` | KiCad 9 project of the mPCIe card, JLCPCB BOM, generator scripts. See [`hardware/README.md`](hardware/README.md). |
 
 ## Quick start with no hardware
 
