@@ -20,6 +20,7 @@ esp_err_t link_init(void);
  * maximum of timeout_ms. Call with the lock released. */
 void link_poll(uint32_t timeout_ms);
 void link_write(const uint8_t *data, size_t len);
+void link_set_baud(uint32_t baud);
 void link_ppp_start(void);
 void link_ppp_stop(void);
 bool link_ppp_active(void);

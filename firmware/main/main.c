@@ -25,6 +25,7 @@ uint32_t msim_now(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 static void io_write(void *ctx, const uint8_t *data, size_t len) { link_write(data, len); }
 static void io_data_enter(void *ctx) { link_ppp_start(); }
 static void io_data_exit(void *ctx) { link_ppp_stop(); }
+static void io_set_baud(void *ctx, uint32_t baud) { link_set_baud(baud); }
 static void io_ring(void *ctx) { board_ring(msim_now()); }
 
 static void wifi_event(void *arg, esp_event_base_t base, int32_t id, void *data)
@@ -84,10 +85,12 @@ void app_main(void)
         .write = io_write,
         .data_enter = io_data_enter,
         .data_exit = io_data_exit,
+        .set_baud = io_set_baud,
         .ring = io_ring,
     };
     msim_lock();
     ms_init(&g_modem, profile ? profile : &ms_profile_generic, &io, msim_now());
+    g_modem.cfg.baud = g_modem.baud = CONFIG_MSIM_UART_BAUD;
     msim_unlock();
 
     wifi_start();

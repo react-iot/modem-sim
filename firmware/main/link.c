@@ -14,6 +14,9 @@
 #include "esp_netif_net_stack.h"
 #include "esp_netif_ppp.h"
 #include "esp_random.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "lwip/ip4_addr.h"
 #include "lwip/netif.h"
 #include "lwip/pbuf.h"
@@ -33,9 +36,15 @@ static struct netif *s_ppp_lwip;
 static volatile bool s_ppp_active;
 static uint32_t s_sessions;
 
-/* Impairments for packets that go to the host. */
+/* Impairments. Loss and latency apply to packets that go to the host.
+ * The rate limits apply to the two directions. 0 = no limit. */
 static volatile uint32_t s_loss_pct;
 static volatile uint32_t s_latency_ms;
+static volatile uint32_t s_rate_down_kbps;
+static volatile uint32_t s_rate_up_kbps;
+static int64_t s_down_free_us; /* time when the downlink is free again */
+static int64_t s_up_free_us;
+static const char *s_speed = "unlimited";
 static netif_output_fn s_orig_output;
 static int s_delayed;
 static uint32_t s_dropped;
@@ -58,6 +67,21 @@ static err_t impaired_output(struct netif *nif, struct pbuf *p, const ip4_addr_t
     if (loss > 0 && (esp_random() % 100) < loss) {
         s_dropped++;
         return ERR_OK;
+    }
+    uint32_t rate = s_rate_down_kbps;
+    if (rate > 0) {
+        /* Shape the traffic: each packet occupies the link for its bit time. */
+        int64_t now = esp_timer_get_time();
+        if (s_down_free_us < now) {
+            s_down_free_us = now;
+        }
+        int64_t wait_ms = (s_down_free_us - now) / 1000;
+        if (wait_ms > 1000) {
+            s_dropped++; /* the queue of the simulated network is full */
+            return ERR_OK;
+        }
+        s_down_free_us += (int64_t)p->tot_len * 8000 / rate;
+        latency += (uint32_t)wait_ms;
     }
     if (latency == 0) {
         return s_orig_output(nif, p, addr);
@@ -169,12 +193,41 @@ void link_write(const uint8_t *data, size_t len)
     uart_write_bytes(UART_PORT, data, len);
 }
 
+void link_set_baud(uint32_t baud)
+{
+    uart_wait_tx_done(UART_PORT, pdMS_TO_TICKS(500));
+    uart_set_baudrate(UART_PORT, baud);
+    ESP_LOGI(TAG, "UART bit rate: %u", (unsigned)baud);
+}
+
 void link_poll(uint32_t timeout_ms)
 {
     static uint8_t buf[1024];
-    int n = uart_read_bytes(UART_PORT, buf, sizeof(buf), pdMS_TO_TICKS(timeout_ms));
+    size_t max = sizeof(buf);
+    uint32_t rate = s_rate_up_kbps;
+    if (rate > 0 && s_ppp_active) {
+        /* Uplink limit: read from the UART only as fast as the limit permits.
+         * With RTS/CTS the host stops. With no flow control the UART buffer
+         * becomes full and bytes are lost, which the host sees as packet loss. */
+        int64_t wait_us = s_up_free_us - esp_timer_get_time();
+        if (wait_us > 0) {
+            int64_t max_us = (int64_t)timeout_ms * 1000;
+            vTaskDelay(pdMS_TO_TICKS((wait_us < max_us ? wait_us : max_us) / 1000) + 1);
+            return;
+        }
+        max = rate * 1000 / 8 / 50; /* bytes in 20 ms */
+        max = max < 64 ? 64 : (max > sizeof(buf) ? sizeof(buf) : max);
+    }
+    int n = uart_read_bytes(UART_PORT, buf, max, pdMS_TO_TICKS(timeout_ms));
     if (n <= 0) {
         return;
+    }
+    if (rate > 0 && s_ppp_active) {
+        int64_t now = esp_timer_get_time();
+        if (s_up_free_us < now) {
+            s_up_free_us = now;
+        }
+        s_up_free_us += (int64_t)n * 8000 / rate;
     }
     msim_lock();
     uint32_t now = msim_now();
@@ -237,8 +290,30 @@ esp_err_t link_init(void)
 
 /* ---------------------------------------------------------------- control */
 
+static const struct {
+    const char *name;
+    uint32_t down_kbps;
+    uint32_t up_kbps;
+} speeds[] = {
+    {"unlimited", 0, 0},
+    {"nbiot", 26, 62},     /* LTE Cat-NB1 */
+    {"catm1", 300, 375},   /* LTE Cat-M1, half duplex */
+    {"cat1", 10000, 5000}, /* LTE Cat-1 */
+};
+
 bool link_set(const char *key, const char *value)
 {
+    if (strcmp(key, "speed") == 0) {
+        for (size_t i = 0; i < sizeof(speeds) / sizeof(speeds[0]); i++) {
+            if (strcmp(value, speeds[i].name) == 0) {
+                s_rate_down_kbps = speeds[i].down_kbps;
+                s_rate_up_kbps = speeds[i].up_kbps;
+                s_speed = speeds[i].name;
+                return true;
+            }
+        }
+        return false;
+    }
     char *end;
     unsigned long v = strtoul(value, &end, 10);
     if (*value == '\0' || *end != '\0') {
@@ -248,6 +323,12 @@ bool link_set(const char *key, const char *value)
         s_loss_pct = v;
     } else if (strcmp(key, "latency_ms") == 0 && v <= 10000) {
         s_latency_ms = v;
+    } else if (strcmp(key, "rate_down_kbps") == 0 && v <= 100000) {
+        s_rate_down_kbps = v;
+        s_speed = "custom";
+    } else if (strcmp(key, "rate_up_kbps") == 0 && v <= 100000) {
+        s_rate_up_kbps = v;
+        s_speed = "custom";
     } else {
         return false;
     }
@@ -257,7 +338,9 @@ bool link_set(const char *key, const char *value)
 int link_status_json(char *buf, size_t size)
 {
     return snprintf(buf, size,
-                    "{\"ppp\":%s,\"sessions\":%u,\"loss_pct\":%u,\"latency_ms\":%u,\"dropped\":%u}",
-                    s_ppp_active ? "true" : "false", (unsigned)s_sessions, (unsigned)s_loss_pct,
+                    "{\"ppp\":%s,\"sessions\":%u,\"speed\":\"%s\",\"rate_down_kbps\":%u,"
+                    "\"rate_up_kbps\":%u,\"loss_pct\":%u,\"latency_ms\":%u,\"dropped\":%u}",
+                    s_ppp_active ? "true" : "false", (unsigned)s_sessions, s_speed,
+                    (unsigned)s_rate_down_kbps, (unsigned)s_rate_up_kbps, (unsigned)s_loss_pct,
                     (unsigned)s_latency_ms, (unsigned)s_dropped);
 }

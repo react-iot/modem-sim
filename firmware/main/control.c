@@ -27,7 +27,7 @@ static esp_err_t get_index(httpd_req_t *req)
 
 static esp_err_t get_status(httpd_req_t *req)
 {
-    static char modem[1400], link[160], board[96], out[1800];
+    static char modem[1400], link[256], board[96], out[1800];
     msim_lock();
     ms_status_json(&g_modem, modem, sizeof(modem));
     link_status_json(link, sizeof(link));

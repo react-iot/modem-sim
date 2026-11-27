@@ -18,11 +18,14 @@ static void w(void *ctx, const uint8_t *d, size_t n)
         out[out_len] = '\0';
     }
 }
+static uint32_t last_baud;
+static size_t baud_at_len;
+static void sb(void *ctx, uint32_t baud) { (void)ctx; last_baud = baud; baud_at_len = out_len; }
 static void de(void *ctx) { (void)ctx; data_enter_count++; }
 static void dx(void *ctx) { (void)ctx; data_exit_count++; }
 static void rg(void *ctx) { (void)ctx; ring_count++; }
 
-static const ms_io_t io = {.write = w, .data_enter = de, .data_exit = dx, .ring = rg};
+static const ms_io_t io = {.write = w, .data_enter = de, .data_exit = dx, .ring = rg, .set_baud = sb};
 static ms_modem_t m;
 static uint32_t now;
 
@@ -382,6 +385,37 @@ static void test_faults(void)
     IS("AT\r\r\nOK\r\n");
 }
 
+static void test_baud(void)
+{
+    start(&ms_profile_bg96);
+    at("AT+IPR?");
+    IS("\r\n+IPR: 115200\r\n\r\nOK\r\n");
+    at("AT+IPR=460800");
+    IS("\r\nOK\r\n");
+    CHECK(last_baud == 460800);
+    CHECK(baud_at_len == out_len); /* the OK was written before the change */
+    at("AT+IPR?");
+    HAS("+IPR: 460800");
+    at("AT+IPR=12345");
+    HAS("+CME ERROR: 50");
+    /* a delayed reply delays the change */
+    ms_ctl_set(&m, "delay_ms", "300", now);
+    at("AT+IPR=921600");
+    CHECK(last_baud == 460800);
+    advance(400);
+    CHECK(last_baud == 921600);
+    ms_ctl_set(&m, "delay_ms", "0", now);
+    /* a reset goes back to the configured rate */
+    ms_reset(&m, now);
+    CHECK(last_baud == 115200);
+    advance(5200);
+    CHECK(ms_ctl_set(&m, "baud", "230400", now));
+    CHECK(last_baud == 230400 && m.cfg.baud == 230400);
+    CHECK(!ms_ctl_set(&m, "baud", "1234", now));
+    ms_ctl_set(&m, "action", "defaults", now);
+    CHECK(m.cfg.baud == 230400);
+}
+
 static void test_reset(void)
 {
     start(&ms_profile_bg96);
@@ -463,6 +497,7 @@ int main(void)
     test_sim();
     test_data();
     test_faults();
+    test_baud();
     test_reset();
     test_profiles();
     test_control();

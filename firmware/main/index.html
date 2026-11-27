@@ -34,6 +34,14 @@
   <div><label>Necessary APN (empty = all)</label><input data-k="apn_required"></div>
 </div>
 
+<h2>Speed</h2>
+<div class="grid">
+  <div><label>Speed profile</label><select data-k="speed" data-g="link"><option>unlimited<option>nbiot<option>catm1<option>cat1<option disabled>custom</select></div>
+  <div><label>Rate to host (kbit/s, 0 = no limit)</label><input data-k="rate_down_kbps" data-g="link" type="number" min="0"></div>
+  <div><label>Rate from host (kbit/s, 0 = no limit)</label><input data-k="rate_up_kbps" data-g="link" type="number" min="0"></div>
+  <div><label>UART bit rate</label><select data-k="baud"><option>9600<option>19200<option>38400<option>57600<option>115200<option>230400<option>460800<option>921600</select></div>
+</div>
+
 <h2>Faults</h2>
 <div class="grid">
   <div><label>Reply delay (ms)</label><input data-k="delay_ms" type="number" min="0"></div>

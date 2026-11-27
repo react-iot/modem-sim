@@ -21,7 +21,7 @@ and the faults from a web page or a REST API.
 
 | Part | Status |
 |---|---|
-| AT command engine (`core/`) | Complete for phase 1. 147 unit test checks pass on Linux. |
+| AT command engine (`core/`) | Complete for phase 1. 160 unit test checks pass on Linux. |
 | ESP32-S3 firmware (`firmware/`) | Compiles with ESP-IDF v5.5. **Not yet tested on hardware.** |
 | USB composite device (serial + network) | Phase 2, not started |
 | mPCIe and M.2 adapter boards | Phase 3, not started |
@@ -107,9 +107,26 @@ curl -s http://<address>/api/status | jq .modem.apn         # APN that the host 
 | `mute` | `true`, `false` | The modem gives no output (hang) |
 | `dial_fail` | `true`, `false` | Each dial gives `NO CARRIER` |
 | `rf_kill` | `true`, `false` | Same as `W_DISABLE#` low. The pin has priority if it is connected. |
+| `speed` | `unlimited`, `nbiot`, `catm1`, `cat1` | Data rate profile (see the table below) |
+| `rate_down_kbps`, `rate_up_kbps` | 0 to 100000 | Data rate limit to the host / from the host. 0 = no limit. |
+| `baud` | 9600 to 921600 | UART bit rate now and after each reset. `AT+IPR` also changes the bit rate, until the next reset. |
 | `loss_pct` | 0 to 100 | Packet loss, direction to the host |
 | `latency_ms` | 0 to 10000 | Packet delay, direction to the host |
 | `action` | `reset`, `power_off`, `drop`, `defaults` | `drop` ends the data session with `NO CARRIER` |
+
+### Speed profiles
+
+| `speed` | To host | From host | Necessary UART bit rate |
+|---|---|---|---|
+| `nbiot` | 26 kbit/s | 62 kbit/s | 115200 |
+| `catm1` | 300 kbit/s | 375 kbit/s | 460800 |
+| `cat1` | 10 Mbit/s | 5 Mbit/s | More than UART can do. USB is necessary (phase 2). |
+| `unlimited` | no limit | no limit | - |
+
+The UART also limits the speed: the maximum is approximately 80% of the bit
+rate (92 kbit/s at 115200). The limit from the host works best with RTS/CTS
+flow control. With no flow control, the simulator discards bytes and the host
+sees packet loss.
 
 ## AT commands
 
@@ -118,7 +135,7 @@ curl -s http://<address>/api/status | jq .modem.apn         # APN that the host 
 | Basic | `AT`, `ATE`, `ATV`, `ATQ`, `ATZ`, `AT&F`, `AT&D`, `AT&C`, `ATI`, `ATH`, `ATS`, `ATD*99#`, `ATD*99***<cid>#` |
 | Identity | `+CGMI`, `+CGMM`, `+CGMR`, `+CGSN`, `+GMI`, `+GMM`, `+GMR`, `+GSN` |
 | SIM | `+CPIN`, `+CIMI`, `+CCID`, `+ICCID`, `+CNUM` |
-| Network | `+CFUN`, `+CSQ`, `+CESQ`, `+CREG`, `+CGREG`, `+CEREG`, `+COPS`, `+CMEE` |
+| Network | `+CFUN`, `+CSQ`, `+CESQ`, `+CREG`, `+CGREG`, `+CEREG`, `+COPS`, `+CMEE`, `+IPR` |
 | Data | `+CGATT`, `+CGDCONT`, `+CGACT`, `+CGPADDR`, `+CGDATA` |
 | Quectel profiles | `+QCCID`, `+QCSQ`, `+QNWINFO`, `+QINISTAT`, `+QSIMSTAT`, `+QPOWD`, `+QCFG` (accepted) |
 

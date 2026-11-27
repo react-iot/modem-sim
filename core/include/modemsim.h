@@ -94,6 +94,7 @@ typedef struct {
     uint32_t cell_id;
     char ip[16]; /* address that AT+CGPADDR shows */
 
+    uint32_t baud;      /* UART bit rate after a reset */
     uint32_t boot_ms;   /* time from reset to "RDY" */
     uint32_t search_ms; /* time in "searching" before registration */
 
@@ -111,6 +112,9 @@ typedef struct {
     void (*data_enter)(void *ctx);
     /* The data session ended on the modem side: stop PPP. Optional. */
     void (*data_exit)(void *ctx);
+    /* Change the UART bit rate (AT+IPR or a reset). The reply to AT+IPR is
+     * already written: wait until it is sent, then change. Optional. */
+    void (*set_baud)(void *ctx, uint32_t baud);
     /* An unsolicited result code was sent: pulse RI. Optional. */
     void (*ring)(void *ctx);
     void *ctx;
@@ -161,6 +165,8 @@ typedef struct ms_modem {
     bool tx_delayed;
     uint32_t tx_deadline;
     bool pending_data_enter;
+    uint32_t baud;         /* bit rate in use */
+    uint32_t pending_baud; /* AT+IPR: change after the reply is sent */
 
     uint32_t cmd_count;
     uint32_t dial_count;

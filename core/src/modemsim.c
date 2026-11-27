@@ -90,6 +90,16 @@ static void copy_str(char *dst, size_t size, const char *src)
     snprintf(dst, size, "%s", src);
 }
 
+static void set_baud(ms_modem_t *m, uint32_t baud)
+{
+    if (m->baud != baud) {
+        m->baud = baud;
+        if (m->io.set_baud) {
+            m->io.set_baud(m->io.ctx, baud);
+        }
+    }
+}
+
 static void tx_flush(ms_modem_t *m)
 {
     if (m->tx_len > 0) {
@@ -97,6 +107,10 @@ static void tx_flush(ms_modem_t *m)
         m->tx_len = 0;
     }
     m->tx_delayed = false;
+    if (m->pending_baud) {
+        set_baud(m, m->pending_baud);
+        m->pending_baud = 0;
+    }
     if (m->pending_data_enter) {
         m->pending_data_enter = false;
         m->data_mode = true;
@@ -126,6 +140,7 @@ static void tx_commit(ms_modem_t *m, uint32_t now, bool is_reply)
         m->tx_len = 0;
         m->tx_delayed = false;
         m->pending_data_enter = false;
+        m->pending_baud = 0;
         return;
     }
     if (is_reply && m->cfg.reply_delay_ms > 0) {
@@ -936,13 +951,34 @@ static int h_cpas(ms_modem_t *m, ctype_t t, char *args, uint32_t now)
     return R_OK;
 }
 
+static bool baud_valid(unsigned long baud)
+{
+    static const uint32_t rates[] = {9600, 19200, 38400, 57600, 115200, 230400, 460800, 921600};
+    for (size_t i = 0; i < sizeof(rates) / sizeof(rates[0]); i++) {
+        if (rates[i] == baud) {
+            return true;
+        }
+    }
+    return false;
+}
+
 static int h_ipr(ms_modem_t *m, ctype_t t, char *args, uint32_t now)
 {
-    (void)args; (void)now;
+    (void)now;
     if (t == T_READ) {
-        out_info(m, "+IPR: 115200");
+        out_info(m, "+IPR: %lu", (unsigned long)m->baud);
+    } else if (t == T_TEST) {
+        out_info(m, "+IPR: (9600,19200,38400,57600,115200,230400,460800,921600)");
+    } else if (t == T_SET) {
+        unsigned baud;
+        if (!parse_uint(next_arg(&args), 921600, &baud) || !baud_valid(baud)) {
+            return MS_CME(CME_BAD_PARAM);
+        }
+        m->pending_baud = baud; /* the OK goes out at the old bit rate */
+    } else {
+        return R_ERROR;
     }
-    return R_OK; /* the bit rate does not change */
+    return R_OK;
 }
 
 static int h_cmux(ms_modem_t *m, ctype_t t, char *args, uint32_t now)
@@ -1316,6 +1352,7 @@ static void config_defaults(ms_config_t *c)
     c->tac = 0x1A2B;
     c->cell_id = 0x1A2B3C4;
     copy_str(c->ip, sizeof(c->ip), "10.64.64.2");
+    c->baud = 115200;
     c->boot_ms = 3000;
     c->search_ms = 2000;
 }
@@ -1327,6 +1364,7 @@ void ms_init(ms_modem_t *m, const ms_profile_t *profile, const ms_io_t *io, uint
     m->io = *io;
     m->dtr = true;
     config_defaults(&m->cfg);
+    m->baud = m->cfg.baud;
     ms_reset(m, now);
     m->reset_count = 0;
 }
@@ -1349,6 +1387,7 @@ void ms_power_off(ms_modem_t *m)
     m->tx_len = 0;
     m->tx_delayed = false;
     m->pending_data_enter = false;
+    m->pending_baud = 0;
     m->powered = false;
     m->booted = false;
     m->reg = MS_REG_IDLE;
@@ -1366,6 +1405,7 @@ void ms_reset(ms_modem_t *m, uint32_t now)
     }
     ms_power_off(m);
     session_defaults(m);
+    set_baud(m, m->cfg.baud); /* AT+IPR is not kept through a reset */
     m->powered = true;
     m->cfun = 1;
     m->cops_dereg = false;
@@ -1552,7 +1592,9 @@ bool ms_ctl_set(ms_modem_t *m, const char *key, const char *value, uint32_t now)
         } else if (strcmp(value, "drop") == 0) {
             ms_drop_carrier(m, now);
         } else if (strcmp(value, "defaults") == 0) {
+            uint32_t baud = c->baud;
             config_defaults(c);
+            c->baud = baud; /* the host cannot follow a change of bit rate */
         } else {
             return false;
         }
@@ -1617,6 +1659,13 @@ bool ms_ctl_set(ms_modem_t *m, const char *key, const char *value, uint32_t now)
         if (ok) {
             ms_set_rf_kill(m, b, now);
         }
+    } else if (strcmp(key, "baud") == 0) {
+        ok = parse_int(value, 9600, 921600, &i) && baud_valid((unsigned long)i);
+        if (ok) {
+            c->baud = (uint32_t)i;
+            m->pending_baud = 0;
+            set_baud(m, c->baud);
+        }
     } else if (strcmp(key, "pin") == 0) {
         ok = value[0] != '\0' && set_text(c->pin, sizeof(c->pin), value, true);
     } else if (strcmp(key, "imei") == 0) {
@@ -1668,14 +1717,14 @@ int ms_status_json(const ms_modem_t *m, char *buf, size_t size)
         "\"rssi\":%d,\"rsrp\":%d,\"rsrq\":%d,\"sinr\":%d,\"csq\":%d,"
         "\"oper\":\"%s\",\"plmn\":\"%s\",\"imei\":\"%s\",\"imsi\":\"%s\",\"iccid\":\"%s\","
         "\"apn\":\"%s\",\"apn_required\":\"%s\","
-        "\"boot_ms\":%lu,\"search_ms\":%lu,\"delay_ms\":%lu,\"mute\":%s,\"dial_fail\":%s,"
+        "\"baud\":%lu,\"boot_ms\":%lu,\"search_ms\":%lu,\"delay_ms\":%lu,\"mute\":%s,\"dial_fail\":%s,"
         "\"cmd_count\":%lu,\"dial_count\":%lu,\"reset_count\":%lu,\"last_cmd\":\"%s\"}",
         m->profile->name, m->powered ? "true" : "false", m->booted ? "true" : "false", m->cfun,
         m->rf_kill ? "true" : "false", sim_names[sim_state(m)], net_names[c->net], m->reg,
         reg_ok(m->reg) ? "true" : "false", m->data_mode ? "true" : "false",
         c->rssi_dbm, c->rsrp_dbm, c->rsrq_db, c->sinr_db, csq_value(m),
         c->oper, c->plmn, c->imei, c->imsi, c->iccid, apn, c->apn_required,
-        (unsigned long)c->boot_ms, (unsigned long)c->search_ms, (unsigned long)c->reply_delay_ms,
+        (unsigned long)m->baud, (unsigned long)c->boot_ms, (unsigned long)c->search_ms, (unsigned long)c->reply_delay_ms,
         c->mute ? "true" : "false", c->dial_fail ? "true" : "false",
         (unsigned long)m->cmd_count, (unsigned long)m->dial_count, (unsigned long)m->reset_count,
         last);
