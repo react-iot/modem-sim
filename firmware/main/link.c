@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "driver/gpio.h"
 #include "driver/uart.h"
 #include "esp_check.h"
 #include "esp_event.h"
@@ -282,6 +283,12 @@ esp_err_t link_init(void)
     ESP_RETURN_ON_ERROR(uart_set_pin(UART_PORT, CONFIG_MSIM_UART_TX_GPIO, CONFIG_MSIM_UART_RX_GPIO,
                                      CONFIG_MSIM_UART_RTS_GPIO, CONFIG_MSIM_UART_CTS_GPIO),
                         TAG, "uart");
+#if CONFIG_MSIM_SLOT_PULLUPS_EXTERNAL
+    /* uart_set_pin() turns on the CTS pull-up. It would feed a host that is off. */
+    if (CONFIG_MSIM_UART_CTS_GPIO >= 0) {
+        gpio_pullup_dis(CONFIG_MSIM_UART_CTS_GPIO);
+    }
+#endif
 
     esp_netif_inherent_config_t base = ESP_NETIF_INHERENT_DEFAULT_PPP();
     const esp_netif_driver_ifconfig_t driver = {

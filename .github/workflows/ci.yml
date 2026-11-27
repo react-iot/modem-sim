@@ -8,7 +8,7 @@ jobs:
       - run: make test && make
   firmware:
     runs-on: ubuntu-latest
-    container: espressif/idf:release-v5.5
+    container: espressif/idf:release-v6.1
     steps:
       - uses: actions/checkout@v4
       - run: . $IDF_PATH/export.sh && idf.py -C firmware build

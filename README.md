@@ -27,7 +27,7 @@ server on the network, or you push it through the API.
 | Part | Status |
 |---|---|
 | AT command engine (`core/`) | 228 unit test checks pass on Linux. |
-| ESP32-S3 firmware (`firmware/`): UART, PPP, control API | Compiles with ESP-IDF v5.5. **Not yet tested on hardware.** |
+| ESP32-S3 firmware (`firmware/`): UART, PPP, control API | Compiles with ESP-IDF v6.1 (needs v6.0 or later). **Not yet tested on hardware.** |
 | USB composite device (Quectel layout) | Compiles. **Not yet tested on hardware or with a Linux host.** |
 | GNSS: gpsd client, API push, `AT+QGPS...`, NMEA port | Compiles. The AT part has unit tests. The gpsd client is not tested. |
 | QMI / MBIM | Not started. Not possible together with four serial ports (see USB). |
@@ -44,7 +44,7 @@ server on the network, or you push it through the API.
 | `tools/ptysim.c` | Runs the core on a Linux pseudo-terminal. |
 | `firmware/` | ESP-IDF project: UART, PPP server, NAPT, slot signals, HTTP control. |
 | `docs/` | Specification ([`spec.md`](docs/spec.md)) and hardware design ([`hardware.md`](docs/hardware.md)). |
-| `hardware/` | KiCad 9 project of the mPCIe card, JLCPCB BOM, generator scripts. See [`hardware/README.md`](hardware/README.md). |
+| `hardware/` | KiCad 10 project of the mPCIe card, JLCPCB BOM, generator scripts. See [`hardware/README.md`](hardware/README.md). |
 
 ## Quick start with no hardware
 

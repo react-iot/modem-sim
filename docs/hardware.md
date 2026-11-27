@@ -1,7 +1,7 @@
 # Hardware design, revision A (draft)
 
 This document describes the design. The KiCad schematic of the mPCIe card is
-in `hardware/mpcie/`. The PCB layout is not started. The part numbers and the connector pins were checked against the
+in `hardware/mpcie/`. The PCB has a generated placement proposal (`hardware/gen/gen_pcb.py`) and is not routed. The part numbers and the connector pins were checked against the
 sources in the last section on 2026-11-27.
 
 ## Boards
@@ -29,7 +29,7 @@ and the firmware for it is ready.
   USB D+/D- ─► U4 ESD ─┼─────────────────┘  │  │ UART0               │
   UART, PERST#, ... ───┼────────────────────┘  │                     │
                        │                       ▼                     │
- USB-C debug port      │                 U2 CH340C ◄─► U5 ESD ◄─► J2  │
+ USB-C debug port      │                 U2 CP2102  ◄─► U5 ESD ◄─► J2  │
   VBUS ─► D1 ─► U3 LDO ┘                 (program, log)               │
                       └──────────────────────────────────────────────┘
 ```
@@ -39,8 +39,39 @@ and the firmware for it is ready.
 The ESP32-S3 has one internal USB PHY. The USB device function and the
 USB-Serial-JTAG debug function share it, and only one can operate at a time.
 The slot USB must use this PHY (phase 2). Thus the second USB-C port uses a
-CH340C bridge on UART0, with the usual two-transistor circuit for automatic
+CP2102 bridge on UART0, with the usual two-transistor circuit for automatic
 download mode.
+
+## Debug port bridge
+
+U2 is a CP2102-GMR (QFN-28, not the CP2102N), bus-powered as in the owner's
+earlier EasyEDA design: REGIN and VBUS on USB VBUS, so the bridge runs only
+while the debug cable is in. VDD is the internal 3.3 V regulator output with
+4.7 uF and 100 nF (CP2102/9 data sheet rev 1.8, section 10, figure 6). VBUS
+needs no divider on the CP2102: its absolute maximum is 5.8 V (table 2). RST
+and the unused modem inputs are open (table 9 allows it).
+
+J2 has a project footprint: the KiCad HRO TYPE-C-31-M-12 footprint with the
+outer signal pads moved to the SHOU HAN drawing (centres 6.40 and 4.80 mm
+apart, KiCad has 6.50 and 4.90 mm).
+
+## No current into a host that is off
+
+The card can run from the USB-C port while the host is off. It must then not
+feed the host through the slot pins.
+
+- Power: Q1 is off while VBUS is present, and its body diode conducts only
+  from the slot to the card.
+- Outputs to the host (TX, RTS, RI, WAKE#, LED_WWAN#) go through U6 and U7,
+  supplied from the slot 3.3 V. Their Ioff (partial power down) keeps the
+  outputs off without supply. WAKE# and LED_WWAN# are open drain (U7).
+- Inputs from the host go to the ESP32 through 1k. Their pull-ups (R7, R8, R9)
+  go to the slot 3.3 V, so a host that is off reads as PERST# low (modem off).
+  The firmware turns off the internal pull-ups on these pins
+  (`CONFIG_MSIM_SLOT_PULLUPS_EXTERNAL`, set in `sdkconfig.board-mpcie`).
+- Slot USB: the USB device connects only after the modem boot, which needs
+  PERST# high.
+- Not covered: the test header J3 (not fitted) connects directly to the slot UART.
 
 ## Power
 
@@ -61,7 +92,7 @@ download mode.
 | GPIO | Function | mPCIe pin | M.2 pin | Notes |
 |---|---|---|---|---|
 | 19 / 20 | USB D- / D+ | 36 / 38 | 9 / 7 | Through U4 and the 0R links R22, R23 |
-| 43 / 44 | UART0 TX / RX | - | - | To CH340C (debug port) |
+| 43 / 44 | UART0 TX / RX | - | - | To CP2102 (debug port) |
 | 17 | Modem UART TX (out) | 13 `UART_TX` | header | 22R in series |
 | 18 | Modem UART RX (in) | 11 `UART_RX` | header | 1k in series |
 | 8 | Modem UART RTS (out) | 25 `UART_RTS` | - | 22R in series |
@@ -107,8 +138,13 @@ thin modem card. Do a check of the space above the slot of each host.
 
 Layout rules:
 
-- Put the module antenna at the end opposite to the edge connector. Keep copper
-  out of the antenna area on all layers.
+- The module lies sideways with the antenna at the right long edge, so the
+  screws and the socket latch at the far end stay out of its keepout. Keep
+  copper out of the antenna area on all layers. Espressif's keepout (antenna
+  end plus 15 mm along the edge on each side) is 45.4 mm long. The space between
+  the right screw hole and the right fingers is 44.2 mm, so the keepout reaches
+  1.2 mm over the right screw hole (accepted DRC error).
+- The USB-C debug connector is on the left long edge.
 - Put the USB-C connector where a cable does not touch the host board. The
   position is a layout decision: the end of the card has the antenna and the
   mounting holes.
@@ -136,22 +172,29 @@ The BOM of the mPCIe card comes from the schematic:
 It has the columns that JLCPCB uses (Comment, Designator, Footprint,
 LCSC Part #).
 
+JLCPCB types checked on 2026-11-28 against the JLCPCB part pages and the weekly
+Basic/Preferred Extended list (lrks.github.io/jlcpcb-economic-parts).
+"Preferred Extended" parts have no loading fee in an economic PCBA order.
+
 | Group | Parts | JLCPCB type |
 |---|---|---|
-| Module | U1 ESP32-S3-MINI-1-N8 (C2913206) | Extended |
-| Debug port | J2 USB-C (C165948), U2 CH340C (C84681), U5 USBLC6-2SC6 (C7519) | Extended |
+| Module | U1 ESP32-S3-MINI-1-N8 (C2913206) | Extended (no Basic module) |
+| Debug port | U2 CP2102-GMR (C6568) | Preferred Extended |
+| Debug port | J2 USB-C SHOU HAN TYPE-C 16P QTWT (C5187472) | Extended (the owner's standard connector) |
+| Debug port | U5 SRV05-4 (C7420376) | Preferred Extended |
 | Debug port | Q2, Q3 SS8050 (C2150), SW1, SW2 (C318884) | Basic |
-| Power | U3 TLV75733P (C485517) | Extended |
+| Power | U3 TLV75733P (C485517) | Extended. The Basic AMS1117-3.3 has 1.1 V dropout: too little margin after D1 at 4.75 V VBUS. |
 | Power | Q1 AO3401A (C15127), D1 B5819W (C8598) | Basic |
-| Slot interface | U4 USBLC6-2SC6 (C7519) | Extended |
-| Indicators | LED1 red (C2286) Basic, LED2 green (C72043) Extended | - |
+| Slot interface | U4 SRV05-4 (C7420376) | Preferred Extended |
+| Slot interface | U6 SN74LVC3G34DCTR (C139356), U7 SN74LVC2G07DBVR (C37708) | Extended (no 74LVC part is Basic or Preferred) |
+| Indicators | LED1 red KT-0603R (C2286), LED2 white KT-0603W (C2290), both 0603 | Basic |
 | Passive parts | 0402 resistors and capacitors, 0603 and 0805 capacitors | Basic |
 
 The M.2 card adds three SN74LV1T34DBVR buffers (C100024, Extended), three
 100 nF capacitors and one 100k resistor.
 
-Stock was not confirmed for: CH340C, USBLC6-2SC6, TLV75733P, B5819W, the
-green LED and the 10k resistor. Do a check when you upload the BOM.
+Stock on 2026-11-28: C5187472 133,130, C6568 32,178, C7420376 536,064,
+C2290 2,250,418, C139356 4,171, C37708 24,575. Check again when you upload the BOM.
 
 ## KiCad files
 

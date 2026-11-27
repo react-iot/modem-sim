@@ -11,3 +11,4 @@ firmware/dependencies.lock
 *.lck
 fp-info-cache
 __pycache__/
+.history/

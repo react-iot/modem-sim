@@ -12,6 +12,7 @@ and compared with the contact positions of the KiCad socket footprint
 Connector_PCBEdge:BUS_PCI_Express_Mini. Do a check against the specification
 before the first order.
 """
+import re
 import sys
 import uuid
 
@@ -109,7 +110,30 @@ def build():
     return "\n".join(out) + "\n"
 
 
+def usb_c(hro_text):
+    """SHOU HAN TYPE-C 16P QTWT (LCSC C5187472) from the KiCad HRO TYPE-C-31-M-12
+    footprint. The land patterns are the same except the outer signal pads: the
+    SHOU HAN drawing puts them 0.05 mm further in (6.40 and 4.80 mm between centres)."""
+    moves = {"3.25": "3.2", "2.45": "2.4"}
+
+    def pad(m):
+        x = m.group(2)
+        sign, mag = ("-", x[1:]) if x.startswith("-") else ("", x)
+        return m.group(1) + sign + moves.get(mag, mag) + m.group(3)
+
+    out, n = re.subn(r'(\(pad "[AB]\d+" smd roundrect\s+\(at )(-?[\d.]+)( -4\.045\))', pad, hro_text)
+    assert n == 16, n
+    out = out.replace("USB_C_Receptacle_HRO_TYPE-C-31-M-12", "USB_C_Receptacle_ShouHan_TYPE-C_16P_QTWT")
+    return re.sub(r'\(descr "[^"]*"\)', '(descr "USB Type-C receptacle, USB 2.0, SHOU HAN TYPE-C 16P QTWT, LCSC C5187472. '
+                  'From the HRO TYPE-C-31-M-12 footprint, outer pads moved to the SHOU HAN drawing.")', out, count=1)
+
+
 if __name__ == "__main__":
     assert pad_x(1) == -11.7 and pad_x(16) == -5.7 and pad_x(17) == -2.1 and pad_x(52) == 11.9
     with open(sys.argv[1], "w", encoding="utf-8") as f:
         f.write(build())
+    if len(sys.argv) > 2:  # <KiCad footprint directory>: also make the USB-C footprint
+        src = sys.argv[2] + "/Connector_USB.pretty/USB_C_Receptacle_HRO_TYPE-C-31-M-12.kicad_mod"
+        dst = sys.argv[1].rsplit("/", 1)[0] + "/USB_C_Receptacle_ShouHan_TYPE-C_16P_QTWT.kicad_mod"
+        with open(src, encoding="utf-8") as f, open(dst, "w", encoding="utf-8") as g:
+            g.write(usb_c(f.read()))

@@ -8,6 +8,12 @@
 
 #define RI_PULSE_MS 120
 
+#if CONFIG_MSIM_SLOT_PULLUPS_EXTERNAL
+#define SLOT_PULLUP GPIO_PULLUP_DISABLE
+#else
+#define SLOT_PULLUP GPIO_PULLUP_ENABLE
+#endif
+
 static bool s_power = true;
 static bool s_ri_active;
 static uint32_t s_ri_deadline;
@@ -18,7 +24,9 @@ static void input_init(int pin)
         gpio_config_t cfg = {
             .pin_bit_mask = 1ULL << pin,
             .mode = GPIO_MODE_INPUT,
-            .pull_up_en = GPIO_PULLUP_ENABLE, /* open input = signal not active */
+            /* Open input = signal not active. The cards have external pull-ups to
+             * the host 3.3 V instead, so that a host that is off is not fed. */
+            .pull_up_en = SLOT_PULLUP,
         };
         gpio_config(&cfg);
     }

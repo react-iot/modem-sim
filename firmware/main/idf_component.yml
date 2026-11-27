@@ -1,5 +1,6 @@
 dependencies:
-  idf: ">=5.3"
+  idf: ">=6.0"
+  espressif/cjson: "^1.7.19"  # IDF 6 removed the built-in json component
   espressif/esp_tinyusb:
     version: "^3.0.1"
     rules:

@@ -68,6 +68,14 @@ menu "Modem simulator"
     endmenu
 
     menu "Slot signals (-1 = not used)"
+        config MSIM_SLOT_PULLUPS_EXTERNAL
+            bool "The board has the slot input pull-ups (to the host 3.3 V)"
+            default n
+            help
+                Set on the cards. The internal pull-ups of the slot inputs
+                (PERST#, W_DISABLE#, DTR, CTS) are then off, so that the card
+                does not feed current into a host that is off. Keep it off for
+                a DevKit with jumper wires.
         config MSIM_POWER_N_GPIO
             int "PERST# (mPCIe) or FULL_CARD_POWER_OFF# (M.2) input (low = modem off)"
             default 4

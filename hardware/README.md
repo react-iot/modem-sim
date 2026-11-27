@@ -1,6 +1,6 @@
 # Hardware
 
-KiCad 9 files for the modem simulator cards. The design description is in
+KiCad files (KiCad 10; the generator can also use KiCad 9 in Docker) for the modem simulator cards. The design description is in
 [`docs/hardware.md`](../docs/hardware.md).
 
 | Path | Content |
@@ -16,7 +16,7 @@ KiCad 9 files for the modem simulator cards. The design description is in
 |---|---|
 | mPCIe schematic | Complete. KiCad ERC: 0 errors, 0 warnings. Not reviewed by a person. |
 | mPCIe card edge footprint | Generated. Not yet compared with the specification drawing. |
-| mPCIe PCB layout | Not started |
+| mPCIe PCB layout | Placed (first placement from `gen/gen_pcb.py`, then edited by hand: edit in KiCad from now on). Not routed. Module sideways, antenna at the right edge. One accepted DRC error: the keepout reaches over the right screw hole. |
 | M.2 card | Not started |
 
 ## The schematic is generated
@@ -27,14 +27,14 @@ This is a correct KiCad schematic, but it is less easy to read than a drawn
 schematic.
 
 - To change the circuit, change `gen/gen_mpcie.py` and run `gen/build.sh`
-  (Docker is necessary).
+  (it uses the local KiCad app, else Docker).
 - If you prefer to draw the schematic by hand from this point, stop the use of
   the generator and edit the file in KiCad.
 
 ## Start the PCB layout
 
-1. Open `mpcie/modem-sim-mpcie.kicad_pro` in KiCad 9.
-2. Open the PCB editor and select Tools > Update PCB from Schematic.
+1. Open `mpcie/modem-sim-mpcie.kicad_pro` in KiCad 10.
+2. Run `gen/gen_pcb.py` with the KiCad Python (see the script header), or in the PCB editor select Tools > Update PCB from Schematic.
 3. The footprint of J1 contains the card outline (Edge.Cuts), the 52 fingers
    and the two mounting holes. Put J1 at a fixed position and lock it.
 4. Set the board thickness to 1.0 mm and the copper layers to 4.
