@@ -42,6 +42,17 @@
   <div><label>UART bit rate</label><select data-k="baud"><option>9600<option>19200<option>38400<option>57600<option>115200<option>230400<option>460800<option>921600</select></div>
 </div>
 
+<h2>GPS</h2>
+<div class="grid">
+  <div><label>gpsd server (empty = use the values below)</label><input data-k="gpsd_host" data-g="gnss"></div>
+  <div><label>Fix</label><select data-k="gps_fix"><option value="false">no fix<option value="true">fix</select></div>
+  <div><label>Latitude (degrees)</label><input data-k="gps_lat"></div>
+  <div><label>Longitude (degrees)</label><input data-k="gps_lon"></div>
+  <div><label>Altitude (m)</label><input data-k="gps_alt"></div>
+  <div><label>Speed (km/h)</label><input data-k="gps_speed"></div>
+  <div><label>GNSS on at boot</label><select data-k="gps_auto"><option value="false">off (host sends AT+QGPS=1)<option value="true">on</select></div>
+</div>
+
 <h2>Faults</h2>
 <div class="grid">
   <div><label>Reply delay (ms)</label><input data-k="delay_ms" type="number" min="0"></div>
@@ -73,11 +84,12 @@ function show(s) {
     pill(m.profile), pill(m.powered ? (m.booted ? 'booted' : 'booting') : 'off', m.booted ? 'ok' : 'bad'),
     pill('reg ' + m.reg, m.registered ? 'ok' : 'bad'), pill('CSQ ' + m.csq),
     pill(m.data_mode ? 'data mode' : 'command mode', m.data_mode ? 'ok' : ''),
-    pill('APN ' + (m.apn || '-')), pill('commands ' + m.cmd_count), pill('dials ' + m.dial_count),
+    pill('APN ' + (m.apn || '-')), pill(s.usb.mounted ? 'USB host connected' : 'USB: no host', s.usb.mounted ? 'ok' : ''),
+    pill('GPS ' + (m.gps_on ? (m.gps_fix ? 'fix' : 'no fix') : 'off') + (s.gnss.gpsd === 'connected' ? ' (gpsd)' : ''), m.gps_on && m.gps_fix ? 'ok' : ''), pill('commands ' + m.cmd_count), pill('dials ' + m.dial_count),
   ].join('');
   for (const f of fields) {
     if (document.activeElement === f) continue;
-    const v = (f.dataset.g === 'link' ? l : m)[f.dataset.k];
+    const v = (f.dataset.g ? s[f.dataset.g] : m)[f.dataset.k];
     if (v !== undefined) f.value = String(v);
   }
   $('#raw').textContent = JSON.stringify(s, null, 1);

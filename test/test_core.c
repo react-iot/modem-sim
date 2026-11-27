@@ -9,9 +9,20 @@ static size_t out_len;
 static int data_enter_count, data_exit_count, ring_count;
 static int failures, checks;
 
-static void w(void *ctx, const uint8_t *d, size_t n)
+static char out_usb[2][2048]; /* output of ports 1 and 2 */
+static int data_port_seen = -1;
+
+static void w(void *ctx, int port, const uint8_t *d, size_t n)
 {
     (void)ctx;
+    if (port > 0) {
+        size_t len = strlen(out_usb[port - 1]);
+        if (len + n < sizeof(out_usb[0])) {
+            memcpy(out_usb[port - 1] + len, d, n);
+            out_usb[port - 1][len + n] = '\0';
+        }
+        return;
+    }
     if (out_len + n < sizeof(out)) {
         memcpy(out + out_len, d, n);
         out_len += n;
@@ -21,8 +32,8 @@ static void w(void *ctx, const uint8_t *d, size_t n)
 static uint32_t last_baud;
 static size_t baud_at_len;
 static void sb(void *ctx, uint32_t baud) { (void)ctx; last_baud = baud; baud_at_len = out_len; }
-static void de(void *ctx) { (void)ctx; data_enter_count++; }
-static void dx(void *ctx) { (void)ctx; data_exit_count++; }
+static void de(void *ctx, int port) { (void)ctx; data_enter_count++; data_port_seen = port; }
+static void dx(void *ctx, int port) { (void)ctx; data_exit_count++; data_port_seen = port; }
 static void rg(void *ctx) { (void)ctx; ring_count++; }
 
 static const ms_io_t io = {.write = w, .data_enter = de, .data_exit = dx, .ring = rg, .set_baud = sb};
@@ -35,7 +46,7 @@ static uint32_t now;
 #define HAS_NOT(s) CHECK(strstr(out, s) == NULL)
 #define IS(s) CHECK(strcmp(out, s) == 0)
 
-static void clear(void) { out_len = 0; out[0] = '\0'; }
+static void clear(void) { out_len = 0; out[0] = '\0'; out_usb[0][0] = '\0'; out_usb[1][0] = '\0'; }
 
 static void advance(uint32_t ms)
 {
@@ -48,8 +59,8 @@ static void advance(uint32_t ms)
 static void at(const char *cmd)
 {
     clear();
-    ms_rx(&m, (const uint8_t *)cmd, strlen(cmd), now);
-    ms_rx(&m, (const uint8_t *)"\r", 1, now);
+    ms_rx(&m, 0, (const uint8_t *)cmd, strlen(cmd), now);
+    ms_rx(&m, 0, (const uint8_t *)"\r", 1, now);
 }
 
 /* New modem, booted and registered, echo off. */
@@ -68,7 +79,7 @@ static void test_boot(void)
     now = 1000;
     clear();
     ms_init(&m, &ms_profile_bg96, &io, now);
-    ms_rx(&m, (const uint8_t *)"AT\r", 3, now); /* not booted: no reply */
+    ms_rx(&m, 0, (const uint8_t *)"AT\r", 3, now); /* not booted: no reply */
     IS("");
     advance(2900);
     IS("");
@@ -115,18 +126,18 @@ static void test_basic(void)
     at("ATE0");
     /* noise before the AT prefix is ignored */
     clear();
-    ms_rx(&m, (const uint8_t *)"+++\x7e\xff}#AT\r", 11, now);
+    ms_rx(&m, 0, (const uint8_t *)"+++\x7e\xff}#AT\r", 11, now);
     IS("\r\nOK\r\n");
     /* backspace */
     at("AT+CSX\bQ");
     HAS("+CSQ:");
     /* line too long */
     clear();
-    ms_rx(&m, (const uint8_t *)"AT", 2, now);
+    ms_rx(&m, 0, (const uint8_t *)"AT", 2, now);
     for (int i = 0; i < 400; i++) {
-        ms_rx(&m, (const uint8_t *)"X", 1, now);
+        ms_rx(&m, 0, (const uint8_t *)"X", 1, now);
     }
-    ms_rx(&m, (const uint8_t *)"\r", 1, now);
+    ms_rx(&m, 0, (const uint8_t *)"\r", 1, now);
     IS("\r\nERROR\r\n");
     at("AT");
     IS("\r\nOK\r\n");
@@ -281,26 +292,26 @@ static void test_data(void)
 
     at("ATD*99***1#");
     IS("\r\nCONNECT\r\n");
-    CHECK(ms_in_data_mode(&m));
+    CHECK(ms_in_data_mode(&m, 0));
     CHECK(data_enter_count == 1);
 
     /* bytes in data mode are not commands */
     clear();
-    ms_rx(&m, (const uint8_t *)"AT\r", 3, now);
+    ms_rx(&m, 0, (const uint8_t *)"AT\r", 3, now);
     IS("");
-    CHECK(!ms_data_rx(&m, (const uint8_t *)"\x7e\xff\x7d", 3, now));
+    CHECK(!ms_data_rx(&m, 0, (const uint8_t *)"\x7e\xff\x7d", 3, now));
 
     /* host ends PPP */
     ms_data_closed(&m, now);
     IS("\r\nNO CARRIER\r\n");
-    CHECK(!ms_in_data_mode(&m));
+    CHECK(!ms_in_data_mode(&m, 0));
     CHECK(data_exit_count == 0);
 
     /* +++ escape */
     at("ATD*99#");
-    CHECK(ms_in_data_mode(&m));
+    CHECK(ms_in_data_mode(&m, 0));
     clear();
-    CHECK(ms_data_rx(&m, (const uint8_t *)"+++", 3, now));
+    CHECK(ms_data_rx(&m, 0, (const uint8_t *)"+++", 3, now));
     IS("\r\nOK\r\n");
     CHECK(data_exit_count == 1);
     at("ATH");
@@ -318,13 +329,13 @@ static void test_data(void)
     /* dial with no registration */
     at("ATD*99#");
     IS("\r\nNO CARRIER\r\n");
-    CHECK(!ms_in_data_mode(&m));
+    CHECK(!ms_in_data_mode(&m, 0));
     ms_ctl_set(&m, "net", "home", now);
     advance(2100);
 
     /* DTR drop ends the session */
     at("ATD*99#");
-    CHECK(ms_in_data_mode(&m));
+    CHECK(ms_in_data_mode(&m, 0));
     clear();
     ms_set_dtr(&m, false, now);
     HAS("NO CARRIER");
@@ -365,10 +376,10 @@ static void test_faults(void)
     HAS("+CSQ: 20,99");
     /* CONNECT is delayed, and data mode starts only after CONNECT */
     at("ATD*99#");
-    CHECK(!ms_in_data_mode(&m));
+    CHECK(!ms_in_data_mode(&m, 0));
     advance(600);
     IS("\r\nCONNECT\r\n");
-    CHECK(ms_in_data_mode(&m));
+    CHECK(ms_in_data_mode(&m, 0));
     ms_data_closed(&m, now);
     ms_ctl_set(&m, "delay_ms", "0", now);
 
@@ -416,16 +427,218 @@ static void test_baud(void)
     CHECK(m.cfg.baud == 230400);
 }
 
+static void at_port(int port, const char *cmd)
+{
+    clear();
+    ms_rx(&m, port, (const uint8_t *)cmd, strlen(cmd), now);
+    ms_rx(&m, port, (const uint8_t *)"\r", 1, now);
+}
+
+static void test_ports(void)
+{
+    start(&ms_profile_ec25);
+    /* a port that is not open gives no reply */
+    at_port(1, "AT");
+    CHECK(out_usb[0][0] == '\0');
+    ms_port_open(&m, 1);
+    ms_port_open(&m, 2);
+    /* the reply goes only to the port of the command; each port has its own echo setting */
+    at_port(1, "AT+CGMM");
+    IS("");
+    CHECK(strcmp(out_usb[0], "AT+CGMM\r\r\nEC25\r\n\r\nOK\r\n") == 0);
+    CHECK(out_usb[1][0] == '\0');
+    at_port(1, "ATE0");
+    at("AT");
+    IS("\r\nOK\r\n");
+    /* partial lines on two ports do not mix */
+    clear();
+    ms_rx(&m, 1, (const uint8_t *)"AT+C", 4, now);
+    ms_rx(&m, 2, (const uint8_t *)"ATE0\r", 5, now);
+    ms_rx(&m, 1, (const uint8_t *)"SQ\r", 3, now);
+    CHECK(strstr(out_usb[0], "+CSQ: 20,99") != NULL);
+    /* an unsolicited result code goes to all open ports */
+    at_port(2, "AT+CEREG=1");
+    clear();
+    ms_ctl_set(&m, "net", "none", now);
+    HAS("+CEREG: 2");
+    CHECK(strstr(out_usb[0], "+CEREG: 2") != NULL);
+    CHECK(strstr(out_usb[1], "+CEREG: 2") != NULL);
+    ms_ctl_set(&m, "net", "home", now);
+    advance(2100);
+
+    /* dial on port 2: data mode on port 2 only */
+    at_port(2, "ATD*99#");
+    CHECK(strcmp(out_usb[1], "\r\nCONNECT\r\n") == 0);
+    CHECK(ms_in_data_mode(&m, 2) && !ms_in_data_mode(&m, 1) && !ms_in_data_mode(&m, 0));
+    CHECK(ms_data_port(&m) == 2 && data_port_seen == 2);
+    /* the other ports continue to accept commands during the data session */
+    at_port(1, "AT+CSQ");
+    CHECK(strstr(out_usb[0], "+CSQ: 20,99") != NULL);
+    at("AT+CGACT?");
+    HAS("+CGACT: 1,1");
+    /* a second data session is refused */
+    at_port(1, "ATD*99#");
+    CHECK(strcmp(out_usb[0], "\r\nNO CARRIER\r\n") == 0);
+    CHECK(ms_data_port(&m) == 2);
+    /* DTR of the UART has no effect on a USB data session */
+    ms_set_dtr(&m, false, now);
+    ms_set_dtr(&m, true, now);
+    CHECK(ms_data_port(&m) == 2);
+    /* URCs go to the command ports, not to the data port */
+    clear();
+    ms_ctl_set(&m, "rssi", "-120", now);
+    CHECK(strcmp(out_usb[1], "\r\nNO CARRIER\r\n\r\n+CEREG: 2\r\n") == 0);
+    CHECK(strstr(out_usb[0], "NO CARRIER") == NULL && strstr(out_usb[0], "+CEREG: 2") != NULL);
+    CHECK(ms_data_port(&m) == -1 && data_exit_count == 1);
+    ms_ctl_set(&m, "rssi", "-73", now);
+    advance(2100);
+
+    /* +++ and the host hang-up act on the data port */
+    at_port(1, "ATD*99#");
+    CHECK(ms_data_port(&m) == 1);
+    CHECK(!ms_data_rx(&m, 2, (const uint8_t *)"+++", 3, now));
+    clear();
+    CHECK(ms_data_rx(&m, 1, (const uint8_t *)"+++", 3, now));
+    CHECK(strcmp(out_usb[0], "\r\nOK\r\n") == 0);
+    at_port(1, "ATD*99#");
+    clear();
+    ms_data_closed(&m, now);
+    CHECK(strcmp(out_usb[0], "\r\nNO CARRIER\r\n") == 0);
+    IS("");
+
+    /* DTR drop on a USB port */
+    at_port(2, "ATD*99#");
+    ms_hangup(&m, 1, now);
+    CHECK(ms_data_port(&m) == 2);
+    clear();
+    ms_hangup(&m, 2, now);
+    CHECK(ms_data_port(&m) == -1 && strstr(out_usb[1], "NO CARRIER") != NULL);
+
+    /* AT+IPR on a USB port does not change the UART */
+    last_baud = 0;
+    at_port(1, "AT+IPR=9600");
+    CHECK(last_baud == 0);
+    /* a delayed reply on one port does not block another port */
+    ms_ctl_set(&m, "delay_ms", "500", now);
+    at_port(1, "AT+CGMM");
+    at_port(2, "AT+CGMI");
+    advance(600);
+    CHECK(strstr(out_usb[0], "EC25") != NULL && strstr(out_usb[1], "Quectel") != NULL);
+    ms_ctl_set(&m, "delay_ms", "0", now);
+    /* reset: boot messages on all ports, echo on again */
+    clear();
+    ms_reset(&m, now);
+    advance(3100);
+    HAS("RDY");
+    CHECK(strstr(out_usb[0], "RDY") != NULL && strstr(out_usb[1], "RDY") != NULL);
+    at_port(1, "AT");
+    CHECK(strcmp(out_usb[0], "AT\r\r\nOK\r\n") == 0);
+}
+
+static bool nmea_ok(const char *line)
+{
+    unsigned sum = 0;
+    const char *p = line + 1;
+    if (line[0] != '$') {
+        return false;
+    }
+    for (; *p && *p != '*'; p++) {
+        sum ^= (unsigned char)*p;
+    }
+    char want[4];
+    snprintf(want, sizeof(want), "%02X", sum);
+    return *p == '*' && strncmp(p + 1, want, 2) == 0;
+}
+
+static void test_gnss(void)
+{
+    char nmea[256];
+    start(&ms_profile_bg96);
+    CHECK(ms_gnss_nmea(&m, nmea, sizeof(nmea), now) == 0);
+    at("AT+QGPSLOC?");
+    IS("\r\n+CME ERROR: 505\r\n");
+    at("AT+QGPSEND");
+    IS("\r\n+CME ERROR: 505\r\n");
+    at("AT+QGPS=1");
+    IS("\r\nOK\r\n");
+    at("AT+QGPS=1");
+    IS("\r\n+CME ERROR: 504\r\n");
+    at("AT+QGPS?");
+    HAS("+QGPS: 1");
+    at("AT+QGPSLOC?");
+    IS("\r\n+CME ERROR: 516\r\n");
+    int n = ms_gnss_nmea(&m, nmea, sizeof(nmea), now);
+    CHECK(n > 0 && strstr(nmea, ",,,,,0,00,99.9") != NULL && strstr(nmea, "GPRMC") != NULL);
+
+    /* position pushed through the control interface (Perth) */
+    CHECK(ms_ctl_set(&m, "gps_lat", "-31.9523", now));
+    CHECK(ms_ctl_set(&m, "gps_lon", "115.8613", now));
+    CHECK(ms_ctl_set(&m, "gps_alt", "12.5", now));
+    CHECK(ms_ctl_set(&m, "gps_speed", "18.6", now));
+    CHECK(ms_ctl_set(&m, "gps_course", "270.5", now));
+    CHECK(ms_ctl_set(&m, "gps_time", "1767225600", now));
+    CHECK(ms_ctl_set(&m, "gps_fix", "true", now));
+    CHECK(!ms_ctl_set(&m, "gps_lat", "91", now));
+    CHECK(!ms_ctl_set(&m, "gps_lon", "abc", now));
+    CHECK(m.cfg.gnss.lat_udeg == -31952300 && m.cfg.gnss.lon_udeg == 115861300);
+    at("AT+QGPSLOC?");
+    IS("\r\n+QGPSLOC: 000000.0,3157.1380S,11551.6780E,0.9,12.5,3,270.30,18.6,10.0,010126,08\r\n\r\nOK\r\n");
+    at("AT+QGPSLOC=2");
+    HAS("+QGPSLOC: 000000.0,-31.95230,115.86130,0.9");
+    at("AT+QGPSLOC=1");
+    HAS("3157.138000,S,11551.678000,E");
+    at("AT+QGPSGNMEA=\"RMC\"");
+    HAS("+QGPSGNMEA: $GPRMC,000000.00,A,3157.1380,S,11551.6780,E,10.0,270.5,010126,,,A*");
+
+    /* the clock runs */
+    advance(3723000);
+    n = ms_gnss_nmea(&m, nmea, sizeof(nmea), now);
+    CHECK(n > 0);
+    CHECK(strncmp(nmea, "$GPGGA,010203.00,3157.1380,S,11551.6780,E,1,08,0.9,12.5,M,0.0,M,,*", 66) == 0);
+    char *rmc = strstr(nmea, "$GPRMC");
+    CHECK(rmc != NULL && nmea_ok(rmc));
+    *strchr(nmea, '\r') = '\0';
+    CHECK(nmea_ok(nmea));
+
+    /* ms_gnss_set, as the gpsd client uses it; a date after a leap day */
+    ms_gnss_t g = {.fix = true, .lat_udeg = 51500000, .lon_udeg = -127000, .hdop_d = 12, .sats = 11};
+    ms_gnss_set(&m, &g, 1835481600u, now); /* 2028-03-01 00:00:00 */
+    at("AT+QGPSLOC=0");
+    HAS("+QGPSLOC: 000000.0,5130.0000N,00007.6200W,1.2,0.0,3,000.00,0.0,0.0,010328,11");
+
+    at("AT+QGPSEND");
+    IS("\r\nOK\r\n");
+    /* GNSS is off after a reset, or on with gps_auto */
+    at("AT+QGPS=1");
+    ms_reset(&m, now);
+    advance(5200);
+    CHECK(!ms_gnss_active(&m));
+    CHECK(ms_ctl_set(&m, "gps_auto", "1", now));
+    CHECK(ms_gnss_active(&m));
+    ms_reset(&m, now);
+    CHECK(!ms_gnss_active(&m)); /* not booted */
+    advance(5200);
+    CHECK(ms_gnss_active(&m));
+    char json[1400];
+    ms_status_json(&m, json, sizeof(json));
+    CHECK(strstr(json, "\"gps_lat\":51.500000,\"gps_lon\":-0.127000") != NULL);
+
+    /* not a Quectel profile: no GNSS commands */
+    start(&ms_profile_generic);
+    at("AT+QGPS=1");
+    IS("\r\nERROR\r\n");
+}
+
 static void test_reset(void)
 {
     start(&ms_profile_bg96);
     at("AT+CEREG=2");
     at("ATD*99#");
-    CHECK(ms_in_data_mode(&m));
+    CHECK(ms_in_data_mode(&m, 0));
     clear();
     ms_reset(&m, now);
     CHECK(data_exit_count == 1);
-    CHECK(!ms_in_data_mode(&m));
+    CHECK(!ms_in_data_mode(&m, 0));
     at("AT");
     IS("");
     advance(3100);
@@ -471,7 +684,7 @@ static void test_profiles(void)
 
 static void test_control(void)
 {
-    char json[1024];
+    char json[1400];
     start(&ms_profile_bg96);
     at("AT+CGDCONT=1,\"IP\",\"my.apn\"");
     CHECK(ms_ctl_set(&m, "oper", "Test Net", now));
@@ -498,6 +711,8 @@ int main(void)
     test_data();
     test_faults();
     test_baud();
+    test_ports();
+    test_gnss();
     test_reset();
     test_profiles();
     test_control();

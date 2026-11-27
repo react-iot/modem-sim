@@ -27,12 +27,16 @@ static esp_err_t get_index(httpd_req_t *req)
 
 static esp_err_t get_status(httpd_req_t *req)
 {
-    static char modem[1400], link[256], board[96], out[1800];
+    static char modem[1700], link[256], board[96], usb[160], gnss[200], out[2600];
     msim_lock();
     ms_status_json(&g_modem, modem, sizeof(modem));
     link_status_json(link, sizeof(link));
     board_status_json(board, sizeof(board));
-    int n = snprintf(out, sizeof(out), "{\"modem\":%s,\"link\":%s,\"pins\":%s}", modem, link, board);
+    usb_status_json(usb, sizeof(usb));
+    gnss_status_json(gnss, sizeof(gnss));
+    int n = snprintf(out, sizeof(out),
+                     "{\"modem\":%s,\"link\":%s,\"pins\":%s,\"usb\":%s,\"gnss\":%s}", modem, link,
+                     board, usb, gnss);
     httpd_resp_set_type(req, "application/json");
     esp_err_t err = httpd_resp_send(req, out, n);
     msim_unlock();
@@ -78,7 +82,8 @@ static const char *apply_pairs(char *text)
         url_decode(pair);
         url_decode(value);
         msim_lock();
-        bool ok = link_set(pair, value) || ms_ctl_set(&g_modem, pair, value, msim_now());
+        bool ok = link_set(pair, value) || gnss_set(pair, value) ||
+                  ms_ctl_set(&g_modem, pair, value, msim_now());
         msim_unlock();
         if (!ok) {
             snprintf(bad, sizeof(bad), "%s", pair);

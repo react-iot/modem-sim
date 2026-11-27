@@ -22,9 +22,9 @@ void msim_lock(void) { xSemaphoreTakeRecursive(s_lock, portMAX_DELAY); }
 void msim_unlock(void) { xSemaphoreGiveRecursive(s_lock); }
 uint32_t msim_now(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 
-static void io_write(void *ctx, const uint8_t *data, size_t len) { link_write(data, len); }
-static void io_data_enter(void *ctx) { link_ppp_start(); }
-static void io_data_exit(void *ctx) { link_ppp_stop(); }
+static void io_write(void *ctx, int port, const uint8_t *data, size_t len) { link_write(port, data, len); }
+static void io_data_enter(void *ctx, int port) { link_ppp_start(port); }
+static void io_data_exit(void *ctx, int port) { link_ppp_stop(); }
 static void io_set_baud(void *ctx, uint32_t baud) { link_set_baud(baud); }
 static void io_ring(void *ctx) { board_ring(msim_now()); }
 
@@ -55,13 +55,23 @@ static void wifi_start(void)
 
 static void modem_task(void *arg)
 {
+    const ms_profile_t *profile = g_modem.profile;
     for (;;) {
         link_poll(20);
         msim_lock();
         uint32_t now = msim_now();
         board_poll(now);
         ms_tick(&g_modem, now);
+        bool booted = g_modem.booted;
+        const ms_profile_t *current = g_modem.profile;
         msim_unlock();
+        /* The USB device is on the bus only while the modem operates. */
+        if (current != profile) {
+            profile = current;
+            usb_set_profile(profile);
+        }
+        usb_set_connected(booted);
+        gnss_poll();
     }
 }
 
@@ -91,10 +101,14 @@ void app_main(void)
     msim_lock();
     ms_init(&g_modem, profile ? profile : &ms_profile_generic, &io, msim_now());
     g_modem.cfg.baud = g_modem.baud = CONFIG_MSIM_UART_BAUD;
+    ms_port_open(&g_modem, PORT_USB_AT);
+    ms_port_open(&g_modem, PORT_USB_MODEM);
     msim_unlock();
 
+    ESP_ERROR_CHECK(usb_init());
     wifi_start();
     ESP_ERROR_CHECK(control_start());
+    gnss_start();
     xTaskCreate(modem_task, "modem", 6144, NULL, 10, NULL);
     ESP_LOGI(TAG, "Modem simulator started, profile %s", g_modem.profile->name);
 }

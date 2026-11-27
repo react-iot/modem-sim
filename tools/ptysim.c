@@ -28,16 +28,17 @@ static uint32_t now_ms(void)
     return (uint32_t)(ts.tv_sec * 1000u + ts.tv_nsec / 1000000u);
 }
 
-static void io_write(void *ctx, const uint8_t *data, size_t len)
+static void io_write(void *ctx, int port, const uint8_t *data, size_t len)
 {
     (void)ctx;
+    (void)port;
     if (write(pty_fd, data, len) < 0) {
         perror("write");
     }
 }
 
-static void io_enter(void *ctx) { (void)ctx; fprintf(stderr, "[data mode: start]\n"); }
-static void io_exit(void *ctx) { (void)ctx; fprintf(stderr, "[data mode: end]\n"); }
+static void io_enter(void *ctx, int port) { (void)ctx; (void)port; fprintf(stderr, "[data mode: start]\n"); }
+static void io_exit(void *ctx, int port) { (void)ctx; (void)port; fprintf(stderr, "[data mode: end]\n"); }
 
 int main(int argc, char **argv)
 {
@@ -67,10 +68,10 @@ int main(int argc, char **argv)
             uint8_t buf[256];
             ssize_t n = read(pty_fd, buf, sizeof(buf));
             if (n > 0) {
-                if (!ms_in_data_mode(&m)) {
-                    ms_rx(&m, buf, (size_t)n, now);
+                if (!ms_in_data_mode(&m, 0)) {
+                    ms_rx(&m, 0, buf, (size_t)n, now);
                 } else {
-                    ms_data_rx(&m, buf, (size_t)n, now);
+                    ms_data_rx(&m, 0, buf, (size_t)n, now);
                 }
             }
         }

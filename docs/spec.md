@@ -15,9 +15,9 @@ makes each of these conditions available in less than one second.
 | Phase | Content | Status |
 |---|---|---|
 | 1 | AT engine, UART, PPP server, NAPT, fault injection, web page, REST API. ESP32-S3 DevKit with jumper wires. | Code complete. Hardware test is open. |
-| 2 | USB composite device: CDC-ACM AT port + CDC-ECM/NCM network port (TinyUSB). pytest fixtures for the REST API. | Not started |
+| 2 | USB composite device with the Quectel layout (DM, NMEA, AT, modem). GNSS from gpsd or the API. | Code complete. Hardware test is open. |
 | 3 | PCB: an mPCIe card and an M.2 Key B 3042 card from one schematic, made by JLCPCB. See `hardware.md`. | Design input and BOM written |
-| 4 | QMI and MBIM for Linux hosts with ModemManager. | Not started |
+| 4 | QMI and MBIM. Needs a chip with more USB endpoints (for example ESP32-P4), or fewer serial ports. | Not started |
 | Optional | Programmable current load on the 3.3 V rail (real modems use peaks of about 2 A). | Idea |
 
 ## Architecture
@@ -32,8 +32,8 @@ makes each of these conditions available in less than one second.
 ```
 
 The core is portable C with no operating system calls. The same code runs in
-the unit tests, in `ptysim` and in the firmware. A phase 2 USB port needs only
-a new transport in the firmware.
+the unit tests, in `ptysim` and in the firmware. The core has three AT ports
+(UART, USB AT, USB modem) that share one modem state.
 
 ## Registration model
 
@@ -55,5 +55,8 @@ See [`hardware.md`](hardware.md).
 
 1. Test phase 1 on an ESP32-S3 DevKit with a Linux `pppd` host and with an
    `esp_modem` host.
-2. Measure the PPP throughput at 115200 bit/s and at 921600 bit/s.
-3. Decide if WiFi settings stay in `menuconfig` or move to a setup page.
+2. Test the USB device with a Linux host: `option` driver, ModemManager, PPP
+   on `ttyUSB3`, NMEA on `ttyUSB1`.
+3. Test the gpsd client with a real gpsd server.
+4. Measure the PPP throughput at 115200 bit/s and at 921600 bit/s.
+5. Decide if WiFi settings stay in `menuconfig` or move to a setup page.

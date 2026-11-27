@@ -76,6 +76,10 @@ enum {
     CME_BAD_PASSWORD = 16,
     CME_NO_NETWORK = 30,
     CME_BAD_PARAM = 50,
+    CME_GNSS_PARAM = 501,
+    CME_GNSS_ONGOING = 504,
+    CME_GNSS_NOT_ACTIVE = 505,
+    CME_GNSS_NO_FIX = 516,
 };
 
 typedef enum { T_EXEC, T_SET, T_READ, T_TEST } ctype_t;
@@ -100,55 +104,64 @@ static void set_baud(ms_modem_t *m, uint32_t baud)
     }
 }
 
+static int cur_index(const ms_modem_t *m)
+{
+    return (int)(m->cur - m->ports);
+}
+
+/* Send the buffered output of the current port. */
 static void tx_flush(ms_modem_t *m)
 {
-    if (m->tx_len > 0) {
-        m->io.write(m->io.ctx, m->tx, m->tx_len);
-        m->tx_len = 0;
+    ms_port_t *p = m->cur;
+    int port = cur_index(m);
+    if (p->tx_len > 0) {
+        m->io.write(m->io.ctx, port, p->tx, p->tx_len);
+        p->tx_len = 0;
     }
-    m->tx_delayed = false;
-    if (m->pending_baud) {
+    p->tx_delayed = false;
+    if (port == 0 && m->pending_baud) {
         set_baud(m, m->pending_baud);
         m->pending_baud = 0;
     }
-    if (m->pending_data_enter) {
-        m->pending_data_enter = false;
-        m->data_mode = true;
+    if (p->pending_data_enter) {
+        p->pending_data_enter = false;
+        p->data_mode = true;
+        m->data_port = port;
         if (m->io.data_enter) {
-            m->io.data_enter(m->io.ctx);
+            m->io.data_enter(m->io.ctx, port);
         }
     }
 }
 
 static void tx_put(ms_modem_t *m, const char *s, size_t n)
 {
-    if (m->tx_len + n > MS_TX_MAX && !m->tx_delayed) {
-        m->io.write(m->io.ctx, m->tx, m->tx_len);
-        m->tx_len = 0;
+    if (m->cur->tx_len + n > MS_TX_MAX && !m->cur->tx_delayed) {
+        m->io.write(m->io.ctx, cur_index(m), m->cur->tx, m->cur->tx_len);
+        m->cur->tx_len = 0;
     }
-    if (n > MS_TX_MAX - m->tx_len) {
-        n = MS_TX_MAX - m->tx_len;
+    if (n > MS_TX_MAX - m->cur->tx_len) {
+        n = MS_TX_MAX - m->cur->tx_len;
     }
-    memcpy(m->tx + m->tx_len, s, n);
-    m->tx_len += n;
+    memcpy(m->cur->tx + m->cur->tx_len, s, n);
+    m->cur->tx_len += n;
 }
 
 /* Release the buffered output: immediately, after the fault delay, or never. */
 static void tx_commit(ms_modem_t *m, uint32_t now, bool is_reply)
 {
     if (m->cfg.mute) {
-        m->tx_len = 0;
-        m->tx_delayed = false;
-        m->pending_data_enter = false;
+        m->cur->tx_len = 0;
+        m->cur->tx_delayed = false;
+        m->cur->pending_data_enter = false;
         m->pending_baud = 0;
         return;
     }
     if (is_reply && m->cfg.reply_delay_ms > 0) {
-        m->tx_delayed = true;
-        m->tx_deadline = now + m->cfg.reply_delay_ms;
+        m->cur->tx_delayed = true;
+        m->cur->tx_deadline = now + m->cfg.reply_delay_ms;
         return;
     }
-    if (!m->tx_delayed) {
+    if (!m->cur->tx_delayed) {
         tx_flush(m);
     }
 }
@@ -167,7 +180,7 @@ static void out_info(ms_modem_t *m, const char *fmt, ...)
     if ((size_t)n >= sizeof(buf)) {
         n = sizeof(buf) - 1;
     }
-    if (m->verbose) {
+    if (m->cur->verbose) {
         tx_put(m, "\r\n", 2);
     }
     tx_put(m, buf, (size_t)n);
@@ -177,10 +190,10 @@ static void out_info(ms_modem_t *m, const char *fmt, ...)
 /* Result code, for example OK or NO CARRIER. */
 static void out_result(ms_modem_t *m, const char *text, int numeric)
 {
-    if (m->quiet) {
+    if (m->cur->quiet) {
         return;
     }
-    if (m->verbose) {
+    if (m->cur->verbose) {
         tx_put(m, "\r\n", 2);
         tx_put(m, text, strlen(text));
         tx_put(m, "\r\n", 2);
@@ -203,6 +216,10 @@ static const char *cme_text(int code)
     case CME_BAD_PASSWORD: return "incorrect password";
     case CME_NO_NETWORK: return "no network service";
     case CME_BAD_PARAM: return "invalid parameter";
+    case CME_GNSS_PARAM: return "Invalid parameter";
+    case CME_GNSS_ONGOING: return "Session is ongoing";
+    case CME_GNSS_NOT_ACTIVE: return "Session not active";
+    case CME_GNSS_NO_FIX: return "Not fixed now";
     default: return "unknown";
     }
 }
@@ -214,7 +231,7 @@ static void out_final(ms_modem_t *m, int res)
     }
     if (res == R_OK) {
         out_result(m, "OK", 0);
-    } else if (res >= 1000 && m->cmee != 0 && !m->quiet) {
+    } else if (res >= 1000 && m->cmee != 0 && !m->cur->quiet) {
         char buf[64];
         int n;
         if (m->cmee == 2) {
@@ -228,10 +245,10 @@ static void out_final(ms_modem_t *m, int res)
     }
 }
 
-/* Unsolicited result code. Not sent in data mode or before boot. */
+/* Unsolicited result code. It goes to each open port that is in command mode. */
 static void out_urc(ms_modem_t *m, uint32_t now, const char *fmt, ...)
 {
-    if (!m->booted || m->data_mode) {
+    if (!m->booted) {
         return;
     }
     char buf[120];
@@ -245,10 +262,18 @@ static void out_urc(ms_modem_t *m, uint32_t now, const char *fmt, ...)
     if ((size_t)n >= sizeof(buf)) {
         n = sizeof(buf) - 1;
     }
-    tx_put(m, "\r\n", 2);
-    tx_put(m, buf, (size_t)n);
-    tx_put(m, "\r\n", 2);
-    tx_commit(m, now, false);
+    ms_port_t *prev = m->cur;
+    for (int i = 0; i < MS_MAX_PORTS; i++) {
+        if (!m->ports[i].open || m->ports[i].data_mode) {
+            continue;
+        }
+        m->cur = &m->ports[i];
+        tx_put(m, "\r\n", 2);
+        tx_put(m, buf, (size_t)n);
+        tx_put(m, "\r\n", 2);
+        tx_commit(m, now, false);
+    }
+    m->cur = prev;
     if (!m->cfg.mute && m->io.ring) {
         m->io.ring(m->io.ctx);
     }
@@ -348,9 +373,14 @@ bool ms_is_registered(const ms_modem_t *m)
     return reg_ok(m->reg);
 }
 
-bool ms_in_data_mode(const ms_modem_t *m)
+bool ms_in_data_mode(const ms_modem_t *m, int port)
 {
-    return m->data_mode;
+    return m->ports[port].data_mode;
+}
+
+int ms_data_port(const ms_modem_t *m)
+{
+    return m->data_port;
 }
 
 static bool radio_on(const ms_modem_t *m)
@@ -368,20 +398,35 @@ static void reg_urc(ms_modem_t *m, uint32_t now, const char *name, uint8_t mode)
     }
 }
 
-static void end_data(ms_modem_t *m, uint32_t now, bool notify_io)
+/* Take the data port back to command mode. Returns the port, or NULL. */
+static ms_port_t *leave_data(ms_modem_t *m, bool notify_io)
 {
-    if (!m->data_mode) {
-        return;
+    int port = m->data_port;
+    if (port < 0) {
+        return NULL;
     }
-    m->data_mode = false;
+    m->ports[port].data_mode = false;
+    m->data_port = -1;
     for (int i = 0; i < MS_MAX_PDP; i++) {
         m->pdp[i].active = false;
     }
     if (notify_io && m->io.data_exit) {
-        m->io.data_exit(m->io.ctx);
+        m->io.data_exit(m->io.ctx, port);
     }
+    return &m->ports[port];
+}
+
+static void end_data(ms_modem_t *m, uint32_t now, bool notify_io)
+{
+    ms_port_t *p = leave_data(m, notify_io);
+    if (p == NULL) {
+        return;
+    }
+    ms_port_t *prev = m->cur;
+    m->cur = p;
     out_result(m, "NO CARRIER", 3);
     tx_commit(m, now, false);
+    m->cur = prev;
 }
 
 static void set_reg(ms_modem_t *m, uint8_t reg, uint32_t now)
@@ -906,7 +951,11 @@ static int dial(ms_modem_t *m, unsigned cid)
     ms_pdp_t *p = &m->pdp[cid - 1];
     bool apn_ok = m->cfg.apn_required[0] == '\0' ||
                   (p->defined && strcmp(p->apn, m->cfg.apn_required) == 0);
-    if (!attached(m) || m->cfg.dial_fail || !apn_ok) {
+    bool busy = m->data_port >= 0; /* one data session at a time */
+    for (int i = 0; i < MS_MAX_PORTS; i++) {
+        busy = busy || m->ports[i].pending_data_enter;
+    }
+    if (!attached(m) || m->cfg.dial_fail || !apn_ok || busy) {
         out_result(m, "NO CARRIER", 3);
         return R_NONE;
     }
@@ -916,7 +965,7 @@ static int dial(ms_modem_t *m, unsigned cid)
     }
     p->active = true;
     out_result(m, "CONNECT", 1);
-    m->pending_data_enter = true;
+    m->cur->pending_data_enter = true;
     return R_NONE;
 }
 
@@ -974,7 +1023,9 @@ static int h_ipr(ms_modem_t *m, ctype_t t, char *args, uint32_t now)
         if (!parse_uint(next_arg(&args), 921600, &baud) || !baud_valid(baud)) {
             return MS_CME(CME_BAD_PARAM);
         }
-        m->pending_baud = baud; /* the OK goes out at the old bit rate */
+        if (cur_index(m) == 0) { /* a USB port has no bit rate */
+            m->pending_baud = baud; /* the OK goes out at the old bit rate */
+        }
     } else {
         return R_ERROR;
     }
@@ -1050,6 +1101,251 @@ static int h_qpowd(ms_modem_t *m, ctype_t t, char *args, uint32_t now)
     return R_NONE;
 }
 
+
+/* --------------------------------------------------------------------- GNSS */
+
+#define GNSS_DEFAULT_UTC 1767225600u /* 2026-01-01 00:00:00 */
+
+typedef struct {
+    int year, month, day, hour, min, sec;
+} utc_t;
+
+static uint32_t gnss_now(const ms_modem_t *m, uint32_t now)
+{
+    return m->gnss_utc + (now - m->gnss_utc_at) / 1000u;
+}
+
+static utc_t utc_split(uint32_t t)
+{
+    utc_t u;
+    uint32_t days = t / 86400u;
+    uint32_t rem = t % 86400u;
+    u.hour = (int)(rem / 3600u);
+    u.min = (int)(rem % 3600u / 60u);
+    u.sec = (int)(rem % 60u);
+    /* Civil date from the day count (algorithm of H. Hinnant). */
+    uint32_t z = days + 719468u;
+    uint32_t era = z / 146097u;
+    uint32_t doe = z - era * 146097u;
+    uint32_t yoe = (doe - doe / 1460u + doe / 36524u - doe / 146096u) / 365u;
+    uint32_t doy = doe - (365u * yoe + yoe / 4u - yoe / 100u);
+    uint32_t mp = (5u * doy + 2u) / 153u;
+    u.day = (int)(doy - (153u * mp + 2u) / 5u + 1u);
+    u.month = (int)(mp < 10u ? mp + 3u : mp - 9u);
+    u.year = (int)(yoe + era * 400u) + (u.month <= 2 ? 1 : 0);
+    return u;
+}
+
+/* Coordinate as (d)ddmm.mmmm or (d)ddmm.mmmmmm. */
+static void nmea_coord(char *dst, size_t size, int32_t udeg, int deg_digits, int frac_digits)
+{
+    int64_t a = udeg < 0 ? -(int64_t)udeg : (int64_t)udeg;
+    int64_t umin = a * 60; /* 1e-6 minute */
+    int deg = (int)(umin / 60000000);
+    int64_t rem = umin % 60000000;
+    if (frac_digits == 4) {
+        snprintf(dst, size, "%0*d%02d.%04d", deg_digits, deg, (int)(rem / 1000000),
+                 (int)(rem % 1000000 / 100));
+    } else {
+        snprintf(dst, size, "%0*d%02d.%06d", deg_digits, deg, (int)(rem / 1000000),
+                 (int)(rem % 1000000));
+    }
+}
+
+static void tenths(char *dst, size_t size, int32_t v)
+{
+    snprintf(dst, size, "%s%d.%d", v < 0 ? "-" : "", (int)((v < 0 ? -v : v) / 10),
+             (int)((v < 0 ? -v : v) % 10));
+}
+
+bool ms_gnss_active(const ms_modem_t *m)
+{
+    return m->booted && m->gnss_on;
+}
+
+void ms_gnss_set(ms_modem_t *m, const ms_gnss_t *gnss, uint32_t utc, uint32_t now)
+{
+    m->cfg.gnss = *gnss;
+    if (utc != 0) {
+        m->gnss_utc = utc;
+        m->gnss_utc_at = now;
+    }
+}
+
+static size_t nmea_sentence(char *dst, size_t size, const char *body)
+{
+    unsigned sum = 0;
+    for (const char *p = body; *p; p++) {
+        sum ^= (unsigned char)*p;
+    }
+    int n = snprintf(dst, size, "$%s*%02X\r\n", body, sum & 0xffu);
+    return (n < 0 || (size_t)n >= size) ? 0 : (size_t)n;
+}
+
+static void nmea_gga(const ms_modem_t *m, char *body, size_t size, uint32_t now)
+{
+    const ms_gnss_t *g = &m->cfg.gnss;
+    utc_t u = utc_split(gnss_now(m, now));
+    if (!g->fix) {
+        snprintf(body, size, "GPGGA,%02d%02d%02d.00,,,,,0,00,99.9,,M,,M,,", u.hour, u.min, u.sec);
+        return;
+    }
+    char lat[16], lon[16], hdop[16], alt[16];
+    nmea_coord(lat, sizeof(lat), g->lat_udeg, 2, 4);
+    nmea_coord(lon, sizeof(lon), g->lon_udeg, 3, 4);
+    tenths(hdop, sizeof(hdop), g->hdop_d);
+    tenths(alt, sizeof(alt), g->alt_dm);
+    snprintf(body, size, "GPGGA,%02d%02d%02d.00,%s,%c,%s,%c,1,%02d,%s,%s,M,0.0,M,,", u.hour, u.min,
+             u.sec, lat, g->lat_udeg < 0 ? 'S' : 'N', lon, g->lon_udeg < 0 ? 'W' : 'E', (int)g->sats,
+             hdop, alt);
+}
+
+static void nmea_rmc(const ms_modem_t *m, char *body, size_t size, uint32_t now)
+{
+    const ms_gnss_t *g = &m->cfg.gnss;
+    utc_t u = utc_split(gnss_now(m, now));
+    if (!g->fix) {
+        snprintf(body, size, "GPRMC,%02d%02d%02d.00,V,,,,,,,%02d%02d%02d,,,N", u.hour, u.min, u.sec,
+                 u.day, u.month, u.year % 100);
+        return;
+    }
+    char lat[16], lon[16], knots[16], course[16];
+    nmea_coord(lat, sizeof(lat), g->lat_udeg, 2, 4);
+    nmea_coord(lon, sizeof(lon), g->lon_udeg, 3, 4);
+    tenths(knots, sizeof(knots), (int32_t)((int64_t)g->speed_dkmh * 1000 / 1852));
+    tenths(course, sizeof(course), g->course_ddeg);
+    snprintf(body, size, "GPRMC,%02d%02d%02d.00,A,%s,%c,%s,%c,%s,%s,%02d%02d%02d,,,A", u.hour, u.min,
+             u.sec, lat, g->lat_udeg < 0 ? 'S' : 'N', lon, g->lon_udeg < 0 ? 'W' : 'E', knots, course,
+             u.day, u.month, u.year % 100);
+}
+
+int ms_gnss_nmea(const ms_modem_t *m, char *buf, size_t size, uint32_t now)
+{
+    if (!ms_gnss_active(m)) {
+        return 0;
+    }
+    char body[120];
+    size_t n;
+    nmea_gga(m, body, sizeof(body), now);
+    n = nmea_sentence(buf, size, body);
+    nmea_rmc(m, body, sizeof(body), now);
+    n += nmea_sentence(buf + n, size - n, body);
+    return (int)n;
+}
+
+static int h_qgps(ms_modem_t *m, ctype_t t, char *args, uint32_t now)
+{
+    (void)now;
+    if (t == T_READ) {
+        out_info(m, "+QGPS: %d", m->gnss_on ? 1 : 0);
+        return R_OK;
+    }
+    if (t == T_TEST) {
+        out_info(m, "+QGPS: (1-4),(1-255),(1-1000),(0-1000),(1-65535)");
+        return R_OK;
+    }
+    if (t != T_SET) {
+        return R_ERROR;
+    }
+    unsigned mode;
+    if (!parse_uint(next_arg(&args), 4, &mode) || mode == 0) {
+        return MS_CME(CME_GNSS_PARAM);
+    }
+    if (m->gnss_on) {
+        return MS_CME(CME_GNSS_ONGOING);
+    }
+    m->gnss_on = true;
+    return R_OK;
+}
+
+static int h_qgpsend(ms_modem_t *m, ctype_t t, char *args, uint32_t now)
+{
+    (void)args; (void)now;
+    if (t == T_TEST) {
+        return R_OK;
+    }
+    if (!m->gnss_on) {
+        return MS_CME(CME_GNSS_NOT_ACTIVE);
+    }
+    m->gnss_on = false;
+    return R_OK;
+}
+
+static int h_qgpsloc(ms_modem_t *m, ctype_t t, char *args, uint32_t now)
+{
+    const ms_gnss_t *g = &m->cfg.gnss;
+    unsigned mode = 0;
+    if (t == T_TEST) {
+        out_info(m, "+QGPSLOC: (0-2)");
+        return R_OK;
+    }
+    if (t == T_SET && !parse_uint(next_arg(&args), 2, &mode)) {
+        return MS_CME(CME_GNSS_PARAM);
+    }
+    if (!m->gnss_on) {
+        return MS_CME(CME_GNSS_NOT_ACTIVE);
+    }
+    if (!g->fix) {
+        return MS_CME(CME_GNSS_NO_FIX);
+    }
+    char pos[48], lat[20], lon[20], hdop[16], alt[16], kmh[16], knots[16];
+    char ns = g->lat_udeg < 0 ? 'S' : 'N';
+    char ew = g->lon_udeg < 0 ? 'W' : 'E';
+    if (mode == 2) {
+        int64_t la = g->lat_udeg < 0 ? -(int64_t)g->lat_udeg : g->lat_udeg;
+        int64_t lo = g->lon_udeg < 0 ? -(int64_t)g->lon_udeg : g->lon_udeg;
+        snprintf(pos, sizeof(pos), "%s%d.%05d,%s%d.%05d", g->lat_udeg < 0 ? "-" : "",
+                 (int)(la / 1000000), (int)(la % 1000000 / 10), g->lon_udeg < 0 ? "-" : "",
+                 (int)(lo / 1000000), (int)(lo % 1000000 / 10));
+    } else if (mode == 1) {
+        nmea_coord(lat, sizeof(lat), g->lat_udeg, 2, 6);
+        nmea_coord(lon, sizeof(lon), g->lon_udeg, 3, 6);
+        snprintf(pos, sizeof(pos), "%s,%c,%s,%c", lat, ns, lon, ew);
+    } else {
+        nmea_coord(lat, sizeof(lat), g->lat_udeg, 2, 4);
+        nmea_coord(lon, sizeof(lon), g->lon_udeg, 3, 4);
+        snprintf(pos, sizeof(pos), "%s%c,%s%c", lat, ns, lon, ew);
+    }
+    utc_t u = utc_split(gnss_now(m, now));
+    tenths(hdop, sizeof(hdop), g->hdop_d);
+    tenths(alt, sizeof(alt), g->alt_dm);
+    tenths(kmh, sizeof(kmh), g->speed_dkmh);
+    tenths(knots, sizeof(knots), (int32_t)((int64_t)g->speed_dkmh * 1000 / 1852));
+    out_info(m, "+QGPSLOC: %02d%02d%02d.0,%s,%s,%s,3,%03d.%02d,%s,%s,%02d%02d%02d,%02d", u.hour, u.min,
+             u.sec, pos, hdop, alt, (int)(g->course_ddeg / 10), (int)(g->course_ddeg % 10 * 6), kmh,
+             knots, u.day, u.month, u.year % 100, (int)g->sats);
+    return R_OK;
+}
+
+static int h_qgpsgnmea(ms_modem_t *m, ctype_t t, char *args, uint32_t now)
+{
+    if (t == T_TEST) {
+        out_info(m, "+QGPSGNMEA: (\"GGA\",\"RMC\")");
+        return R_OK;
+    }
+    if (t != T_SET) {
+        return R_ERROR;
+    }
+    char *type = next_arg(&args);
+    char body[120], line[130];
+    if (!m->gnss_on) {
+        return MS_CME(CME_GNSS_NOT_ACTIVE);
+    }
+    if (type != NULL && strcmp(type, "GGA") == 0) {
+        nmea_gga(m, body, sizeof(body), now);
+    } else if (type != NULL && strcmp(type, "RMC") == 0) {
+        nmea_rmc(m, body, sizeof(body), now);
+    } else {
+        return MS_CME(CME_GNSS_PARAM);
+    }
+    size_t n = nmea_sentence(line, sizeof(line), body);
+    if (n >= 2) {
+        line[n - 2] = '\0'; /* out_info adds the line end */
+    }
+    out_info(m, "+QGPSGNMEA: %s", line);
+    return R_OK;
+}
+
 typedef struct {
     const char *name;
     handler_t fn;
@@ -1093,6 +1389,11 @@ static const command_t commands[] = {
     {"+QINISTAT", h_qinistat, true},
     {"+QSIMSTAT", h_qsimstat, true},
     {"+QPOWD", h_qpowd, true},
+    {"+QGPS", h_qgps, true},
+    {"+QGPSEND", h_qgpsend, true},
+    {"+QGPSLOC", h_qgpsloc, true},
+    {"+QGPSGNMEA", h_qgpsgnmea, true},
+    {"+QGPSCFG", h_ok, true},
     {"+QCFG", h_ok, true},
     {"+QURCCFG", h_ok, true},
     {"+QICSGP", h_ok, true},
@@ -1100,11 +1401,16 @@ static const command_t commands[] = {
 
 /* ------------------------------------------------------------------- parser */
 
+static void port_defaults(ms_port_t *p)
+{
+    p->echo = true;
+    p->verbose = true;
+    p->quiet = false;
+}
+
 static void session_defaults(ms_modem_t *m)
 {
-    m->echo = true;
-    m->verbose = true;
-    m->quiet = false;
+    port_defaults(m->cur);
     m->cmee = 1;
     m->creg_mode = 0;
     m->cgreg_mode = 0;
@@ -1212,13 +1518,13 @@ static void run_line(ms_modem_t *m, char *line, uint32_t now)
         char c = (char)toupper((unsigned char)*p++);
         switch (c) {
         case 'E':
-            m->echo = basic_number(&p) != 0;
+            m->cur->echo = basic_number(&p) != 0;
             break;
         case 'V':
-            m->verbose = basic_number(&p) != 0;
+            m->cur->verbose = basic_number(&p) != 0;
             break;
         case 'Q':
-            m->quiet = basic_number(&p) != 0;
+            m->cur->quiet = basic_number(&p) != 0;
             break;
         case 'Z':
             basic_number(&p);
@@ -1281,52 +1587,55 @@ static void run_line(ms_modem_t *m, char *line, uint32_t now)
     tx_commit(m, now, true);
 }
 
-void ms_rx(ms_modem_t *m, const uint8_t *data, size_t len, uint32_t now)
+void ms_rx(ms_modem_t *m, int port, const uint8_t *data, size_t len, uint32_t now)
 {
-    if (!m->booted || m->data_mode) {
+    ms_port_t *p = &m->ports[port];
+    if (!m->booted || !p->open) {
         return;
     }
-    for (size_t i = 0; i < len && !m->data_mode; i++) {
+    m->cur = p;
+    for (size_t i = 0; i < len && !p->data_mode && m->booted; i++) {
         char c = (char)data[i];
-        if (m->echo && !m->cfg.mute) {
-            m->io.write(m->io.ctx, &data[i], 1);
+        if (p->echo && !m->cfg.mute) {
+            m->io.write(m->io.ctx, port, &data[i], 1);
         }
         if (c == '\r') {
-            if (m->line_len >= 2) {
-                bool overflow = m->line_overflow;
-                m->line[m->line_len] = '\0';
-                m->line_len = 0;
-                m->line_overflow = false;
+            if (p->line_len >= 2) {
+                bool overflow = p->line_overflow;
+                p->line[p->line_len] = '\0';
+                p->line_len = 0;
+                p->line_overflow = false;
                 if (overflow) {
                     out_final(m, R_ERROR);
                     tx_commit(m, now, true);
                 } else {
-                    run_line(m, m->line + 2, now);
+                    run_line(m, p->line + 2, now);
+                    m->cur = p;
                 }
             }
-            m->line_len = 0;
-            m->line_overflow = false;
+            p->line_len = 0;
+            p->line_overflow = false;
         } else if (c == '\n') {
             /* ignore */
         } else if (c == 0x08 || c == 0x7f) {
-            if (m->line_len > 0) {
-                m->line_len--;
+            if (p->line_len > 0) {
+                p->line_len--;
             }
-        } else if (m->line_len == 0) {
+        } else if (p->line_len == 0) {
             /* A command line starts with "AT". Other bytes are noise. */
             if (c == 'A' || c == 'a') {
-                m->line[m->line_len++] = c;
+                p->line[p->line_len++] = c;
             }
-        } else if (m->line_len == 1) {
+        } else if (p->line_len == 1) {
             if (c == 'T' || c == 't') {
-                m->line[m->line_len++] = c;
+                p->line[p->line_len++] = c;
             } else if (c != 'A' && c != 'a') {
-                m->line_len = 0;
+                p->line_len = 0;
             }
-        } else if (m->line_len < MS_LINE_MAX - 1) {
-            m->line[m->line_len++] = c;
+        } else if (p->line_len < MS_LINE_MAX - 1) {
+            p->line[p->line_len++] = c;
         } else {
-            m->line_overflow = true;
+            p->line_overflow = true;
         }
     }
 }
@@ -1352,6 +1661,8 @@ static void config_defaults(ms_config_t *c)
     c->tac = 0x1A2B;
     c->cell_id = 0x1A2B3C4;
     copy_str(c->ip, sizeof(c->ip), "10.64.64.2");
+    c->gnss.hdop_d = 9;
+    c->gnss.sats = 8;
     c->baud = 115200;
     c->boot_ms = 3000;
     c->search_ms = 2000;
@@ -1363,10 +1674,23 @@ void ms_init(ms_modem_t *m, const ms_profile_t *profile, const ms_io_t *io, uint
     m->profile = profile;
     m->io = *io;
     m->dtr = true;
+    m->data_port = -1;
+    m->cur = &m->ports[0];
+    m->ports[0].open = true;
     config_defaults(&m->cfg);
     m->baud = m->cfg.baud;
+    m->gnss_utc = GNSS_DEFAULT_UTC;
+    m->gnss_utc_at = now;
     ms_reset(m, now);
     m->reset_count = 0;
+}
+
+void ms_port_open(ms_modem_t *m, int port)
+{
+    if (port > 0 && port < MS_MAX_PORTS && !m->ports[port].open) {
+        port_defaults(&m->ports[port]);
+        m->ports[port].open = true;
+    }
 }
 
 void ms_set_profile(ms_modem_t *m, const ms_profile_t *profile, uint32_t now)
@@ -1377,39 +1701,44 @@ void ms_set_profile(ms_modem_t *m, const ms_profile_t *profile, uint32_t now)
 
 void ms_power_off(ms_modem_t *m)
 {
-    if (m->data_mode) {
-        m->data_mode = false;
-        if (m->io.data_exit) {
-            m->io.data_exit(m->io.ctx);
-        }
-    }
+    leave_data(m, true);
     /* Output that is not sent yet is lost, as on a real module. */
-    m->tx_len = 0;
-    m->tx_delayed = false;
-    m->pending_data_enter = false;
+    for (int i = 0; i < MS_MAX_PORTS; i++) {
+        ms_port_t *p = &m->ports[i];
+        p->tx_len = 0;
+        p->tx_delayed = false;
+        p->pending_data_enter = false;
+        p->line_len = 0;
+        p->line_overflow = false;
+    }
     m->pending_baud = 0;
     m->powered = false;
     m->booted = false;
     m->reg = MS_REG_IDLE;
     m->reg_pending = false;
-    m->line_len = 0;
-    m->line_overflow = false;
     memset(m->pdp, 0, sizeof(m->pdp));
 }
 
 void ms_reset(ms_modem_t *m, uint32_t now)
 {
     /* Deliver a reply that is complete (for example the OK of AT+CFUN=1,1). */
-    if (m->booted && !m->tx_delayed && !m->cfg.mute && m->tx_len > 0) {
-        m->io.write(m->io.ctx, m->tx, m->tx_len);
+    for (int i = 0; i < MS_MAX_PORTS; i++) {
+        ms_port_t *p = &m->ports[i];
+        if (m->booted && !p->tx_delayed && !m->cfg.mute && p->tx_len > 0) {
+            m->io.write(m->io.ctx, i, p->tx, p->tx_len);
+        }
     }
     ms_power_off(m);
     session_defaults(m);
+    for (int i = 0; i < MS_MAX_PORTS; i++) {
+        port_defaults(&m->ports[i]);
+    }
     set_baud(m, m->cfg.baud); /* AT+IPR is not kept through a reset */
     m->powered = true;
     m->cfun = 1;
     m->cops_dereg = false;
     m->cgatt_detached = false;
+    m->gnss_on = m->cfg.gnss_auto;
     m->pin_ok = false;
     m->pin_tries = 0;
     m->boot_deadline = now + m->cfg.boot_ms;
@@ -1441,13 +1770,17 @@ void ms_tick(ms_modem_t *m, uint32_t now)
         }
         boot_complete(m, now);
     }
-    if (m->tx_delayed && time_reached(now, m->tx_deadline)) {
-        if (m->cfg.mute) {
-            m->tx_len = 0;
-            m->tx_delayed = false;
-            m->pending_data_enter = false;
-        } else {
-            tx_flush(m);
+    for (int i = 0; i < MS_MAX_PORTS; i++) {
+        ms_port_t *p = &m->ports[i];
+        if (p->tx_delayed && time_reached(now, p->tx_deadline)) {
+            m->cur = p;
+            if (m->cfg.mute) {
+                p->tx_len = 0;
+                p->tx_delayed = false;
+                p->pending_data_enter = false;
+            } else {
+                tx_flush(m);
+            }
         }
     }
     if (m->reg_pending && time_reached(now, m->reg_deadline)) {
@@ -1485,26 +1818,27 @@ void ms_set_dtr(ms_modem_t *m, bool asserted, uint32_t now)
 {
     bool dropped = m->dtr && !asserted;
     m->dtr = asserted;
-    if (dropped && m->dtr_mode == 2) {
+    if (dropped && m->dtr_mode == 2 && m->data_port == 0) {
         end_data(m, now, true);
     }
 }
 
-bool ms_data_rx(ms_modem_t *m, const uint8_t *data, size_t len, uint32_t now)
+bool ms_data_rx(ms_modem_t *m, int port, const uint8_t *data, size_t len, uint32_t now)
 {
-    if (!m->data_mode || len != 3 || memcmp(data, "+++", 3) != 0) {
+    if (m->data_port != port || len != 3 || memcmp(data, "+++", 3) != 0) {
         return false;
     }
-    m->data_mode = false;
-    for (int i = 0; i < MS_MAX_PDP; i++) {
-        m->pdp[i].active = false;
-    }
-    if (m->io.data_exit) {
-        m->io.data_exit(m->io.ctx);
-    }
+    m->cur = leave_data(m, true);
     out_result(m, "OK", 0);
     tx_commit(m, now, false);
     return true;
+}
+
+void ms_hangup(ms_modem_t *m, int port, uint32_t now)
+{
+    if (m->data_port == port && m->dtr_mode == 2) {
+        end_data(m, now, true);
+    }
 }
 
 void ms_data_closed(ms_modem_t *m, uint32_t now)
@@ -1530,6 +1864,43 @@ static bool parse_int(const char *s, int lo, int hi, int *out)
         return false;
     }
     *out = (int)v;
+    return true;
+}
+
+/* Decimal text to an integer with "scale" units for 1, for example
+ * "-31.9523" with scale 1000000 gives -31952300. */
+static bool parse_fixed(const char *s, int32_t scale, int32_t lo, int32_t hi, int32_t *out)
+{
+    bool neg = *s == '-';
+    if (neg || *s == '+') {
+        s++;
+    }
+    if (!isdigit((unsigned char)*s)) {
+        return false;
+    }
+    int64_t v = 0;
+    for (; isdigit((unsigned char)*s); s++) {
+        v = v * 10 + (*s - '0');
+        if (v > 100000) {
+            return false;
+        }
+    }
+    v *= scale;
+    if (*s == '.') {
+        int32_t unit = scale;
+        for (s++; isdigit((unsigned char)*s); s++) {
+            unit /= 10;
+            v += (int64_t)(*s - '0') * unit;
+        }
+    }
+    if (*s != '\0') {
+        return false;
+    }
+    v = neg ? -v : v;
+    if (v < lo || v > hi) {
+        return false;
+    }
+    *out = (int32_t)v;
     return true;
 }
 
@@ -1659,6 +2030,42 @@ bool ms_ctl_set(ms_modem_t *m, const char *key, const char *value, uint32_t now)
         if (ok) {
             ms_set_rf_kill(m, b, now);
         }
+    } else if (strcmp(key, "gps_fix") == 0) {
+        ok = parse_bool(value, &b);
+        if (ok) {
+            c->gnss.fix = b;
+        }
+    } else if (strcmp(key, "gps_auto") == 0) {
+        ok = parse_bool(value, &b);
+        if (ok) {
+            c->gnss_auto = b;
+            m->gnss_on = m->gnss_on || b;
+        }
+    } else if (strcmp(key, "gps_lat") == 0) {
+        ok = parse_fixed(value, 1000000, -90000000, 90000000, &c->gnss.lat_udeg);
+    } else if (strcmp(key, "gps_lon") == 0) {
+        ok = parse_fixed(value, 1000000, -180000000, 180000000, &c->gnss.lon_udeg);
+    } else if (strcmp(key, "gps_alt") == 0) {
+        ok = parse_fixed(value, 10, -10000, 1000000, &c->gnss.alt_dm);
+    } else if (strcmp(key, "gps_speed") == 0) {
+        ok = parse_fixed(value, 10, 0, 100000, &c->gnss.speed_dkmh);
+    } else if (strcmp(key, "gps_course") == 0) {
+        ok = parse_fixed(value, 10, 0, 3600, &c->gnss.course_ddeg);
+    } else if (strcmp(key, "gps_hdop") == 0) {
+        ok = parse_fixed(value, 10, 0, 999, &c->gnss.hdop_d);
+    } else if (strcmp(key, "gps_sats") == 0) {
+        ok = parse_int(value, 0, 99, &i);
+        if (ok) {
+            c->gnss.sats = i;
+        }
+    } else if (strcmp(key, "gps_time") == 0) {
+        char *end;
+        unsigned long t = strtoul(value, &end, 10);
+        ok = *value != '\0' && *end == '\0' && t >= 946684800ul && t <= 4102444800ul;
+        if (ok) {
+            m->gnss_utc = (uint32_t)t;
+            m->gnss_utc_at = now;
+        }
     } else if (strcmp(key, "baud") == 0) {
         ok = parse_int(value, 9600, 921600, &i) && baud_valid((unsigned long)i);
         if (ok) {
@@ -1711,6 +2118,15 @@ int ms_status_json(const ms_modem_t *m, char *buf, size_t size)
     char apn[2 * sizeof(m->pdp[0].apn)];
     json_escape(last, sizeof(last), m->last_cmd);
     json_escape(apn, sizeof(apn), m->pdp[0].apn);
+    char lat[16], lon[16], alt[16], speed[16];
+    int64_t la = c->gnss.lat_udeg < 0 ? -(int64_t)c->gnss.lat_udeg : c->gnss.lat_udeg;
+    int64_t lo = c->gnss.lon_udeg < 0 ? -(int64_t)c->gnss.lon_udeg : c->gnss.lon_udeg;
+    snprintf(lat, sizeof(lat), "%s%d.%06d", c->gnss.lat_udeg < 0 ? "-" : "", (int)(la / 1000000),
+             (int)(la % 1000000));
+    snprintf(lon, sizeof(lon), "%s%d.%06d", c->gnss.lon_udeg < 0 ? "-" : "", (int)(lo / 1000000),
+             (int)(lo % 1000000));
+    tenths(alt, sizeof(alt), c->gnss.alt_dm);
+    tenths(speed, sizeof(speed), c->gnss.speed_dkmh);
     return snprintf(buf, size,
         "{\"profile\":\"%s\",\"powered\":%s,\"booted\":%s,\"cfun\":%u,\"rf_kill\":%s,"
         "\"sim\":\"%s\",\"net\":\"%s\",\"reg\":%u,\"registered\":%s,\"data_mode\":%s,"
@@ -1718,14 +2134,18 @@ int ms_status_json(const ms_modem_t *m, char *buf, size_t size)
         "\"oper\":\"%s\",\"plmn\":\"%s\",\"imei\":\"%s\",\"imsi\":\"%s\",\"iccid\":\"%s\","
         "\"apn\":\"%s\",\"apn_required\":\"%s\","
         "\"baud\":%lu,\"boot_ms\":%lu,\"search_ms\":%lu,\"delay_ms\":%lu,\"mute\":%s,\"dial_fail\":%s,"
+        "\"gps_on\":%s,\"gps_auto\":%s,\"gps_fix\":%s,\"gps_lat\":%s,\"gps_lon\":%s,"
+        "\"gps_alt\":%s,\"gps_speed\":%s,\"gps_sats\":%d,"
         "\"cmd_count\":%lu,\"dial_count\":%lu,\"reset_count\":%lu,\"last_cmd\":\"%s\"}",
         m->profile->name, m->powered ? "true" : "false", m->booted ? "true" : "false", m->cfun,
         m->rf_kill ? "true" : "false", sim_names[sim_state(m)], net_names[c->net], m->reg,
-        reg_ok(m->reg) ? "true" : "false", m->data_mode ? "true" : "false",
+        reg_ok(m->reg) ? "true" : "false", m->data_port >= 0 ? "true" : "false",
         c->rssi_dbm, c->rsrp_dbm, c->rsrq_db, c->sinr_db, csq_value(m),
         c->oper, c->plmn, c->imei, c->imsi, c->iccid, apn, c->apn_required,
         (unsigned long)m->baud, (unsigned long)c->boot_ms, (unsigned long)c->search_ms, (unsigned long)c->reply_delay_ms,
         c->mute ? "true" : "false", c->dial_fail ? "true" : "false",
+        m->gnss_on ? "true" : "false", c->gnss_auto ? "true" : "false",
+        c->gnss.fix ? "true" : "false", lat, lon, alt, speed, (int)c->gnss.sats,
         (unsigned long)m->cmd_count, (unsigned long)m->dial_count, (unsigned long)m->reset_count,
         last);
 }

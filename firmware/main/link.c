@@ -34,6 +34,7 @@ static const char *TAG = "link";
 static esp_netif_t *s_ppp;
 static struct netif *s_ppp_lwip;
 static volatile bool s_ppp_active;
+static volatile int s_ppp_port; /* port that carries the PPP session */
 static uint32_t s_sessions;
 
 /* Impairments. Loss and latency apply to packets that go to the host.
@@ -112,7 +113,7 @@ static esp_err_t install_impairments(void *ctx)
 static esp_err_t ppp_transmit(void *handle, void *buffer, size_t len)
 {
     if (s_ppp_active) {
-        uart_write_bytes(UART_PORT, buffer, len);
+        link_write(s_ppp_port, buffer, len);
     }
     return ESP_OK;
 }
@@ -124,8 +125,9 @@ static esp_err_t ppp_close_now(void *ctx)
     return ESP_OK;
 }
 
-void link_ppp_start(void)
+void link_ppp_start(int port)
 {
+    s_ppp_port = port;
     esp_netif_ppp_config_t cfg;
     esp_netif_dns_info_t dns = {0};
     esp_netif_t *sta = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
@@ -146,7 +148,7 @@ void link_ppp_start(void)
     s_ppp_active = true;
     s_sessions++;
     esp_netif_action_start(s_ppp, NULL, 0, NULL);
-    ESP_LOGI(TAG, "PPP session %u started", (unsigned)s_sessions);
+    ESP_LOGI(TAG, "PPP session %u started on port %d", (unsigned)s_sessions, port);
 }
 
 void link_ppp_stop(void)
@@ -188,9 +190,46 @@ static void ppp_event(void *arg, esp_event_base_t base, int32_t id, void *data)
 
 /* ------------------------------------------------------------------- UART */
 
-void link_write(const uint8_t *data, size_t len)
+void link_write(int port, const uint8_t *data, size_t len)
 {
-    uart_write_bytes(UART_PORT, data, len);
+    if (port == PORT_UART) {
+        uart_write_bytes(UART_PORT, data, len);
+    } else {
+        usb_write(port, data, len);
+    }
+}
+
+void link_rx(int port, const uint8_t *data, size_t len)
+{
+    msim_lock();
+    uint32_t now = msim_now();
+    bool to_ppp = false;
+    if (ms_in_data_mode(&g_modem, port)) {
+        to_ppp = !ms_data_rx(&g_modem, port, data, len, now) && s_ppp_active;
+    } else {
+        ms_rx(&g_modem, port, data, len, now);
+    }
+    msim_unlock();
+    if (!to_ppp) {
+        return;
+    }
+    esp_netif_receive(s_ppp, (void *)data, len, NULL);
+    uint32_t rate = s_rate_up_kbps;
+    if (rate > 0) {
+        int64_t t = esp_timer_get_time();
+        if (s_up_free_us < t) {
+            s_up_free_us = t;
+        }
+        s_up_free_us += (int64_t)len * 8000 / rate;
+        if (port != PORT_UART) {
+            /* USB: do not accept more data until the limit permits it. The
+             * host sees a busy endpoint. One wait is 50 ms at most. */
+            int64_t wait_ms = (s_up_free_us - t) / 1000;
+            if (wait_ms > 0) {
+                vTaskDelay(pdMS_TO_TICKS(wait_ms > 50 ? 50 : wait_ms));
+            }
+        }
+    }
 }
 
 void link_set_baud(uint32_t baud)
@@ -205,7 +244,7 @@ void link_poll(uint32_t timeout_ms)
     static uint8_t buf[1024];
     size_t max = sizeof(buf);
     uint32_t rate = s_rate_up_kbps;
-    if (rate > 0 && s_ppp_active) {
+    if (rate > 0 && s_ppp_active && s_ppp_port == PORT_UART) {
         /* Uplink limit: read from the UART only as fast as the limit permits.
          * With RTS/CTS the host stops. With no flow control the UART buffer
          * becomes full and bytes are lost, which the host sees as packet loss. */
@@ -222,25 +261,7 @@ void link_poll(uint32_t timeout_ms)
     if (n <= 0) {
         return;
     }
-    if (rate > 0 && s_ppp_active) {
-        int64_t now = esp_timer_get_time();
-        if (s_up_free_us < now) {
-            s_up_free_us = now;
-        }
-        s_up_free_us += (int64_t)n * 8000 / rate;
-    }
-    msim_lock();
-    uint32_t now = msim_now();
-    bool to_ppp = false;
-    if (ms_in_data_mode(&g_modem)) {
-        to_ppp = !ms_data_rx(&g_modem, buf, (size_t)n, now) && s_ppp_active;
-    } else {
-        ms_rx(&g_modem, buf, (size_t)n, now);
-    }
-    msim_unlock();
-    if (to_ppp) {
-        esp_netif_receive(s_ppp, buf, (size_t)n, NULL);
-    }
+    link_rx(PORT_UART, buf, (size_t)n);
 }
 
 esp_err_t link_init(void)
@@ -338,9 +359,10 @@ bool link_set(const char *key, const char *value)
 int link_status_json(char *buf, size_t size)
 {
     return snprintf(buf, size,
-                    "{\"ppp\":%s,\"sessions\":%u,\"speed\":\"%s\",\"rate_down_kbps\":%u,"
+                    "{\"ppp\":%s,\"ppp_port\":%d,\"sessions\":%u,\"speed\":\"%s\",\"rate_down_kbps\":%u,"
                     "\"rate_up_kbps\":%u,\"loss_pct\":%u,\"latency_ms\":%u,\"dropped\":%u}",
-                    s_ppp_active ? "true" : "false", (unsigned)s_sessions, s_speed,
+                    s_ppp_active ? "true" : "false", s_ppp_active ? s_ppp_port : -1,
+                    (unsigned)s_sessions, s_speed,
                     (unsigned)s_rate_down_kbps, (unsigned)s_rate_up_kbps, (unsigned)s_loss_pct,
                     (unsigned)s_latency_ms, (unsigned)s_dropped);
 }

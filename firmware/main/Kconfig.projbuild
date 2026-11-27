@@ -25,6 +25,27 @@ menu "Modem simulator"
         default "ec25" if MSIM_PROFILE_EC25
         default "generic" if MSIM_PROFILE_GENERIC
 
+    config MSIM_GPSD_HOST
+        string "gpsd server (name or address), empty = not used"
+        default ""
+        help
+            The simulator takes the position from this gpsd server. You can
+            change the server at run time with the API key gpsd_host. With no
+            server, push the position with the API keys gps_lat, gps_lon, ...
+
+    config MSIM_GPSD_PORT
+        int "gpsd port"
+        default 2947
+
+    config MSIM_USB
+        bool "USB composite device with the Quectel port layout"
+        depends on SOC_USB_OTG_SUPPORTED
+        default y
+        help
+            The native USB port becomes a modem with four serial interfaces:
+            0 = DM, 1 = NMEA, 2 = AT, 3 = modem (AT and PPP). The Linux
+            "option" driver and ModemManager accept the Quectel profiles.
+
     menu "Modem UART (to the host under test)"
         config MSIM_UART_NUM
             int "UART port number"
