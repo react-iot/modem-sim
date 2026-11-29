@@ -86,6 +86,6 @@
 	(pad "50" smd rect (at 11.1 -1.55) (size 0.6 2) (layers "B.Cu" "B.Mask") (uuid "0e41b0a4-e7d5-5f4e-8b66-acfb9735a437"))
 	(pad "51" smd rect (at 11.5 -1.55) (size 0.6 2) (layers "F.Cu" "F.Mask") (uuid "c135d855-d409-5767-8cbc-29cb4c727e5b"))
 	(pad "52" smd rect (at 11.9 -1.55) (size 0.6 2) (layers "B.Cu" "B.Mask") (uuid "90c40e4a-3f5d-528b-bbf3-ed5d51532458"))
-	(pad "" np_thru_hole circle (at -12.1 -48.05) (size 2.6 2.6) (drill 2.6) (layers "*.Cu" "*.Mask") (uuid "3d35743d-5bbf-50db-8eb0-7cf0763fbb5e"))
-	(pad "" np_thru_hole circle (at 12.1 -48.05) (size 2.6 2.6) (drill 2.6) (layers "*.Cu" "*.Mask") (uuid "16983072-a8f6-5a14-8465-3d044938750b"))
+	(pad "MP" thru_hole circle (at -12.1 -48.05) (size 5 5) (drill 2.6) (layers "*.Cu" "*.Mask") (uuid "3d35743d-5bbf-50db-8eb0-7cf0763fbb5e"))
+	(pad "MP" thru_hole circle (at 12.1 -48.05) (size 5 5) (drill 2.6) (layers "*.Cu" "*.Mask") (uuid "16983072-a8f6-5a14-8465-3d044938750b"))
 )

@@ -3899,281 +3899,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x06"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x06"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x06_1_1"
-				(rectangle
-					(start -1.27 6.35)
-					(end 1.27 -8.89)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 5.207)
-					(end 0 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -7.493)
-					(end 0 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 5.08 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -7.62 0)
-					(length 3.81)
-					(name "Pin_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Power_Protection:USBLC6-2SC6"
+		(symbol "Power_Protection:SP0502BAHT"
 			(pin_names
 				(hide yes)
 			)
@@ -4182,8 +3908,8 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0.635 5.715 0)
+			(property "Reference" "D"
+				(at 5.715 2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -4193,8 +3919,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "USBLC6-2SC6"
-				(at 0.635 3.81 0)
+			(property "Value" "SP0502BAHT"
+				(at 5.715 0.635 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -4204,21 +3930,8 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-				(at 1.27 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
-				(at 1.27 -8.255 0)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.715 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -4229,7 +3942,18 @@
 					(justify left)
 				)
 			)
-			(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+			(property "Datasheet" "http://www.littelfuse.com/~/media/files/littelfuse/technical%20resources/documents/data%20sheets/sp05xxba.pdf"
+				(at 3.175 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "TVS Diode Array, 5.5V Standoff, 2 Channels, SOT-23 package"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4240,7 +3964,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "usb ethernet video"
+			(property "ki_keywords" "usb esd protection suppression transient"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4262,266 +3986,30 @@
 					)
 				)
 			)
-			(symbol "USBLC6-2SC6_0_0"
-				(circle
-					(center -1.524 0)
-					(radius 0.0001)
-					(stroke
-						(width 0.508)
-						(type default)
+			(symbol "SP0502BAHT_0_0"
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -0.508 2.032)
-					(radius 0.0001)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center -0.508 -4.572)
-					(radius 0.0001)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0.508 2.032)
-					(radius 0.0001)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0.508 -4.572)
-					(radius 0.0001)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 1.524 -2.54)
-					(radius 0.0001)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 				)
 			)
-			(symbol "USBLC6-2SC6_0_1"
-				(polyline
-					(pts
-						(xy -2.54 0)
-						(xy 2.54 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 -2.54)
-						(xy 2.54 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.032 0.508)
-						(xy -1.016 0.508)
-						(xy -1.524 1.524)
-						(xy -2.032 0.508)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.032 -3.048)
-						(xy -1.016 -3.048)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.016 1.524)
-						(xy -2.032 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.016 -4.064)
-						(xy -2.032 -4.064)
-						(xy -1.524 -3.048)
-						(xy -1.016 -4.064)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.508 -1.143)
-						(xy -0.508 -0.762)
-						(xy 0.508 -0.762)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54)
-						(xy -0.508 2.032)
-						(xy 0.508 2.032)
-						(xy 0 1.524)
-						(xy 0 -4.064)
-						(xy -0.508 -4.572)
-						(xy 0.508 -4.572)
-						(xy 0 -5.08)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.508 -1.778)
-						(xy -0.508 -1.778)
-						(xy 0 -0.762)
-						(xy 0.508 -1.778)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 1.524)
-						(xy 2.032 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -3.048)
-						(xy 2.032 -3.048)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.032 0.508)
-						(xy 1.016 0.508)
-						(xy 1.524 1.524)
-						(xy 2.032 0.508)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.032 -4.064)
-						(xy 1.016 -4.064)
-						(xy 1.524 -3.048)
-						(xy 2.032 -4.064)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "USBLC6-2SC6_1_1"
+			(symbol "SP0502BAHT_0_1"
 				(rectangle
-					(start -2.54 2.794)
-					(end 2.54 -5.334)
+					(start -4.445 2.54)
+					(end 4.445 -2.54)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -4532,10 +4020,10 @@
 				)
 				(polyline
 					(pts
-						(xy -0.508 2.032)
-						(xy -1.524 2.032)
-						(xy -1.524 -4.572)
-						(xy -0.508 -4.572)
+						(xy -3.302 1.016)
+						(xy -3.302 1.27)
+						(xy -1.905 1.27)
+						(xy -1.778 1.27)
 					)
 					(stroke
 						(width 0)
@@ -4547,10 +4035,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0.508 -4.572)
-						(xy 1.524 -4.572)
-						(xy 1.524 2.032)
-						(xy 0.508 2.032)
+						(xy -2.54 2.54)
+						(xy -2.54 1.27)
 					)
 					(stroke
 						(width 0)
@@ -4560,10 +4046,109 @@
 						(type none)
 					)
 				)
+				(polyline
+					(pts
+						(xy -2.54 1.27)
+						(xy -2.54 -1.27)
+						(xy 2.54 -1.27)
+						(xy 2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 1.27)
+						(xy -1.905 0)
+						(xy -3.175 0)
+						(xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27)
+						(xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -1.27)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.778 1.016)
+						(xy 1.778 1.27)
+						(xy 3.175 1.27)
+						(xy 3.302 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54)
+						(xy 2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.27)
+						(xy 1.905 0)
+						(xy 3.175 0)
+						(xy 2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SP0502BAHT_1_1"
 				(pin passive line
-					(at -5.08 0 0)
+					(at -2.54 5.08 270)
 					(length 2.54)
-					(name "I/O1"
+					(name "K"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4579,9 +4164,9 @@
 					)
 				)
 				(pin passive line
-					(at 0 -7.62 90)
+					(at 2.54 5.08 270)
 					(length 2.54)
-					(name "GND"
+					(name "K"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4589,78 +4174,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 2.54)
-					(name "I/O2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -2.54 180)
-					(length 2.54)
-					(name "I/O2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 5.08 270)
-					(length 2.54)
-					(name "VBUS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 2.54)
-					(name "I/O1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5384,6 +4897,186 @@
 						)
 					)
 					(number "SH"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Jumper:SolderJumper_2_Open"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_2_Open"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Solder Jumper, 2-pole, open"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Open*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Open_0_1"
+				(polyline
+					(pts
+						(xy -0.254 1.016)
+						(xy -0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 1.016)
+						(xy 0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Open_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6724,19 +6417,31 @@
 		)
 		(uuid "7712d0de-4607-5538-b8bc-68fb684bc50e")
 	)
-	(no_connect
-		(at 60.96 71.12)
-		(uuid "46a5f53e-c544-552f-bd01-5edfa1fc655c")
+	(label "PCM_SYNC_MCU"
+		(at 60.96 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9f2d17c4-6d0f-5d1c-8074-08123eeb46fe")
 	)
-	(no_connect
-		(at 60.96 73.66)
-		(uuid "606b7488-732b-5a2e-912c-7972e748cdff")
+	(label "PCM_DIN_MCU"
+		(at 60.96 73.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5198ef43-702b-5d61-bf40-79f84f0f6c8b")
 	)
 	(no_connect
 		(at 60.96 76.2)
 		(uuid "98512390-4785-5d73-b3d9-c1eef906215a")
 	)
-	(label "PERST_MCU"
+	(label "PCM_DOUT_MCU"
 		(at 60.96 78.74 180)
 		(effects
 			(font
@@ -6746,7 +6451,7 @@
 		)
 		(uuid "b7386de0-50cb-5e33-8013-31c07505b701")
 	)
-	(label "WDIS_MCU"
+	(label "LED_WPAN_MCU"
 		(at 60.96 81.28 180)
 		(effects
 			(font
@@ -6756,7 +6461,7 @@
 		)
 		(uuid "a0af1799-36a7-5f8d-b955-891af53c1a10")
 	)
-	(label "DTR_MCU"
+	(label "PCM_CLK_MCU"
 		(at 60.96 83.82 180)
 		(effects
 			(font
@@ -6766,7 +6471,7 @@
 		)
 		(uuid "018d610b-be24-5b83-8aa1-eebbe047d035")
 	)
-	(label "RI_MCU"
+	(label "USIM_PRES_MCU"
 		(at 60.96 86.36 180)
 		(effects
 			(font
@@ -6776,7 +6481,7 @@
 		)
 		(uuid "b34b42ac-3d6d-505e-af56-259aede0a88a")
 	)
-	(label "MDM_RTS_MCU"
+	(label "PETP0_MCU"
 		(at 60.96 88.9 180)
 		(effects
 			(font
@@ -6786,7 +6491,7 @@
 		)
 		(uuid "8da43af0-9900-54c2-a4a6-a6dc4ba38220")
 	)
-	(label "MDM_CTS_MCU"
+	(label "I2C_SDA_MCU"
 		(at 60.96 91.44 180)
 		(effects
 			(font
@@ -6796,27 +6501,51 @@
 		)
 		(uuid "1eccbdee-5dc3-5944-8283-c053b393473a")
 	)
-	(no_connect
-		(at 60.96 93.98)
-		(uuid "3cc9c20c-274a-5662-8590-047cd4f4440d")
+	(label "I2C_SCL_MCU"
+		(at 60.96 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9b1125a4-7e27-595e-8dfe-9583d98bd143")
 	)
 	(no_connect
 		(at 60.96 96.52)
 		(uuid "ab94bbcd-714a-57c6-95c6-4649167e6533")
 	)
-	(no_connect
-		(at 60.96 99.06)
-		(uuid "ee1645f7-98c6-5f52-a2a9-4dd181dc5d50")
+	(label "COEX_RX_MCU"
+		(at 60.96 99.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bc2409e5-18ab-5ae8-bc7e-a47477c8a40c")
 	)
-	(no_connect
-		(at 60.96 101.6)
-		(uuid "7a895612-3c6f-5552-b87a-2f6af26e968c")
+	(label "COEX_TX_MCU"
+		(at 60.96 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c1d48278-5ede-5970-bfeb-6b90aec42aa5")
 	)
-	(no_connect
-		(at 60.96 104.14)
-		(uuid "c3c8d5f8-79a7-56f7-bb74-1ccb30c9e8ba")
+	(label "CLKREQ_MCU"
+		(at 60.96 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5cad42ff-9e1b-5986-b40c-2fd8bc109c3b")
 	)
-	(label "LED_WWAN_MCU"
+	(label "UIM_PWR_MCU"
 		(at 60.96 106.68 180)
 		(effects
 			(font
@@ -6826,7 +6555,7 @@
 		)
 		(uuid "e40fa550-d210-57e1-ab61-761d6d36160d")
 	)
-	(label "WAKE_MCU"
+	(label "UIM_DATA_MCU"
 		(at 60.96 109.22 180)
 		(effects
 			(font
@@ -6836,7 +6565,7 @@
 		)
 		(uuid "23717fc7-6564-5ef1-9103-60619e9ce958")
 	)
-	(label "MDM_TX_MCU"
+	(label "UIM_CLK_MCU"
 		(at 60.96 111.76 180)
 		(effects
 			(font
@@ -6846,7 +6575,7 @@
 		)
 		(uuid "051823cc-a591-5d41-9025-b687721908f1")
 	)
-	(label "MDM_RX_MCU"
+	(label "UIM_RST_MCU"
 		(at 60.96 114.3 180)
 		(effects
 			(font
@@ -6884,53 +6613,125 @@
 		(at 91.44 78.74)
 		(uuid "dffa88d8-50cc-53b9-8dd6-8af3d56ae888")
 	)
-	(no_connect
-		(at 91.44 111.76)
-		(uuid "5ea53e35-8759-5cad-b930-a04f9cde8bbc")
+	(label "MDM_RX_MCU"
+		(at 91.44 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ef3fbebd-5d0b-58c6-8c5d-f7891737a7b2")
 	)
-	(no_connect
-		(at 91.44 81.28)
-		(uuid "4989cdd5-0a8d-50eb-981d-4b6fa5ca526e")
+	(label "RI_MCU"
+		(at 91.44 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a9502730-efac-5e14-84a5-84733f7533e0")
 	)
-	(no_connect
-		(at 91.44 83.82)
-		(uuid "9fb9893d-8e4e-5f00-81ed-2b38e5360e76")
+	(label "MDM_RTS_MCU"
+		(at 91.44 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e7eb2ad4-0f71-5341-8fbb-2c5b8aec9710")
 	)
-	(no_connect
-		(at 91.44 114.3)
-		(uuid "320b06ef-97c3-5dac-ad4b-e97a18a3a282")
+	(label "MDM_TX_MCU"
+		(at 91.44 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "15a3538f-4d51-5d6a-8475-818d332a9668")
 	)
-	(no_connect
-		(at 91.44 86.36)
-		(uuid "28a29601-f5c5-5ccd-8ded-603a805bc765")
+	(label "UIM_VPP_MCU"
+		(at 91.44 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bb1a9b00-f7d3-50f8-bf34-cb5312c248d8")
 	)
-	(no_connect
-		(at 91.44 88.9)
-		(uuid "c2b104e4-2230-5fcc-bebf-4a1f52f556f1")
+	(label "RSV19_MCU"
+		(at 91.44 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2b8dd1ff-852e-5d35-9a44-fa349931916a")
 	)
-	(no_connect
-		(at 91.44 91.44)
-		(uuid "9fb53114-3bf1-5075-9376-3ba60eb14be4")
+	(label "WDIS_MCU"
+		(at 91.44 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9f429c39-5e21-5214-92c1-0a1fdf838f48")
 	)
-	(no_connect
-		(at 91.44 93.98)
-		(uuid "18335b35-2d29-51e8-a656-d88c133afb7f")
+	(label "PERST_MCU"
+		(at 91.44 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c0f90184-53ae-5d57-a26c-dd50f20b2588")
 	)
-	(no_connect
-		(at 91.44 96.52)
-		(uuid "9d7a767a-1544-5f8b-ac00-8b1bcb88b562")
+	(label "MDM_CTS_MCU"
+		(at 91.44 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "faeb3edf-3acf-5cb7-9e84-be2d4a0ed1df")
 	)
-	(no_connect
-		(at 91.44 99.06)
-		(uuid "e3a31343-e2d3-52f2-8f2e-c24bf8e464bc")
+	(label "WAKE_MCU"
+		(at 91.44 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1c0d21a1-1713-50c8-9900-fbd018e281c1")
 	)
-	(no_connect
-		(at 91.44 101.6)
-		(uuid "10b7cbd5-26fb-5692-84f2-be878755e69e")
+	(label "DTR_MCU"
+		(at 91.44 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "81c80517-ff97-5854-bfde-f6284b9fbcc8")
 	)
-	(no_connect
-		(at 91.44 104.14)
-		(uuid "f6413d1d-3a17-5db9-b168-dfccc43f6900")
+	(label "LED_WWAN_MCU"
+		(at 91.44 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "43de2c8c-801e-5229-ab79-58b0c23ec4e9")
 	)
 	(label "DBG_TX"
 		(at 91.44 63.5 0)
@@ -8191,9 +7992,15 @@
 		)
 		(uuid "221702c1-d36e-5c04-9418-5340944da804")
 	)
-	(no_connect
-		(at 208.28 78.74)
-		(uuid "641fcab4-4339-5ec4-8c14-4b05518e7ea9")
+	(label "COEX_RX_SLOT"
+		(at 208.28 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "62c4552a-684a-5db7-8ee3-f693d5dc3f5f")
 	)
 	(label "GND"
 		(at 190.5 119.38 270)
@@ -8205,25 +8012,49 @@
 		)
 		(uuid "06ffbb13-18e8-5409-8a1a-48c773277706")
 	)
-	(no_connect
-		(at 208.28 81.28)
-		(uuid "bf655a81-4ddf-5d36-adf0-6a8cfd80552a")
+	(label "COEX_TX_SLOT"
+		(at 208.28 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4fdcea5e-a12f-5d6d-b7d6-a26becebb4cb")
 	)
 	(no_connect
 		(at 195.58 55.88)
 		(uuid "de6f8028-7893-500e-8307-1bd5e9167894")
 	)
-	(no_connect
-		(at 172.72 109.22)
-		(uuid "4f0aeb28-9bc4-533a-88bc-df3e291e21e9")
+	(label "CLKREQ_SLOT"
+		(at 172.72 109.22 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e59de25e-ace5-59d4-9569-dbd3d7545c34")
 	)
-	(no_connect
-		(at 208.28 101.6)
-		(uuid "1c43f4b9-787d-5d53-b9c9-5e40da7c3af1")
+	(label "UIM_PWR_SLOT"
+		(at 208.28 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9848838-4aff-548c-be3e-f20543e6d2a1")
 	)
-	(no_connect
-		(at 208.28 104.14)
-		(uuid "13960af8-f9cc-53c4-b98a-965683d54025")
+	(label "UIM_DATA_SLOT"
+		(at 208.28 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7e5a50c5-60d9-55fe-8e3a-056feaba1931")
 	)
 	(label "MDM_RX_SLOT"
 		(at 172.72 93.98 180)
@@ -8235,9 +8066,15 @@
 		)
 		(uuid "ed029812-f0fe-5d80-a91c-522061594453")
 	)
-	(no_connect
-		(at 208.28 106.68)
-		(uuid "11f72288-56ab-5ea2-8a99-eeb739ccd9b9")
+	(label "UIM_CLK_SLOT"
+		(at 208.28 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc3ce7bd-8c4a-5a3f-8694-5acf2baf1b92")
 	)
 	(label "MDM_TX_SLOT"
 		(at 172.72 91.44 180)
@@ -8249,13 +8086,25 @@
 		)
 		(uuid "ac966ba6-00dc-5b1a-8c6e-32bec93ace97")
 	)
-	(no_connect
-		(at 208.28 109.22)
-		(uuid "3c06a21c-adad-5afb-a654-c9e3d18c0ed8")
+	(label "UIM_RST_SLOT"
+		(at 208.28 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3737c587-9a24-51bc-be47-95cb324145c9")
 	)
-	(no_connect
-		(at 208.28 99.06)
-		(uuid "70df9ed8-890a-5a3b-9c5f-a82ff2a68deb")
+	(label "UIM_VPP_SLOT"
+		(at 208.28 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "076f5fda-5682-5a27-87db-e2c68e54b624")
 	)
 	(label "RI_SLOT"
 		(at 208.28 114.3 0)
@@ -8267,9 +8116,15 @@
 		)
 		(uuid "4e843585-fe30-5fdc-9fd7-8cc2228d1953")
 	)
-	(no_connect
-		(at 208.28 111.76)
-		(uuid "857073bc-fc11-53e6-965e-26d1460b896b")
+	(label "RSV19_SLOT"
+		(at 208.28 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4d792e96-d6a0-5916-9663-44d6f5cc64ef")
 	)
 	(label "WDIS_SLOT"
 		(at 172.72 111.76 180)
@@ -8319,9 +8174,15 @@
 		(at 198.12 55.88)
 		(uuid "62a95783-c68d-5ac8-8946-386969cbe094")
 	)
-	(no_connect
-		(at 172.72 101.6)
-		(uuid "94ed55f8-7ae0-5198-9275-94d716f919b4")
+	(label "I2C_SCL_SLOT"
+		(at 172.72 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "19f27b26-b260-514a-b078-3ce60dd8a2ef")
 	)
 	(label "DTR_SLOT"
 		(at 172.72 81.28 180)
@@ -8333,13 +8194,25 @@
 		)
 		(uuid "47376320-4c66-5d00-9f68-3be1b5a12d5c")
 	)
-	(no_connect
-		(at 172.72 99.06)
-		(uuid "29b22a45-5ab1-5909-b35d-3042307032d6")
+	(label "I2C_SDA_SLOT"
+		(at 172.72 99.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "12c55bf4-f843-5e79-8e66-5432968f3e4f")
 	)
-	(no_connect
-		(at 172.72 78.74)
-		(uuid "9e62d0a9-8eb0-5fba-8a03-22192008cda4")
+	(label "PETP0_SLOT"
+		(at 172.72 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "206d6e93-fd25-59a5-bd7c-2e926fd0d57d")
 	)
 	(label "USB_SLOT_DN"
 		(at 172.72 73.66 180)
@@ -8391,33 +8264,69 @@
 		)
 		(uuid "e661ce61-b316-518f-b080-2c6748917553")
 	)
-	(no_connect
-		(at 208.28 71.12)
-		(uuid "8c8920c2-3783-53c0-993e-2a70761ae528")
+	(label "USIM_PRES_SLOT"
+		(at 208.28 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9988a481-dfe4-5bdb-82a7-fe4fd284c28a")
 	)
-	(no_connect
-		(at 208.28 86.36)
-		(uuid "0a64e60b-b856-5f73-9a21-4e2d8b1ea233")
+	(label "PCM_CLK_SLOT"
+		(at 208.28 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "61f8ac05-a26e-5d3e-9626-b49f3396fdfd")
 	)
-	(no_connect
-		(at 208.28 68.58)
-		(uuid "879b3858-039a-588c-81cd-18d0a1e6331d")
+	(label "LED_WPAN_SLOT"
+		(at 208.28 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cc617a3f-2dc0-5200-a0fa-207113b25cdf")
 	)
-	(no_connect
-		(at 208.28 88.9)
-		(uuid "4bddd7ab-eadf-5e97-abda-fc9ac70b23e1")
+	(label "PCM_DOUT_SLOT"
+		(at 208.28 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "64bd8334-7ea3-53ec-8ea5-146d4c8c8a0f")
 	)
 	(no_connect
 		(at 200.66 55.88)
 		(uuid "313010b1-6fac-51f2-84e5-dd8f3027f1ed")
 	)
-	(no_connect
-		(at 208.28 91.44)
-		(uuid "09476bdf-7b2d-5023-9cd3-b7ee5e373657")
+	(label "PCM_DIN_SLOT"
+		(at 208.28 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a27dc12d-33ff-5009-8d24-097dec4d2d67")
 	)
-	(no_connect
-		(at 208.28 93.98)
-		(uuid "9844c126-0727-558e-95a8-5b470ae35cd3")
+	(label "PCM_SYNC_SLOT"
+		(at 208.28 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b312462b-d650-51b8-b52d-6998f9359097")
 	)
 	(label "3V3_SLOT"
 		(at 190.5 55.88 90)
@@ -8429,9 +8338,15 @@
 		)
 		(uuid "56e02b28-f58e-5343-82d7-4d3a4d5b5ac2")
 	)
-	(no_connect
-		(at 193.04 119.38)
-		(uuid "21a0a49a-6da8-5e29-8b26-628cca4bc0ed")
+	(label "GND"
+		(at 193.04 119.38 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "837501dd-b7ba-56ca-b74b-4b0f66e8dc70")
 	)
 	(symbol
 		(lib_id "Connector:Bus_PCI_Express_Mini")
@@ -9984,150 +9899,6 @@
 			)
 		)
 	)
-	(label "+3V3"
-		(at 106.68 254 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1dbcea5a-adf0-5f56-9eac-5129b3d7e056")
-	)
-	(label "GND"
-		(at 106.68 256.54 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "68eb5c99-76ec-5240-a176-c07e8da926f5")
-	)
-	(label "MDM_TX_SLOT"
-		(at 106.68 259.08 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b79170c3-7d4c-59bb-beb6-4d6b4e225610")
-	)
-	(label "MDM_RX_SLOT"
-		(at 106.68 261.62 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a898ccaf-9472-56ca-91e3-78be6c2a880b")
-	)
-	(label "MDM_RTS_SLOT"
-		(at 106.68 264.16 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5e25864a-abd7-5722-b45d-5ee4e6c27537")
-	)
-	(label "MDM_CTS_SLOT"
-		(at 106.68 266.7 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1242cf50-4808-55cf-8ebf-06d0464760a7")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x06")
-		(at 111.76 259.08 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp yes)
-		(uuid "1be0a116-8ff8-561f-9743-c917985dbc4f")
-		(property "Reference" "J3"
-			(at 111.76 251.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Test header"
-			(at 111.76 254 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical"
-			(at 111.76 259.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 111.76 259.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 111.76 259.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "3d1fb6d8-6a42-5096-8adf-999bb5dcb41c")
-		)
-		(pin "2"
-			(uuid "14a3725c-464b-5dad-87e6-e2d389025a70")
-		)
-		(pin "3"
-			(uuid "cdd8500b-4bbd-5319-a814-40af88487b17")
-		)
-		(pin "4"
-			(uuid "7629da1d-5e86-529b-b8c3-1fc1fa382e6f")
-		)
-		(pin "5"
-			(uuid "c95c15ab-63cb-52f8-92a8-61b18d177665")
-		)
-		(pin "6"
-			(uuid "66bab3e0-21a3-5b7d-89e9-b50f104f743e")
-		)
-		(instances
-			(project "modem-sim-mpcie"
-				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
-					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	)
 	(text "Slot outputs: no current into a host that is off"
 		(exclude_from_sim no)
 		(at 345 22 0)
@@ -10140,7 +9911,7 @@
 		)
 		(uuid "886c5c0f-ea6e-52cf-a461-deef6b130dda")
 	)
-	(label "MDM_TX_MCU"
+	(label "MDM_RTS_MCU"
 		(at 363.22 43.18 180)
 		(effects
 			(font
@@ -10160,7 +9931,7 @@
 		)
 		(uuid "29ab5868-e3f8-5f62-9222-7de78b897c4a")
 	)
-	(label "MDM_RTS_MCU"
+	(label "MDM_TX_MCU"
 		(at 363.22 48.26 180)
 		(effects
 			(font
@@ -10190,7 +9961,7 @@
 		)
 		(uuid "328bdc8e-8738-5b4c-b3dd-a698c104f3e3")
 	)
-	(label "MDM_TX_BUF"
+	(label "MDM_RTS_BUF"
 		(at 378.46 43.18 0)
 		(effects
 			(font
@@ -10210,7 +9981,7 @@
 		)
 		(uuid "4452630b-f4c3-546c-a175-dda35eb61680")
 	)
-	(label "MDM_RTS_BUF"
+	(label "MDM_TX_BUF"
 		(at 378.46 48.26 0)
 		(effects
 			(font
@@ -10882,6 +10653,312 @@
 			)
 		)
 	)
+	(label "+3V3"
+		(at 363.22 95.25 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5e93801d-4ba6-508e-b1f4-225e361afaed")
+	)
+	(label "MDM_TX_MCU"
+		(at 363.22 102.87 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0a534d3e-9c37-5de9-9a84-c26e301e8b4f")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 363.22 99.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0e9cd1f1-aa7a-564c-806c-845c64b6836f")
+		(property "Reference" "R26"
+			(at 365.76 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 365.76 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 363.22 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 363.22 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 363.22 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 363.22 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "98c970fb-a19a-5f6c-aabb-7a979cf816b4")
+		)
+		(pin "2"
+			(uuid "8976e26d-9212-5b36-85e3-d4889e6ebc36")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "R26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "+3V3"
+		(at 370.84 95.25 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e514edab-a9b9-59de-8e3f-41cba13f2bbc")
+	)
+	(label "MDM_RTS_MCU"
+		(at 370.84 102.87 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d3478b1d-3db8-5709-9206-d1d44b597365")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 370.84 99.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "08f86fd0-3172-552d-a593-c0e69e1b8426")
+		(property "Reference" "R27"
+			(at 373.38 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 373.38 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 370.84 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 370.84 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 370.84 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "92c72892-e968-5d5e-a6d8-96f016081aa0")
+		)
+		(pin "2"
+			(uuid "f0da2754-124a-5f95-a197-70b09fd73895")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "R27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "+3V3"
+		(at 378.46 95.25 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bed73e73-b3ba-5322-adfd-e311d7e22866")
+	)
+	(label "RI_MCU"
+		(at 378.46 102.87 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "55152025-5465-5af5-a304-93984d8ab2ce")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 378.46 99.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6276fd04-0541-5cbd-9eab-107b095b34d6")
+		(property "Reference" "R28"
+			(at 381 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 381 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 378.46 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 378.46 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 378.46 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 378.46 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a65fef2c-5801-5d81-bdc1-167ca818e0db")
+		)
+		(pin "2"
+			(uuid "d9dac1b8-2a99-5b33-8dba-ec2b82c9a590")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "R28")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(text "Slot USB (phase 2 firmware)"
 		(exclude_from_sim no)
 		(at 262 22 0)
@@ -10894,28 +10971,8 @@
 		)
 		(uuid "44a48732-0065-5300-976e-b2a868c12ea1")
 	)
-	(label "USB_SLOT_DN"
-		(at 274.32 45.72 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "11fe7f21-61ba-542a-acd3-8f4f821c2a3a")
-	)
 	(label "GND"
-		(at 279.4 53.34 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7b9e0c63-0d71-51f7-8938-2c7299de2bde")
-	)
-	(label "USB_SLOT_DP"
-		(at 274.32 48.26 180)
+		(at 279.4 50.8 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10924,38 +10981,28 @@
 		)
 		(uuid "5d9d19ec-923e-5a50-af1d-239a41067f37")
 	)
-	(label "USB_SLOT_DP"
-		(at 284.48 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f683d39a-dca1-5ffb-895b-79a7bf794cac")
-	)
-	(label "3V3_SLOT"
-		(at 279.4 40.64 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a77ae67f-c700-5e17-bdf1-86d2c5688104")
-	)
 	(label "USB_SLOT_DN"
-		(at 284.48 45.72 0)
+		(at 276.86 40.64 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "db9d9a0c-2287-5756-92ce-1102862ede16")
+		(uuid "11fe7f21-61ba-542a-acd3-8f4f821c2a3a")
+	)
+	(label "USB_SLOT_DP"
+		(at 281.94 40.64 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7b9e0c63-0d71-51f7-8938-2c7299de2bde")
 	)
 	(symbol
-		(lib_id "Power_Protection:USBLC6-2SC6")
+		(lib_id "Power_Protection:SP0502BAHT")
 		(at 279.4 45.72 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10964,7 +11011,7 @@
 		(dnp no)
 		(uuid "78351e03-e309-52e3-b707-d691c40646a7")
 		(property "Reference" "U4"
-			(at 279.4 38.1 0)
+			(at 281.94 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10972,8 +11019,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SRV05-4"
-			(at 279.4 40.64 0)
+		(property "Value" "H5VUT2U"
+			(at 281.94 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10981,7 +11028,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 279.4 45.72 0)
 			(effects
 				(font
@@ -10991,7 +11038,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+		(property "Datasheet" "http://www.littelfuse.com/~/media/files/littelfuse/technical%20resources/documents/data%20sheets/sp05xxba.pdf"
 			(at 279.4 45.72 0)
 			(effects
 				(font
@@ -11001,7 +11048,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+		(property "Description" "TVS Diode Array, 5.5V Standoff, 2 Channels, SOT-23 package"
 			(at 279.4 45.72 0)
 			(effects
 				(font
@@ -11011,7 +11058,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C7420376"
+		(property "LCSC" "C20615824"
 			(at 279.4 45.72 0)
 			(effects
 				(font
@@ -11020,24 +11067,15 @@
 				(justify left)
 				(hide yes)
 			)
+		)
+		(pin "3"
+			(uuid "d2df5ead-e3bc-52b3-8f36-581673a0d4a6")
 		)
 		(pin "1"
 			(uuid "88d2d1e7-cfee-540c-bb55-a0241427191c")
 		)
 		(pin "2"
 			(uuid "d8a5a380-2b10-573c-b8d2-10f45199e9cf")
-		)
-		(pin "3"
-			(uuid "d2df5ead-e3bc-52b3-8f36-581673a0d4a6")
-		)
-		(pin "4"
-			(uuid "80d5e3ca-d54e-5d6d-a3f0-026f43ab5d50")
-		)
-		(pin "5"
-			(uuid "c12135d9-c038-5222-957b-e6a887ad7472")
-		)
-		(pin "6"
-			(uuid "e83e0819-d942-5ffa-91a3-4d674882ff4b")
 		)
 		(instances
 			(project "modem-sim-mpcie"
@@ -11795,28 +11833,8 @@
 			)
 		)
 	)
-	(label "DBG_DN"
-		(at 340.36 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d8d5fd78-8d2f-51ea-891c-e9d769552802")
-	)
 	(label "GND"
-		(at 345.44 111.76 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2de11457-2a04-5431-ba7c-e4607a119512")
-	)
-	(label "DBG_DP"
-		(at 340.36 106.68 180)
+		(at 345.44 109.22 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11825,38 +11843,28 @@
 		)
 		(uuid "76255f72-d0d9-5146-abc4-d2500a8a92f0")
 	)
-	(label "DBG_DP"
-		(at 350.52 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7a1c0960-047b-54a4-b737-daeea14d5860")
-	)
-	(label "VBUS"
-		(at 345.44 99.06 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "37bf30cb-5359-5f83-a589-46e5f8a6b198")
-	)
 	(label "DBG_DN"
-		(at 350.52 104.14 0)
+		(at 342.9 99.06 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "e77c6ed1-5e50-5427-88f9-627346afa5f7")
+		(uuid "d8d5fd78-8d2f-51ea-891c-e9d769552802")
+	)
+	(label "DBG_DP"
+		(at 347.98 99.06 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2de11457-2a04-5431-ba7c-e4607a119512")
 	)
 	(symbol
-		(lib_id "Power_Protection:USBLC6-2SC6")
+		(lib_id "Power_Protection:SP0502BAHT")
 		(at 345.44 104.14 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11865,7 +11873,7 @@
 		(dnp no)
 		(uuid "195ef6e9-6d50-5b03-902f-603847dc0c16")
 		(property "Reference" "U5"
-			(at 345.44 96.52 0)
+			(at 347.98 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11873,8 +11881,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SRV05-4"
-			(at 345.44 99.06 0)
+		(property "Value" "H5VUT2U"
+			(at 347.98 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11882,7 +11890,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 345.44 104.14 0)
 			(effects
 				(font
@@ -11892,7 +11900,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+		(property "Datasheet" "http://www.littelfuse.com/~/media/files/littelfuse/technical%20resources/documents/data%20sheets/sp05xxba.pdf"
 			(at 345.44 104.14 0)
 			(effects
 				(font
@@ -11902,7 +11910,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+		(property "Description" "TVS Diode Array, 5.5V Standoff, 2 Channels, SOT-23 package"
 			(at 345.44 104.14 0)
 			(effects
 				(font
@@ -11912,7 +11920,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C7420376"
+		(property "LCSC" "C20615824"
 			(at 345.44 104.14 0)
 			(effects
 				(font
@@ -11921,24 +11929,15 @@
 				(justify left)
 				(hide yes)
 			)
+		)
+		(pin "3"
+			(uuid "2c1c3c98-7bb1-551f-8a83-803ebbecf5a3")
 		)
 		(pin "1"
 			(uuid "5bbf3a79-4991-53b5-88f8-314c5971c4fd")
 		)
 		(pin "2"
 			(uuid "6e2dea44-3433-520f-b7c9-0608719fa986")
-		)
-		(pin "3"
-			(uuid "2c1c3c98-7bb1-551f-8a83-803ebbecf5a3")
-		)
-		(pin "4"
-			(uuid "f9ab078a-41d1-59d8-92c6-8ee56abcf8f6")
-		)
-		(pin "5"
-			(uuid "63ccb14c-770e-5711-ae70-7b240a6ba483")
-		)
-		(pin "6"
-			(uuid "32ebbe85-faf3-5971-a835-5016b4d36f74")
 		)
 		(instances
 			(project "modem-sim-mpcie"
@@ -12023,7 +12022,7 @@
 		)
 		(uuid "2d75f5e8-8714-50a6-ba2c-6aab0124ac50")
 	)
-	(label "DBG_RX"
+	(label "DBG_RX_BR"
 		(at 297.18 144.78 0)
 		(effects
 			(font
@@ -12033,7 +12032,7 @@
 		)
 		(uuid "cb8a8031-56ed-594f-8927-a6bb88100465")
 	)
-	(label "DBG_TX"
+	(label "DBG_TX_BR"
 		(at 297.18 147.32 0)
 		(effects
 			(font
@@ -12551,6 +12550,2130 @@
 			(project "modem-sim-mpcie"
 				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
 					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "DBG_TX"
+		(at 337.82 231.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6d5efb61-9e5c-5178-ac07-869f88d9dd4a")
+	)
+	(label "GND"
+		(at 337.82 233.68 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e8708d9a-c112-5728-adab-80599dab5f96")
+	)
+	(label "DBG_RX_BR"
+		(at 337.82 236.22 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f3b5e8b3-c925-5b9a-aef9-b66ae320c47e")
+	)
+	(label "BRIDGE_3V3"
+		(at 337.82 228.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8a34bfa9-237f-5e2e-9a44-33be801adf34")
+	)
+	(label "GND"
+		(at 337.82 238.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "aad9527f-93d1-544c-bfb3-d9311c59c290")
+	)
+	(label "DBG_TX_BR"
+		(at 353.06 231.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c77fd67a-9bab-5e9b-a525-50b9ba117dfd")
+	)
+	(no_connect
+		(at 353.06 233.68)
+		(uuid "9eedf97b-a74f-58ef-bd0a-c168bb705ab5")
+	)
+	(label "DBG_RX"
+		(at 353.06 236.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ca9436c-98ff-5cf9-9d9f-aae1c787a52e")
+	)
+	(symbol
+		(lib_id "modem-sim:74LVC3G34")
+		(at 345.44 233.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e1f3f53d-49f7-5ff5-b511-d27b7ae1a461")
+		(property "Reference" "U8"
+			(at 342.9 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SN74LVC3G34DCTR"
+			(at 342.9 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm"
+			(at 345.44 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+			(at 345.44 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Triple Buffer, Low-Voltage CMOS"
+			(at 345.44 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C139356"
+			(at 345.44 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d0e41f90-c0d6-5b2b-b70b-d8c1a94c3792")
+		)
+		(pin "6"
+			(uuid "90a9d585-807f-5e4f-b8db-984ab4e81aa8")
+		)
+		(pin "3"
+			(uuid "a0112763-74d9-510f-8085-9e897641f77b")
+		)
+		(pin "8"
+			(uuid "aeb7e5b8-dca0-59f2-afa5-739baf82299a")
+		)
+		(pin "4"
+			(uuid "4629a049-22ac-538f-a67c-643d858cf27d")
+		)
+		(pin "7"
+			(uuid "6bb7fad8-9ed8-57e1-a3bd-3fce3ae39e1d")
+		)
+		(pin "2"
+			(uuid "8750eeb5-7276-545d-8799-8243c07b5c17")
+		)
+		(pin "5"
+			(uuid "c63fe0d1-63e2-5f00-9ecf-148c7a9d3d3b")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "U8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "BRIDGE_3V3"
+		(at 370.84 229.87 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d7c5341d-26c2-5910-a8fc-d104333b8524")
+	)
+	(label "GND"
+		(at 370.84 237.49 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7858f2bb-e7a1-5ebc-ad79-f7700f670fc0")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 370.84 233.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "070568f2-a061-589f-b342-d5dba94a02ae")
+		(property "Reference" "C19"
+			(at 373.38 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 373.38 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 370.84 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 370.84 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 370.84 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "54332971-5a0b-5d61-b4cf-4a669b1beb29")
+		)
+		(pin "2"
+			(uuid "19242995-79da-5b44-886d-d8c9e16d42c3")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "C19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Spare slot pins: solder jumpers, open as delivered"
+		(exclude_from_sim no)
+		(at 262 255 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "22aa9ee0-af06-5591-a877-121450c315b1")
+	)
+	(label "COEX_RX_SLOT"
+		(at 266.7 266.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "828989de-13be-5427-806b-b9ea55a6e5e1")
+	)
+	(label "COEX_RX_MCU"
+		(at 276.86 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b7df03a2-b0f8-52d8-9d82-4724387f43f2")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 271.78 266.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "a50e9ea8-27ce-593e-9a1a-361645b9a873")
+		(property "Reference" "JP1"
+			(at 274.32 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "COEX_RX"
+			(at 274.32 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 271.78 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 271.78 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 271.78 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "03df3137-ace7-52bf-9381-bf5043d9de79")
+		)
+		(pin "2"
+			(uuid "d80148fa-5c94-55c6-8af4-9a5d341c9f21")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "COEX_TX_SLOT"
+		(at 279.4 266.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a65e68ae-0eda-5035-9186-1dad70f28e05")
+	)
+	(label "COEX_TX_MCU"
+		(at 289.56 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "865146f3-eed6-5189-910c-e3c7273239ac")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 284.48 266.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "8a8b9e6f-89fc-5e04-accd-4a14733a7996")
+		(property "Reference" "JP2"
+			(at 287.02 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "COEX_TX"
+			(at 287.02 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 284.48 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 284.48 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 284.48 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "03bd9683-f052-5f4d-921d-69c5eace2a90")
+		)
+		(pin "2"
+			(uuid "d35306b0-78e5-5684-974f-ca3df68f2f22")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "USIM_PRES_SLOT"
+		(at 292.1 266.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "59e52558-2c89-5026-b842-e9376d4d7425")
+	)
+	(label "USIM_PRES_MCU"
+		(at 302.26 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f007d96f-165a-5bde-9cb8-ae1770723735")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 297.18 266.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "ee6c17ea-9f46-59fa-bf94-133d3df0fa77")
+		(property "Reference" "JP3"
+			(at 299.72 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "USIM_PRES"
+			(at 299.72 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 297.18 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 297.18 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 297.18 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d7ce7fd6-ba58-5deb-bb42-ec75cdbf1132")
+		)
+		(pin "2"
+			(uuid "a610d6cc-e5dd-5f07-9823-dd4dd9d2dc1b")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "I2C_SCL_SLOT"
+		(at 304.8 266.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2dd8018b-d520-5036-89e6-859115a58195")
+	)
+	(label "I2C_SCL_MCU"
+		(at 314.96 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0573304b-b322-5d96-bd23-0861f0bba9bf")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 309.88 266.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "f012e959-d383-537e-8880-5740c408f960")
+		(property "Reference" "JP4"
+			(at 312.42 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "I2C_SCL"
+			(at 312.42 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 309.88 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 309.88 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 309.88 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3fabce32-071f-55f9-825d-9ddfc468cd3d")
+		)
+		(pin "2"
+			(uuid "781c9802-4700-55d5-a7a5-8c9b1c625659")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "I2C_SDA_SLOT"
+		(at 317.5 266.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4002a97e-65d1-5e74-9b4b-75a1e22b19b3")
+	)
+	(label "I2C_SDA_MCU"
+		(at 327.66 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e5b607d5-028d-5c7c-be0b-803230d1e4c0")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 322.58 266.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "9e807ec3-5905-52e7-9cc0-094c4bb1a682")
+		(property "Reference" "JP5"
+			(at 325.12 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "I2C_SDA"
+			(at 325.12 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 322.58 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 322.58 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 322.58 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "efc17401-b107-5c9a-9228-24dcc0f65b05")
+		)
+		(pin "2"
+			(uuid "6cf343f1-33ee-5b30-bc3c-802863408a90")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "PCM_CLK_SLOT"
+		(at 330.2 266.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "befb55c8-2993-5cbb-9800-1cea9f6c8277")
+	)
+	(label "PCM_CLK_MCU"
+		(at 340.36 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f8e9436c-9e65-58b1-b0e0-965d72837186")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 335.28 266.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "8be119ae-bbf7-5878-979a-9e5f63cb8411")
+		(property "Reference" "JP6"
+			(at 337.82 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PCM_CLK"
+			(at 337.82 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 335.28 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 335.28 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 335.28 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "38ccd8d5-aa35-5150-81fe-7ce00f22c9eb")
+		)
+		(pin "2"
+			(uuid "7ddcbbb0-72a3-5f2d-9933-c2acb0f61f67")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "PCM_DOUT_SLOT"
+		(at 342.9 266.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4cab165e-8d4d-5348-87a5-ba4c064c8908")
+	)
+	(label "PCM_DOUT_MCU"
+		(at 353.06 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "082cacbd-addb-5d41-a59c-4329bc615e31")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 347.98 266.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "a5fa22b0-12ad-5605-aa63-481c9a7d10c2")
+		(property "Reference" "JP7"
+			(at 350.52 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PCM_DOUT"
+			(at 350.52 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 347.98 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 347.98 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 347.98 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 347.98 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ab2f403b-66bc-5147-b7e5-639cb45b7d2c")
+		)
+		(pin "2"
+			(uuid "65d39247-2d21-51cb-a6bb-bf280ef0915d")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "PCM_DIN_SLOT"
+		(at 355.6 266.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d7d7503e-bf9f-5cda-8257-152c032be2f0")
+	)
+	(label "PCM_DIN_MCU"
+		(at 365.76 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9dee1cc5-5a95-5bd3-9bce-afa71480c839")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 360.68 266.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "1921f354-7207-548e-9443-e2c7abf312de")
+		(property "Reference" "JP8"
+			(at 363.22 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PCM_DIN"
+			(at 363.22 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 360.68 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 360.68 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 360.68 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "76335e76-7dc5-52bc-bebf-67e4fc050814")
+		)
+		(pin "2"
+			(uuid "98e75d99-c8be-5100-977b-ced2dff8645d")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "PCM_SYNC_SLOT"
+		(at 368.3 266.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6e018cf3-d7a4-5601-9135-31fc054f17a7")
+	)
+	(label "PCM_SYNC_MCU"
+		(at 378.46 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "94fba891-89d0-56ee-847b-ce202bf236a8")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 373.38 266.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "b02d4a67-21e1-5d8e-aa38-7b15691437fc")
+		(property "Reference" "JP9"
+			(at 375.92 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PCM_SYNC"
+			(at 375.92 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 373.38 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 373.38 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 373.38 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 373.38 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bde0d85b-1df3-5792-ab4f-9d8201deafa4")
+		)
+		(pin "2"
+			(uuid "450db52d-ba46-5d2e-aaa2-bcf9ae704ec7")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "CLKREQ_SLOT"
+		(at 266.7 279.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "21c6ce69-874e-5ca5-94a1-6168481c47bd")
+	)
+	(label "CLKREQ_MCU"
+		(at 276.86 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f0fdccb9-cbc1-575a-82d0-190176eb88ae")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 271.78 279.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "d69ac8ea-2cfd-58e3-9238-12fb060f5897")
+		(property "Reference" "JP10"
+			(at 274.32 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CLKREQ"
+			(at 274.32 280.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 271.78 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 271.78 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 271.78 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0cbe8166-d5d7-55e5-9849-5657996d53bb")
+		)
+		(pin "2"
+			(uuid "5282162f-4b56-5b60-b44b-ad6d8e8bd14f")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "UIM_PWR_SLOT"
+		(at 279.4 279.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "131c92dd-afdf-5214-94b8-22d7d6948fd5")
+	)
+	(label "UIM_PWR_MCU"
+		(at 289.56 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "25ea3598-40c3-55f3-9d09-6ebffe2572c5")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 284.48 279.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "84672740-ccc9-5b7e-acd0-bfd623ba654b")
+		(property "Reference" "JP11"
+			(at 287.02 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "UIM_PWR"
+			(at 287.02 280.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 284.48 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 284.48 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 284.48 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "29ff9af5-cd88-508c-83c5-55238575c4b4")
+		)
+		(pin "2"
+			(uuid "032745b2-0249-5a47-98c9-506796786301")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "UIM_DATA_SLOT"
+		(at 292.1 279.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a4b99cdb-0c85-568d-b86a-0370eb6efc46")
+	)
+	(label "UIM_DATA_MCU"
+		(at 302.26 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9c911b3e-364d-5bac-8679-82aeae1a041c")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 297.18 279.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "d5a7ca52-89d0-50c7-9dcf-2f1d2c4f1448")
+		(property "Reference" "JP12"
+			(at 299.72 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "UIM_DATA"
+			(at 299.72 280.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 297.18 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 297.18 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 297.18 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1f62c029-9259-55ca-acb6-7cb6dec54e68")
+		)
+		(pin "2"
+			(uuid "f7aaa251-f30d-581e-b105-2f603e7cc524")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "UIM_CLK_SLOT"
+		(at 304.8 279.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "000d3ecb-9063-5a02-adb0-e8eafafbf3a5")
+	)
+	(label "UIM_CLK_MCU"
+		(at 314.96 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "798780b0-6d17-505e-a3b3-bd0663f1f0a9")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 309.88 279.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "a1bc1aa4-e60e-58c0-b2a5-f456b242080e")
+		(property "Reference" "JP13"
+			(at 312.42 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "UIM_CLK"
+			(at 312.42 280.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 309.88 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 309.88 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 309.88 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "16f23908-cd2b-58e5-a5ed-3c1480294b30")
+		)
+		(pin "2"
+			(uuid "57110df9-2112-517c-afac-8732404cc871")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "UIM_RST_SLOT"
+		(at 317.5 279.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "befe302e-8b1b-5e66-91b9-03bcf4120ead")
+	)
+	(label "UIM_RST_MCU"
+		(at 327.66 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8775afa7-281f-5f77-b531-27ba9c0dbf0e")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 322.58 279.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "8cf6f233-2e6b-51d0-84f3-db8b2d92ef74")
+		(property "Reference" "JP14"
+			(at 325.12 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "UIM_RST"
+			(at 325.12 280.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 322.58 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 322.58 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 322.58 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "512e9edf-9d5d-5fe9-9da4-2ac37d34ef03")
+		)
+		(pin "2"
+			(uuid "5d7bb255-8fc1-5263-a507-8b9fc241154e")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "UIM_VPP_SLOT"
+		(at 330.2 279.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bec83230-fbe2-5f11-8966-25caf9a8a316")
+	)
+	(label "UIM_VPP_MCU"
+		(at 340.36 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "480acea4-a3d9-5e1f-b741-fb85e121d5e8")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 335.28 279.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "155b3c76-6226-54ab-927f-4e6c678dbdd1")
+		(property "Reference" "JP15"
+			(at 337.82 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "UIM_VPP"
+			(at 337.82 280.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 335.28 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335.28 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 335.28 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 335.28 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "028fb884-7a01-5abe-b56b-efdd37243fd2")
+		)
+		(pin "2"
+			(uuid "a59643dc-285c-5dec-bb71-695f73d89253")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "RSV19_SLOT"
+		(at 342.9 279.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fd75be27-e681-50b6-b580-f56fb607fa51")
+	)
+	(label "RSV19_MCU"
+		(at 353.06 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a3c15281-540a-5aee-acec-039c1f7fd1be")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 347.98 279.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "19427786-68b3-5d92-b667-43f4ba44abe7")
+		(property "Reference" "JP16"
+			(at 350.52 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "RSV19"
+			(at 350.52 280.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 347.98 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 347.98 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 347.98 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 347.98 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b3753c09-ef5c-5d3a-b676-ff7bb5323f59")
+		)
+		(pin "2"
+			(uuid "24328caf-f9f4-577e-bc93-4197fdb1610d")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "PETP0_SLOT"
+		(at 355.6 279.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a5d8757b-5599-59b5-a9a1-71ea0905adbb")
+	)
+	(label "PETP0_MCU"
+		(at 365.76 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "adbb0c12-a85c-581f-b3f3-61fcd683704d")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 360.68 279.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "1471a6e8-79be-5301-8202-3d3e41289c5b")
+		(property "Reference" "JP17"
+			(at 363.22 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PETP0"
+			(at 363.22 280.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 360.68 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 360.68 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 360.68 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a8ed36bb-33dd-57f8-81a0-9913a43c15a3")
+		)
+		(pin "2"
+			(uuid "79a9e189-6059-5fa1-b1e0-eb7fb03542ba")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LED_WPAN_SLOT"
+		(at 368.3 279.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d8be1f58-a7e1-5b4e-b01b-390968d92357")
+	)
+	(label "LED_WPAN_MCU"
+		(at 378.46 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5eedcc75-c0b2-5e0b-bac7-58099e35138a")
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 373.38 279.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "32d7e525-d33e-5b91-9457-75af84bf377f")
+		(property "Reference" "JP18"
+			(at 375.92 278.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LED_WPAN"
+			(at 375.92 280.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 373.38 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 373.38 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 373.38 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 373.38 279.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c50c4b31-9132-58a6-a9c7-e5e4ddba88da")
+		)
+		(pin "2"
+			(uuid "ab03a84d-4494-5659-bf88-be9ab27e61e9")
+		)
+		(instances
+			(project "modem-sim-mpcie"
+				(path "/2a576523-4b1c-5264-8271-0069aaad7f23"
+					(reference "JP18")
 					(unit 1)
 				)
 			)

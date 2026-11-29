@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/srmiles/gDrive/Projects/react-iot/modem-sim/.claude/worktrees/modem-sim-cloud-ee330d/hardware/mpcie/modem-sim-mpcie.kicad_sch")
-		(date "2026-11-28T03:07:44")
+		(date "2026-11-29T11:49:46")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -955,6 +955,66 @@
 			)
 		)
 		(comp
+			(ref "C19")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "LCSC") "C1525")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1525")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "070568f2-a061-589f-b342-d5dba94a02ae")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "D1")
 			(value "B5819W")
 			(footprint "Diode_SMD:D_SOD-123")
@@ -1330,23 +1390,29 @@
 			)
 		)
 		(comp
-			(ref "J3")
-			(value "Test header")
-			(footprint "Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical")
-			(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(ref "JP1")
+			(value "COEX_RX")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
 			(fields
 				(field
-					(name "Footprint") "Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical")
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+					(name "Description") "Solder Jumper, 2-pole, open")
 			)
 			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x06")
-				(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
 			)
 			(property
 				(name "Sheetname")
@@ -1357,24 +1423,21 @@
 				(value "modem-sim-mpcie.kicad_sch")
 			)
 			(property
-				(name "exclude_from_bom")
-			)
-			(property
 				(name "dnp")
 			)
 			(property
 				(name "ki_keywords")
-				(value "connector")
+				(value "solder jumper SPST")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
+				(value "SolderJumper*Open*")
 			)
 			(sheetpath
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1be0a116-8ff8-561f-9743-c917985dbc4f")
+			(tstamps "a50e9ea8-27ce-593e-9a1a-361645b9a873")
 			(units
 				(unit
 					(name "A")
@@ -1385,17 +1448,1076 @@
 						(pin
 							(num "2")
 						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP2")
+			(value "COEX_TX")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8a8b9e6f-89fc-5e04-accd-4a14733a7996")
+			(units
+				(unit
+					(name "A")
+					(pins
 						(pin
-							(num "3")
+							(num "1")
 						)
 						(pin
-							(num "4")
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP3")
+			(value "USIM_PRES")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ee6c17ea-9f46-59fa-bf94-133d3df0fa77")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
 						)
 						(pin
-							(num "5")
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP4")
+			(value "I2C_SCL")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f012e959-d383-537e-8880-5740c408f960")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
 						)
 						(pin
-							(num "6")
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP5")
+			(value "I2C_SDA")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9e807ec3-5905-52e7-9cc0-094c4bb1a682")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP6")
+			(value "PCM_CLK")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8be119ae-bbf7-5878-979a-9e5f63cb8411")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP7")
+			(value "PCM_DOUT")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a5fa22b0-12ad-5605-aa63-481c9a7d10c2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP8")
+			(value "PCM_DIN")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1921f354-7207-548e-9443-e2c7abf312de")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP9")
+			(value "PCM_SYNC")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b02d4a67-21e1-5d8e-aa38-7b15691437fc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP10")
+			(value "CLKREQ")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d69ac8ea-2cfd-58e3-9238-12fb060f5897")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP11")
+			(value "UIM_PWR")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "84672740-ccc9-5b7e-acd0-bfd623ba654b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP12")
+			(value "UIM_DATA")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d5a7ca52-89d0-50c7-9dcf-2f1d2c4f1448")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP13")
+			(value "UIM_CLK")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a1bc1aa4-e60e-58c0-b2a5-f456b242080e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP14")
+			(value "UIM_RST")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8cf6f233-2e6b-51d0-84f3-db8b2d92ef74")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP15")
+			(value "UIM_VPP")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "155b3c76-6226-54ab-927f-4e6c678dbdd1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP16")
+			(value "RSV19")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "19427786-68b3-5d92-b667-43f4ba44abe7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP17")
+			(value "PETP0")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1471a6e8-79be-5301-8202-3d3e41289c5b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP18")
+			(value "LED_WPAN")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Solder Jumper, 2-pole, open")
+			(fields
+				(field
+					(name "LCSC") "C17168")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "LCSC")
+				(value "C17168")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "32d7e525-d33e-5b91-9457-75af84bf377f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -3151,6 +4273,186 @@
 			)
 		)
 		(comp
+			(ref "R26")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0e9cd1f1-aa7a-564c-806c-845c64b6836f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R27")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "08f86fd0-3172-552d-a593-c0e69e1b8426")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R28")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6276fd04-0541-5cbd-9eab-107b095b34d6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "SW1")
 			(value "BOOT")
 			(footprint "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A")
@@ -3723,28 +5025,28 @@
 		)
 		(comp
 			(ref "U4")
-			(value "SRV05-4")
-			(footprint "Package_TO_SOT_SMD:SOT-23-6")
-			(datasheet "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
-			(description "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
+			(value "H5VUT2U")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(datasheet "http://www.littelfuse.com/~/media/files/littelfuse/technical%20resources/documents/data%20sheets/sp05xxba.pdf")
+			(description "TVS Diode Array, 5.5V Standoff, 2 Channels, SOT-23 package")
 			(fields
 				(field
-					(name "LCSC") "C7420376")
+					(name "LCSC") "C20615824")
 				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
 				(field
-					(name "Datasheet") "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
+					(name "Datasheet") "http://www.littelfuse.com/~/media/files/littelfuse/technical%20resources/documents/data%20sheets/sp05xxba.pdf")
 				(field
-					(name "Description") "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
+					(name "Description") "TVS Diode Array, 5.5V Standoff, 2 Channels, SOT-23 package")
 			)
 			(libsource
 				(lib "Power_Protection")
-				(part "USBLC6-2SC6")
-				(description "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
+				(part "SP0502BAHT")
+				(description "TVS Diode Array, 5.5V Standoff, 2 Channels, SOT-23 package")
 			)
 			(property
 				(name "LCSC")
-				(value "C7420376")
+				(value "C20615824")
 			)
 			(property
 				(name "Sheetname")
@@ -3756,7 +5058,7 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "usb ethernet video")
+				(value "usb esd protection suppression transient")
 			)
 			(property
 				(name "ki_fp_filters")
@@ -3778,16 +5080,7 @@
 							(num "3")
 						)
 						(pin
-							(num "5")
-						)
-						(pin
 							(num "2")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "4")
 						)
 					)
 				)
@@ -3795,28 +5088,28 @@
 		)
 		(comp
 			(ref "U5")
-			(value "SRV05-4")
-			(footprint "Package_TO_SOT_SMD:SOT-23-6")
-			(datasheet "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
-			(description "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
+			(value "H5VUT2U")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(datasheet "http://www.littelfuse.com/~/media/files/littelfuse/technical%20resources/documents/data%20sheets/sp05xxba.pdf")
+			(description "TVS Diode Array, 5.5V Standoff, 2 Channels, SOT-23 package")
 			(fields
 				(field
-					(name "LCSC") "C7420376")
+					(name "LCSC") "C20615824")
 				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
 				(field
-					(name "Datasheet") "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
+					(name "Datasheet") "http://www.littelfuse.com/~/media/files/littelfuse/technical%20resources/documents/data%20sheets/sp05xxba.pdf")
 				(field
-					(name "Description") "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
+					(name "Description") "TVS Diode Array, 5.5V Standoff, 2 Channels, SOT-23 package")
 			)
 			(libsource
 				(lib "Power_Protection")
-				(part "USBLC6-2SC6")
-				(description "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
+				(part "SP0502BAHT")
+				(description "TVS Diode Array, 5.5V Standoff, 2 Channels, SOT-23 package")
 			)
 			(property
 				(name "LCSC")
-				(value "C7420376")
+				(value "C20615824")
 			)
 			(property
 				(name "Sheetname")
@@ -3828,7 +5121,7 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "usb ethernet video")
+				(value "usb esd protection suppression transient")
 			)
 			(property
 				(name "ki_fp_filters")
@@ -3850,16 +5143,7 @@
 							(num "3")
 						)
 						(pin
-							(num "5")
-						)
-						(pin
 							(num "2")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "4")
 						)
 					)
 				)
@@ -4010,6 +5294,84 @@
 						)
 						(pin
 							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "SN74LVC3G34DCTR")
+			(footprint "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm")
+			(datasheet "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf")
+			(description "Triple Buffer, Low-Voltage CMOS")
+			(fields
+				(field
+					(name "LCSC") "C139356")
+				(field
+					(name "Footprint") "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf")
+				(field
+					(name "Description") "Triple Buffer, Low-Voltage CMOS")
+			)
+			(libsource
+				(lib "modem-sim")
+				(part "74LVC3G34")
+				(description "Triple Buffer, Low-Voltage CMOS")
+			)
+			(property
+				(name "LCSC")
+				(value "C139356")
+			)
+			(property
+				(name "Sheetname")
+				(value "modem-sim-mpcie")
+			)
+			(property
+				(name "Sheetfile")
+				(value "modem-sim-mpcie.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Triple Buf LVC CMOS")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SSOP* VSSOP*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e1f3f53d-49f7-5ff5-b511-d27b7ae1a461")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
 						)
 					)
 				)
@@ -4418,60 +5780,6 @@
 			)
 		)
 		(libpart
-			(lib "Connector_Generic")
-			(part "Conn_01x06")
-			(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			(footprints
-				(fp "Connector*:*_1x??_*")
-			)
-			(fields
-				(field
-					(name "Reference") "J")
-				(field
-					(name "Value") "Conn_01x06")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "Pin_1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "Pin_2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "Pin_3")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "Pin_4")
-					(type "passive")
-				)
-				(pin
-					(num "5")
-					(name "Pin_5")
-					(type "passive")
-				)
-				(pin
-					(num "6")
-					(name "Pin_6")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
 			(lib "Device")
 			(part "C")
 			(description "Unpolarized capacitor")
@@ -4615,54 +5923,73 @@
 			)
 		)
 		(libpart
+			(lib "Jumper")
+			(part "SolderJumper_2_Open")
+			(description "Solder Jumper, 2-pole, open")
+			(footprints
+				(fp "SolderJumper*Open*")
+			)
+			(fields
+				(field
+					(name "Reference") "JP")
+				(field
+					(name "Value") "SolderJumper_2_Open")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
 			(lib "Power_Protection")
-			(part "USBLC6-2SC6")
-			(description "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
-			(docs "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
+			(part "SP0502BAHT")
+			(description "TVS Diode Array, 5.5V Standoff, 2 Channels, SOT-23 package")
+			(docs "http://www.littelfuse.com/~/media/files/littelfuse/technical%20resources/documents/data%20sheets/sp05xxba.pdf")
 			(footprints
 				(fp "SOT?23*")
 			)
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "D")
 				(field
-					(name "Value") "USBLC6-2SC6")
+					(name "Value") "SP0502BAHT")
 				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
 				(field
-					(name "Datasheet") "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
+					(name "Datasheet") "http://www.littelfuse.com/~/media/files/littelfuse/technical%20resources/documents/data%20sheets/sp05xxba.pdf")
 				(field
-					(name "Description") "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
+					(name "Description") "TVS Diode Array, 5.5V Standoff, 2 Channels, SOT-23 package")
 			)
 			(pins
 				(pin
 					(num "1")
-					(name "I/O1")
+					(name "K")
 					(type "passive")
 				)
 				(pin
 					(num "2")
-					(name "GND")
+					(name "K")
 					(type "passive")
 				)
 				(pin
 					(num "3")
-					(name "I/O2")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "I/O2")
-					(type "passive")
-				)
-				(pin
-					(num "5")
-					(name "VBUS")
-					(type "passive")
-				)
-				(pin
-					(num "6")
-					(name "I/O1")
+					(name "A")
 					(type "passive")
 				)
 			)
@@ -5467,12 +6794,12 @@
 			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
 		)
 		(library
-			(logical "Connector_Generic")
-			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
-		)
-		(library
 			(logical "Device")
 			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Jumper")
+			(uri "${KICAD10_SYMBOL_DIR}/Jumper.kicad_sym")
 		)
 		(library
 			(logical "Power_Protection")
@@ -5507,7 +6834,7 @@
 		(net
 			(code "1")
 			(name "/+3V3")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C1")
 				(pin "1")
@@ -5531,12 +6858,6 @@
 			(node
 				(ref "C2")
 				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J3")
-				(pin "1")
-				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
 			(node
@@ -5566,6 +6887,21 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R26")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R27")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R28")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R3")
 				(pin "1")
 				(pintype "passive")
@@ -5591,7 +6927,7 @@
 		(net
 			(code "2")
 			(name "/3V3_SLOT")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C12")
 				(pin "1")
@@ -5658,12 +6994,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "U4")
-				(pin "5")
-				(pinfunction "VBUS_5")
-				(pintype "passive")
-			)
-			(node
 				(ref "U6")
 				(pin "8")
 				(pinfunction "VCC_8")
@@ -5707,9 +7037,14 @@
 		(net
 			(code "4")
 			(name "/BRIDGE_3V3")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -5723,6 +7058,12 @@
 				(pin "6")
 				(pinfunction "VDD_6")
 				(pintype "power_out")
+			)
+			(node
+				(ref "U8")
+				(pin "8")
+				(pinfunction "VCC_8")
+				(pintype "power_in")
 			)
 		)
 		(net
@@ -5759,8 +7100,110 @@
 		)
 		(net
 			(code "7")
-			(name "/DBG_DN")
+			(name "/CLKREQ_MCU")
 			(class "Default")
+			(node
+				(ref "JP10")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "18")
+				(pinfunction "IO14_18")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "8")
+			(name "/CLKREQ_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "7")
+				(pinfunction "~{CLKREQ}_7")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "JP10")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/COEX_RX_MCU")
+			(class "Default")
+			(node
+				(ref "JP1")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "16")
+				(pinfunction "IO12_16")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "10")
+			(name "/COEX_RX_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "COEX1_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/COEX_TX_MCU")
+			(class "Default")
+			(node
+				(ref "JP2")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "17")
+				(pinfunction "IO13_17")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "12")
+			(name "/COEX_TX_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "COEX2_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/DBG_DN")
+			(class "USB")
 			(node
 				(ref "J2")
 				(pin "A7")
@@ -5782,20 +7225,14 @@
 			(node
 				(ref "U5")
 				(pin "1")
-				(pinfunction "I/O1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "6")
-				(pinfunction "I/O1_6")
+				(pinfunction "K_1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "8")
+			(code "14")
 			(name "/DBG_DP")
-			(class "Default")
+			(class "USB")
 			(node
 				(ref "J2")
 				(pin "A6")
@@ -5816,21 +7253,15 @@
 			)
 			(node
 				(ref "U5")
-				(pin "3")
-				(pinfunction "I/O2_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "U5")
-				(pin "4")
-				(pinfunction "I/O2_4")
+				(pin "2")
+				(pinfunction "K_2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "9")
+			(code "15")
 			(name "/DBG_DTR")
-			(class "Default")
+			(class "USB")
 			(node
 				(ref "Q3")
 				(pin "2")
@@ -5850,7 +7281,7 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "16")
 			(name "/DBG_RTS")
 			(class "Default")
 			(node
@@ -5872,7 +7303,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "17")
 			(name "/DBG_RX")
 			(class "Default")
 			(node
@@ -5882,14 +7313,31 @@
 				(pintype "bidirectional")
 			)
 			(node
+				(ref "U8")
+				(pin "5")
+				(pinfunction "2Y_5")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "18")
+			(name "/DBG_RX_BR")
+			(class "Default")
+			(node
 				(ref "U2")
 				(pin "26")
 				(pinfunction "TXD_26")
 				(pintype "output")
 			)
+			(node
+				(ref "U8")
+				(pin "3")
+				(pinfunction "2A_3")
+				(pintype "input")
+			)
 		)
 		(net
-			(code "12")
+			(code "19")
 			(name "/DBG_TX")
 			(class "Default")
 			(node
@@ -5899,14 +7347,31 @@
 				(pintype "bidirectional")
 			)
 			(node
+				(ref "U8")
+				(pin "1")
+				(pinfunction "1A_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "20")
+			(name "/DBG_TX_BR")
+			(class "Default")
+			(node
 				(ref "U2")
 				(pin "25")
 				(pinfunction "RXD_25")
 				(pintype "input")
 			)
+			(node
+				(ref "U8")
+				(pin "7")
+				(pinfunction "1Y_7")
+				(pintype "output")
+			)
 		)
 		(net
-			(code "13")
+			(code "21")
 			(name "/DTR_MCU")
 			(class "Default")
 			(node
@@ -5916,13 +7381,13 @@
 			)
 			(node
 				(ref "U1")
-				(pin "10")
-				(pinfunction "IO6_10")
+				(pin "37")
+				(pinfunction "IO41_37")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "14")
+			(code "22")
 			(name "/DTR_SLOT")
 			(class "Default")
 			(node
@@ -5943,7 +7408,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "23")
 			(name "/EN")
 			(class "Default")
 			(node
@@ -5976,9 +7441,9 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "24")
 			(name "/GND")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C1")
 				(pin "2")
@@ -6026,6 +7491,11 @@
 			)
 			(node
 				(ref "C18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -6139,6 +7609,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "J1")
+				(pin "MP")
+				(pinfunction "MP_MP")
+				(pintype "passive")
+			)
+			(node
 				(ref "J2")
 				(pin "A1")
 				(pinfunction "GND_A1")
@@ -6166,12 +7642,6 @@
 				(ref "J2")
 				(pin "SH")
 				(pinfunction "SHIELD_SH")
-				(pintype "passive")
-			)
-			(node
-				(ref "J3")
-				(pin "2")
-				(pinfunction "Pin_2_2")
 				(pintype "passive")
 			)
 			(node
@@ -6371,14 +7841,14 @@
 			)
 			(node
 				(ref "U4")
-				(pin "2")
-				(pinfunction "GND_2")
+				(pin "3")
+				(pinfunction "A_3")
 				(pintype "passive")
 			)
 			(node
 				(ref "U5")
-				(pin "2")
-				(pinfunction "GND_2")
+				(pin "3")
+				(pinfunction "A_3")
 				(pintype "passive")
 			)
 			(node
@@ -6393,9 +7863,89 @@
 				(pinfunction "GND_2")
 				(pintype "power_in")
 			)
+			(node
+				(ref "U8")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "6")
+				(pinfunction "3A_6")
+				(pintype "input")
+			)
 		)
 		(net
-			(code "17")
+			(code "25")
+			(name "/I2C_SCL_MCU")
+			(class "Default")
+			(node
+				(ref "JP4")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "14")
+				(pinfunction "IO10_14")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "26")
+			(name "/I2C_SCL_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "30")
+				(pinfunction "SMB_CLK_30")
+				(pintype "input")
+			)
+			(node
+				(ref "JP4")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "/I2C_SDA_MCU")
+			(class "Default")
+			(node
+				(ref "JP5")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "13")
+				(pinfunction "IO9_13")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "28")
+			(name "/I2C_SDA_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "32")
+				(pinfunction "SMB_DATA_32")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "JP5")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
 			(name "/LED1_A")
 			(class "Default")
 			(node
@@ -6411,7 +7961,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "30")
 			(name "/LED2_A")
 			(class "Default")
 			(node
@@ -6427,7 +7977,41 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "31")
+			(name "/LED_WPAN_MCU")
+			(class "Default")
+			(node
+				(ref "JP18")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "IO5_9")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "32")
+			(name "/LED_WPAN_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "46")
+				(pinfunction "~{LED_WPAN}_46")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "JP18")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
 			(name "/LED_WWAN_MCU")
 			(class "Default")
 			(node
@@ -6443,8 +8027,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "19")
-				(pinfunction "IO15_19")
+				(pin "38")
+				(pinfunction "IO42_38")
 				(pintype "bidirectional")
 			)
 			(node
@@ -6455,7 +8039,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "34")
 			(name "/LED_WWAN_N")
 			(class "Default")
 			(node
@@ -6472,7 +8056,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "35")
 			(name "/MDM_CTS_MCU")
 			(class "Default")
 			(node
@@ -6482,13 +8066,13 @@
 			)
 			(node
 				(ref "U1")
-				(pin "13")
-				(pinfunction "IO9_13")
+				(pin "35")
+				(pinfunction "IO39_35")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "22")
+			(code "36")
 			(name "/MDM_CTS_SLOT")
 			(class "Default")
 			(node
@@ -6498,116 +8082,17 @@
 				(pintype "output")
 			)
 			(node
-				(ref "J3")
-				(pin "6")
-				(pinfunction "Pin_6_6")
-				(pintype "passive")
-			)
-			(node
 				(ref "R13")
 				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "23")
+			(code "37")
 			(name "/MDM_RTS_BUF")
 			(class "Default")
 			(node
 				(ref "R20")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U6")
-				(pin "5")
-				(pinfunction "2Y_5")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "24")
-			(name "/MDM_RTS_MCU")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "12")
-				(pinfunction "IO8_12")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U6")
-				(pin "3")
-				(pinfunction "2A_3")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "25")
-			(name "/MDM_RTS_SLOT")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "25")
-				(pinfunction "PERp0_25")
-				(pintype "output")
-			)
-			(node
-				(ref "J3")
-				(pin "5")
-				(pinfunction "Pin_5_5")
-				(pintype "passive")
-			)
-			(node
-				(ref "R20")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "26")
-			(name "/MDM_RX_MCU")
-			(class "Default")
-			(node
-				(ref "R12")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "22")
-				(pinfunction "IO18_22")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "27")
-			(name "/MDM_RX_SLOT")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "11")
-				(pinfunction "REFCLK-_11")
-				(pintype "input")
-			)
-			(node
-				(ref "J3")
-				(pin "4")
-				(pinfunction "Pin_4_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "R12")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "28")
-			(name "/MDM_TX_BUF")
-			(class "Default")
-			(node
-				(ref "R19")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -6619,13 +8104,18 @@
 			)
 		)
 		(net
-			(code "29")
-			(name "/MDM_TX_MCU")
+			(code "38")
+			(name "/MDM_RTS_MCU")
 			(class "Default")
 			(node
+				(ref "R27")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "U1")
-				(pin "21")
-				(pinfunction "IO17_21")
+				(pin "29")
+				(pinfunction "IO34_29")
 				(pintype "bidirectional")
 			)
 			(node
@@ -6636,7 +8126,93 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "39")
+			(name "/MDM_RTS_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "25")
+				(pinfunction "PERp0_25")
+				(pintype "output")
+			)
+			(node
+				(ref "R20")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "/MDM_RX_MCU")
+			(class "Default")
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "27")
+				(pinfunction "IO47_27")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "41")
+			(name "/MDM_RX_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "11")
+				(pinfunction "REFCLK-_11")
+				(pintype "input")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "/MDM_TX_BUF")
+			(class "Default")
+			(node
+				(ref "R19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "5")
+				(pinfunction "2Y_5")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "43")
+			(name "/MDM_TX_MCU")
+			(class "Default")
+			(node
+				(ref "R26")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "30")
+				(pinfunction "IO48_30")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "2A_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "44")
 			(name "/MDM_TX_SLOT")
 			(class "Default")
 			(node
@@ -6646,24 +8222,87 @@
 				(pintype "input")
 			)
 			(node
-				(ref "J3")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
 				(ref "R19")
 				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "31")
-			(name "/PERST_MCU")
+			(code "45")
+			(name "/PCM_CLK_MCU")
 			(class "Default")
 			(node
-				(ref "R15")
+				(ref "JP6")
 				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "IO6_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "46")
+			(name "/PCM_CLK_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "45")
+				(pinfunction "Reserved_45")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP6")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "/PCM_DIN_MCU")
+			(class "Default")
+			(node
+				(ref "JP8")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "IO2_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "48")
+			(name "/PCM_DIN_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "49")
+				(pinfunction "Reserved_49")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP8")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "/PCM_DOUT_MCU")
+			(class "Default")
+			(node
+				(ref "JP7")
+				(pin "2")
+				(pinfunction "B_2")
 				(pintype "passive")
 			)
 			(node
@@ -6674,7 +8313,74 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "50")
+			(name "/PCM_DOUT_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "47")
+				(pinfunction "Reserved_47")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP7")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "/PCM_SYNC_MCU")
+			(class "Default")
+			(node
+				(ref "JP9")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "IO1_5")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "52")
+			(name "/PCM_SYNC_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "51")
+				(pinfunction "Reserved_51")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP9")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "/PERST_MCU")
+			(class "Default")
+			(node
+				(ref "R15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "34")
+				(pinfunction "IO38_34")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "54")
 			(name "/PERST_SLOT")
 			(class "Default")
 			(node
@@ -6695,7 +8401,41 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "55")
+			(name "/PETP0_MCU")
+			(class "Default")
+			(node
+				(ref "JP17")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "IO8_12")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "56")
+			(name "/PETP0_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "33")
+				(pinfunction "PETp0_33")
+				(pintype "input")
+			)
+			(node
+				(ref "JP17")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "57")
 			(name "/Q2_B")
 			(class "Default")
 			(node
@@ -6711,7 +8451,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "58")
 			(name "/Q3_B")
 			(class "Default")
 			(node
@@ -6727,7 +8467,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "59")
 			(name "/RI_BUF")
 			(class "Default")
 			(node
@@ -6743,13 +8483,18 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "60")
 			(name "/RI_MCU")
 			(class "Default")
 			(node
+				(ref "R28")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "U1")
-				(pin "11")
-				(pinfunction "IO7_11")
+				(pin "28")
+				(pinfunction "IO33_28")
 				(pintype "bidirectional")
 			)
 			(node
@@ -6760,7 +8505,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "61")
 			(name "/RI_SLOT")
 			(class "Default")
 			(node
@@ -6776,9 +8521,213 @@
 			)
 		)
 		(net
-			(code "38")
-			(name "/USB_MCU_DN")
+			(code "62")
+			(name "/RSV19_MCU")
 			(class "Default")
+			(node
+				(ref "JP16")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "32")
+				(pinfunction "IO36_32")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "63")
+			(name "/RSV19_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "19")
+				(pinfunction "UIM_C4_19")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP16")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "64")
+			(name "/UIM_CLK_MCU")
+			(class "Default")
+			(node
+				(ref "JP13")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "21")
+				(pinfunction "IO17_21")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "65")
+			(name "/UIM_CLK_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "12")
+				(pinfunction "UIM_CLK_12")
+				(pintype "output")
+			)
+			(node
+				(ref "JP13")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "66")
+			(name "/UIM_DATA_MCU")
+			(class "Default")
+			(node
+				(ref "JP12")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "20")
+				(pinfunction "IO16_20")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "67")
+			(name "/UIM_DATA_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "10")
+				(pinfunction "UIM_DATA_10")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "JP12")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "68")
+			(name "/UIM_PWR_MCU")
+			(class "Default")
+			(node
+				(ref "JP11")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "19")
+				(pinfunction "IO15_19")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "69")
+			(name "/UIM_PWR_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "UIM_PWR_8")
+				(pintype "power_out")
+			)
+			(node
+				(ref "JP11")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "70")
+			(name "/UIM_RST_MCU")
+			(class "Default")
+			(node
+				(ref "JP14")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "22")
+				(pinfunction "IO18_22")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "71")
+			(name "/UIM_RST_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "14")
+				(pinfunction "~{UIM_RESET}_14")
+				(pintype "output")
+			)
+			(node
+				(ref "JP14")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "72")
+			(name "/UIM_VPP_MCU")
+			(class "Default")
+			(node
+				(ref "JP15")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "31")
+				(pinfunction "IO35_31")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "73")
+			(name "/UIM_VPP_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "16")
+				(pinfunction "UIM_VPP_16")
+				(pintype "power_out")
+			)
+			(node
+				(ref "JP15")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "74")
+			(name "/USB_MCU_DN")
+			(class "USB")
 			(node
 				(ref "R22")
 				(pin "2")
@@ -6792,9 +8741,9 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "75")
 			(name "/USB_MCU_DP")
-			(class "Default")
+			(class "USB")
 			(node
 				(ref "R23")
 				(pin "2")
@@ -6808,9 +8757,9 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "76")
 			(name "/USB_SLOT_DN")
-			(class "Default")
+			(class "USB")
 			(node
 				(ref "J1")
 				(pin "36")
@@ -6825,20 +8774,14 @@
 			(node
 				(ref "U4")
 				(pin "1")
-				(pinfunction "I/O1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U4")
-				(pin "6")
-				(pinfunction "I/O1_6")
+				(pinfunction "K_1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "41")
+			(code "77")
 			(name "/USB_SLOT_DP")
-			(class "Default")
+			(class "USB")
 			(node
 				(ref "J1")
 				(pin "38")
@@ -6852,21 +8795,49 @@
 			)
 			(node
 				(ref "U4")
-				(pin "3")
-				(pinfunction "I/O2_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "U4")
-				(pin "4")
-				(pinfunction "I/O2_4")
+				(pin "2")
+				(pinfunction "K_2")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "42")
-			(name "/VBUS")
+			(code "78")
+			(name "/USIM_PRES_MCU")
 			(class "Default")
+			(node
+				(ref "JP3")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "11")
+				(pinfunction "IO7_11")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "79")
+			(name "/USIM_PRES_SLOT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "44")
+				(pinfunction "~{LED_WLAN}_44")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "JP3")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "80")
+			(name "/VBUS")
+			(class "Power")
 			(node
 				(ref "C16")
 				(pin "1")
@@ -6930,17 +8901,11 @@
 				(pinfunction "VBUS_8")
 				(pintype "input")
 			)
-			(node
-				(ref "U5")
-				(pin "5")
-				(pinfunction "VBUS_5")
-				(pintype "passive")
-			)
 		)
 		(net
-			(code "43")
+			(code "81")
 			(name "/VIN_LDO")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C10")
 				(pin "1")
@@ -6966,7 +8931,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "82")
 			(name "/WAKE_MCU")
 			(class "Default")
 			(node
@@ -6976,8 +8941,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "20")
-				(pinfunction "IO16_20")
+				(pin "36")
+				(pinfunction "IO40_36")
 				(pintype "bidirectional")
 			)
 			(node
@@ -6988,7 +8953,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "83")
 			(name "/WAKE_N")
 			(class "Default")
 			(node
@@ -7005,7 +8970,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "84")
 			(name "/WDIS_MCU")
 			(class "Default")
 			(node
@@ -7015,13 +8980,13 @@
 			)
 			(node
 				(ref "U1")
-				(pin "9")
-				(pinfunction "IO5_9")
+				(pin "33")
+				(pinfunction "IO37_33")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "47")
+			(code "85")
 			(name "/WDIS_SLOT")
 			(class "Default")
 			(node
@@ -7042,7 +9007,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "86")
 			(name "unconnected-(J1-+1V5-Pad6)")
 			(class "Default")
 			(node
@@ -7053,7 +9018,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "87")
 			(name "unconnected-(J1-+1V5-Pad28)")
 			(class "Default")
 			(node
@@ -7064,7 +9029,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "88")
 			(name "unconnected-(J1-+1V5-Pad48)")
 			(class "Default")
 			(node
@@ -7075,7 +9040,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "89")
 			(name "unconnected-(J1-+3V3AUX-Pad24)")
 			(class "Default")
 			(node
@@ -7086,216 +9051,7 @@
 			)
 		)
 		(net
-			(code "52")
-			(name "unconnected-(J1-COEX1-Pad3)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "3")
-				(pinfunction "COEX1_3")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "53")
-			(name "unconnected-(J1-COEX2-Pad5)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "5")
-				(pinfunction "COEX2_5")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "54")
-			(name "unconnected-(J1-PETp0-Pad33)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "33")
-				(pinfunction "PETp0_33")
-				(pintype "input+no_connect")
-			)
-		)
-		(net
-			(code "55")
-			(name "unconnected-(J1-PadMP)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "MP")
-				(pinfunction "MP_MP")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "56")
-			(name "unconnected-(J1-Reserved-Pad45)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "45")
-				(pinfunction "Reserved_45")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "57")
-			(name "unconnected-(J1-Reserved-Pad47)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "47")
-				(pinfunction "Reserved_47")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "58")
-			(name "unconnected-(J1-Reserved-Pad49)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "49")
-				(pinfunction "Reserved_49")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "59")
-			(name "unconnected-(J1-Reserved-Pad51)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "51")
-				(pinfunction "Reserved_51")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "60")
-			(name "unconnected-(J1-SMB_CLK-Pad30)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "30")
-				(pinfunction "SMB_CLK_30")
-				(pintype "input+no_connect")
-			)
-		)
-		(net
-			(code "61")
-			(name "unconnected-(J1-SMB_DATA-Pad32)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "32")
-				(pinfunction "SMB_DATA_32")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "62")
-			(name "unconnected-(J1-UIM_C4-Pad19)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "19")
-				(pinfunction "UIM_C4_19")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "63")
-			(name "unconnected-(J1-UIM_CLK-Pad12)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "12")
-				(pinfunction "UIM_CLK_12")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "64")
-			(name "unconnected-(J1-UIM_DATA-Pad10)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "10")
-				(pinfunction "UIM_DATA_10")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "65")
-			(name "unconnected-(J1-UIM_PWR-Pad8)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "8")
-				(pinfunction "UIM_PWR_8")
-				(pintype "power_out+no_connect")
-			)
-		)
-		(net
-			(code "66")
-			(name "unconnected-(J1-UIM_VPP-Pad16)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "16")
-				(pinfunction "UIM_VPP_16")
-				(pintype "power_out+no_connect")
-			)
-		)
-		(net
-			(code "67")
-			(name "unconnected-(J1-~{CLKREQ}-Pad7)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "7")
-				(pinfunction "~{CLKREQ}_7")
-				(pintype "open_collector+no_connect")
-			)
-		)
-		(net
-			(code "68")
-			(name "unconnected-(J1-~{LED_WLAN}-Pad44)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "44")
-				(pinfunction "~{LED_WLAN}_44")
-				(pintype "open_collector+no_connect")
-			)
-		)
-		(net
-			(code "69")
-			(name "unconnected-(J1-~{LED_WPAN}-Pad46)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "46")
-				(pinfunction "~{LED_WPAN}_46")
-				(pintype "open_collector+no_connect")
-			)
-		)
-		(net
-			(code "70")
-			(name "unconnected-(J1-~{UIM_RESET}-Pad14)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "14")
-				(pinfunction "~{UIM_RESET}_14")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "71")
+			(code "90")
 			(name "unconnected-(J2-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -7306,7 +9062,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "91")
 			(name "unconnected-(J2-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -7317,29 +9073,7 @@
 			)
 		)
 		(net
-			(code "73")
-			(name "unconnected-(U1-IO1-Pad5)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "5")
-				(pinfunction "IO1_5")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "74")
-			(name "unconnected-(U1-IO2-Pad6)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "6")
-				(pinfunction "IO2_6")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "75")
+			(code "92")
 			(name "unconnected-(U1-IO3-Pad7)")
 			(class "Default")
 			(node
@@ -7350,18 +9084,7 @@
 			)
 		)
 		(net
-			(code "76")
-			(name "unconnected-(U1-IO10-Pad14)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "14")
-				(pinfunction "IO10_14")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "77")
+			(code "93")
 			(name "unconnected-(U1-IO11-Pad15)")
 			(class "Default")
 			(node
@@ -7372,40 +9095,7 @@
 			)
 		)
 		(net
-			(code "78")
-			(name "unconnected-(U1-IO12-Pad16)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "16")
-				(pinfunction "IO12_16")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "79")
-			(name "unconnected-(U1-IO13-Pad17)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "17")
-				(pinfunction "IO13_17")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "80")
-			(name "unconnected-(U1-IO14-Pad18)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "18")
-				(pinfunction "IO14_18")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "81")
+			(code "94")
 			(name "unconnected-(U1-IO21-Pad25)")
 			(class "Default")
 			(node
@@ -7416,7 +9106,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "95")
 			(name "unconnected-(U1-IO26-Pad26)")
 			(class "Default")
 			(node
@@ -7427,117 +9117,7 @@
 			)
 		)
 		(net
-			(code "83")
-			(name "unconnected-(U1-IO33-Pad28)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "28")
-				(pinfunction "IO33_28")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "84")
-			(name "unconnected-(U1-IO34-Pad29)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "29")
-				(pinfunction "IO34_29")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "85")
-			(name "unconnected-(U1-IO35-Pad31)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "31")
-				(pinfunction "IO35_31")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "86")
-			(name "unconnected-(U1-IO36-Pad32)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "32")
-				(pinfunction "IO36_32")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "87")
-			(name "unconnected-(U1-IO37-Pad33)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "33")
-				(pinfunction "IO37_33")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "88")
-			(name "unconnected-(U1-IO38-Pad34)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "34")
-				(pinfunction "IO38_34")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "89")
-			(name "unconnected-(U1-IO39-Pad35)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "35")
-				(pinfunction "IO39_35")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "90")
-			(name "unconnected-(U1-IO40-Pad36)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "36")
-				(pinfunction "IO40_36")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "91")
-			(name "unconnected-(U1-IO41-Pad37)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "37")
-				(pinfunction "IO41_37")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "92")
-			(name "unconnected-(U1-IO42-Pad38)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "38")
-				(pinfunction "IO42_38")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "93")
+			(code "96")
 			(name "unconnected-(U1-IO45-Pad41)")
 			(class "Default")
 			(node
@@ -7548,7 +9128,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "97")
 			(name "unconnected-(U1-IO46-Pad44)")
 			(class "Default")
 			(node
@@ -7559,29 +9139,7 @@
 			)
 		)
 		(net
-			(code "95")
-			(name "unconnected-(U1-IO47-Pad27)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "27")
-				(pinfunction "IO47_27")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "96")
-			(name "unconnected-(U1-IO48-Pad30)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "30")
-				(pinfunction "IO48_30")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "97")
+			(code "98")
 			(name "unconnected-(U2-NC-Pad10)")
 			(class "Default")
 			(node
@@ -7592,7 +9150,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "99")
 			(name "unconnected-(U2-NC-Pad13)")
 			(class "Default")
 			(node
@@ -7603,7 +9161,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "100")
 			(name "unconnected-(U2-NC-Pad14)")
 			(class "Default")
 			(node
@@ -7614,7 +9172,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "101")
 			(name "unconnected-(U2-NC-Pad15)")
 			(class "Default")
 			(node
@@ -7625,7 +9183,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "102")
 			(name "unconnected-(U2-NC-Pad16)")
 			(class "Default")
 			(node
@@ -7636,7 +9194,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "103")
 			(name "unconnected-(U2-NC-Pad17)")
 			(class "Default")
 			(node
@@ -7647,7 +9205,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "104")
 			(name "unconnected-(U2-NC-Pad18)")
 			(class "Default")
 			(node
@@ -7658,7 +9216,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "105")
 			(name "unconnected-(U2-NC-Pad19)")
 			(class "Default")
 			(node
@@ -7669,7 +9227,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "106")
 			(name "unconnected-(U2-NC-Pad20)")
 			(class "Default")
 			(node
@@ -7680,7 +9238,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "107")
 			(name "unconnected-(U2-NC-Pad21)")
 			(class "Default")
 			(node
@@ -7691,7 +9249,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "108")
 			(name "unconnected-(U2-NC-Pad22)")
 			(class "Default")
 			(node
@@ -7702,7 +9260,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "109")
 			(name "unconnected-(U2-SUSPEND-Pad12)")
 			(class "Default")
 			(node
@@ -7713,7 +9271,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "110")
 			(name "unconnected-(U2-~{CTS}-Pad23)")
 			(class "Default")
 			(node
@@ -7724,7 +9282,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "111")
 			(name "unconnected-(U2-~{DCD}-Pad1)")
 			(class "Default")
 			(node
@@ -7735,7 +9293,7 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "112")
 			(name "unconnected-(U2-~{DSR}-Pad27)")
 			(class "Default")
 			(node
@@ -7746,7 +9304,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "113")
 			(name "unconnected-(U2-~{RI}-Pad2)")
 			(class "Default")
 			(node
@@ -7757,7 +9315,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "114")
 			(name "unconnected-(U2-~{RST}-Pad9)")
 			(class "Default")
 			(node
@@ -7768,7 +9326,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "115")
 			(name "unconnected-(U2-~{SUSPEND}-Pad11)")
 			(class "Default")
 			(node
@@ -7779,7 +9337,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "116")
 			(name "unconnected-(U3-NC-Pad4)")
 			(class "Default")
 			(node
@@ -7787,6 +9345,17 @@
 				(pin "4")
 				(pinfunction "NC_4")
 				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "117")
+			(name "unconnected-(U8-3Y-Pad2)")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "2")
+				(pinfunction "3Y_2")
+				(pintype "output+no_connect")
 			)
 		)
 	)

@@ -359,9 +359,9 @@
 		(uuid "e783dde5-f762-4528-9b55-9220820b0b1c")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_ShouHan_TYPE-C_16P_QTWT.step"
+	(model "${KIPRJMOD}/../lib/modem-sim.3dshapes/USB_C_ShouHan_TYPE-C_16P_QTWT.step"
 		(offset
-			(xyz 0 0 0)
+			(xyz 0 1.735 0)
 		)
 		(scale
 			(xyz 1 1 1)

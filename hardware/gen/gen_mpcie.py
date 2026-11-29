@@ -15,9 +15,9 @@ PROJECT = "modem-sim-mpcie"
 
 FP_R = "Resistor_SMD:R_0402_1005Metric"
 FP_C = "Capacitor_SMD:C_0402_1005Metric"
-# SRV05-4 (hongjiacheng, JLCPCB Preferred Extended) on the USBLC6-2SC6 symbol:
-# the same pins (5 = rail, 2 = GND, I/O on 1, 3, 4, 6), per its data sheet.
-ESD_LCSC = "C7420376"
+# H5VUT2U (hongjiacheng, JLCPCB Preferred Extended), 2-line ESD in SOT-23, on the
+# SP0502BAHT symbol: the same pins (1, 2 = I/O, 3 = GND), per its data sheet rev 2.0.
+ESD_LCSC = "C20615824"
 RES = {"0R": "C17168", "22R": "C25092", "1k": "C11702", "5.1k": "C25905", "10k": "C25744",
        "100k": "C25741"}
 
@@ -115,9 +115,22 @@ def build(lib_dir):
         "3V3": "+3V3", "GND": "GND", "EN": "EN", "IO0": "BOOT",
         "USB_D-": "USB_MCU_DN", "USB_D+": "USB_MCU_DP",
         "TXD0": "DBG_TX", "RXD0": "DBG_RX",
-        "IO17": "MDM_TX_MCU", "IO18": "MDM_RX_MCU", "IO8": "MDM_RTS_MCU", "IO9": "MDM_CTS_MCU",
-        "IO7": "RI_MCU", "IO6": "DTR_MCU", "IO4": "PERST_MCU", "IO5": "WDIS_MCU",
-        "IO15": "LED_WWAN_MCU", "IO16": "WAKE_MCU",
+        # Slot signals on the pads facing the slot parts, in the same order (no crossings).
+        # None of these pins is a strapping pin or pulses at power-up (ESP32-S3
+        # datasheet v2.2 table 2-2). IO33-IO37 are free on the N8 (quad flash, no
+        # PSRAM); an R8 module (octal PSRAM) would need other pins.
+        "IO48": "MDM_TX_MCU", "IO47": "MDM_RX_MCU", "IO34": "MDM_RTS_MCU", "IO39": "MDM_CTS_MCU",
+        "IO33": "RI_MCU", "IO41": "DTR_MCU", "IO38": "PERST_MCU", "IO37": "WDIS_MCU",
+        "IO42": "LED_WWAN_MCU", "IO40": "WAKE_MCU",
+        # Spare slot pins through solder jumpers JP1-JP18 (open as delivered).
+        # Ordered so nothing crosses: top-edge pads (IO10..IO1) feed the right-hand
+        # slot pins, left-edge pads (IO12..IO18, IO35/36) the left-hand ones.
+        "IO10": "I2C_SCL_MCU", "IO9": "I2C_SDA_MCU", "IO8": "PETP0_MCU", "IO7": "USIM_PRES_MCU",
+        "IO6": "PCM_CLK_MCU", "IO5": "LED_WPAN_MCU", "IO4": "PCM_DOUT_MCU", "IO2": "PCM_DIN_MCU",
+        "IO1": "PCM_SYNC_MCU",
+        "IO12": "COEX_RX_MCU", "IO13": "COEX_TX_MCU", "IO14": "CLKREQ_MCU", "IO15": "UIM_PWR_MCU",
+        "IO16": "UIM_DATA_MCU", "IO17": "UIM_CLK_MCU", "IO18": "UIM_RST_MCU",
+        "IO35": "UIM_VPP_MCU", "IO36": "RSV19_MCU",
     }, "RF_Module:ESP32-S2-MINI-1", "C2913206")
     c("C1", "100nF", 30.48, 152.4, "+3V3")
     c("C2", "100nF", 38.1, 152.4, "+3V3")
@@ -134,10 +147,16 @@ def build(lib_dir):
     s.text(140, 22, "Mini PCIe card edge (pin functions of the Quectel cards)")
     s.part("J1", "Connector:Bus_PCI_Express_Mini", "mPCIe card edge", 190.5, 88.9, {
         "1": "WAKE_N", "2": "3V3_SLOT", "39": "3V3_SLOT", "41": "3V3_SLOT", "52": "3V3_SLOT",
-        "GND": "GND",
+        "GND": "GND", "MP": "GND",  # MP: the plated screw holes
         "11": "MDM_RX_SLOT", "13": "MDM_TX_SLOT", "23": "MDM_CTS_SLOT", "25": "MDM_RTS_SLOT",
         "17": "RI_SLOT", "31": "DTR_SLOT", "20": "WDIS_SLOT", "22": "PERST_SLOT",
         "36": "USB_SLOT_DN", "38": "USB_SLOT_DP", "42": "LED_WWAN_N",
+        "3": "COEX_RX_SLOT", "5": "COEX_TX_SLOT", "44": "USIM_PRES_SLOT",
+        "30": "I2C_SCL_SLOT", "32": "I2C_SDA_SLOT", "45": "PCM_CLK_SLOT",
+        "47": "PCM_DOUT_SLOT", "49": "PCM_DIN_SLOT", "51": "PCM_SYNC_SLOT",
+        "7": "CLKREQ_SLOT", "8": "UIM_PWR_SLOT", "10": "UIM_DATA_SLOT", "12": "UIM_CLK_SLOT",
+        "14": "UIM_RST_SLOT", "16": "UIM_VPP_SLOT", "19": "RSV19_SLOT", "33": "PETP0_SLOT",
+        "46": "LED_WPAN_SLOT",
     }, "modem-sim:mPCIe_Card_Edge_Full", in_bom=False)
     # Inputs from the host: 1k protection, 10k pull-up to the slot 3.3 V on the
     # control inputs (to the slot rail, so that a host that is off is not fed and
@@ -158,17 +177,14 @@ def build(lib_dir):
     c("C4", "100nF", x + 14 * 7.62, 185.42, "3V3_SLOT")
     c("C12", "10uF", x + 15 * 7.62, 185.42, "3V3_SLOT", fp="Capacitor_SMD:C_0603_1608Metric",
       lcsc="C19702")
-    s.part("J3", "Connector_Generic:Conn_01x06", "Test header", 111.76, 259.08, {
-        "1": "+3V3", "2": "GND", "3": "MDM_TX_SLOT", "4": "MDM_RX_SLOT", "5": "MDM_RTS_SLOT",
-        "6": "MDM_CTS_SLOT",
-    }, "Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical", dnp=True, in_bom=False)
 
     # ------------------------------------------------- slot output buffers
     # Outputs to the host go through buffers supplied from the slot 3.3 V. With
     # the host off, the buffers have no supply and Ioff keeps their outputs off.
     s.text(345, 22, "Slot outputs: no current into a host that is off")
     s.part("U6", "modem-sim:74LVC3G34", "SN74LVC3G34DCTR", 370.84, 45.72, {
-        "1A": "MDM_TX_MCU", "1Y": "MDM_TX_BUF", "2A": "MDM_RTS_MCU", "2Y": "MDM_RTS_BUF",
+        # Channels chosen for the layout: 2Y (pin 5) is above R19, 1Y (pin 7) faces R20.
+        "2A": "MDM_TX_MCU", "2Y": "MDM_TX_BUF", "1A": "MDM_RTS_MCU", "1Y": "MDM_RTS_BUF",
         "3A": "RI_MCU", "3Y": "RI_BUF", "VCC": "3V3_SLOT", "GND": "GND",
     }, "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm", "C139356")
     s.part("U7", "modem-sim:74LVC2G07", "SN74LVC2G07DBVR", 370.84, 76.2, {
@@ -177,16 +193,19 @@ def build(lib_dir):
     }, "Package_TO_SOT_SMD:SOT-23-6", "C37708")
     c("C17", "100nF", 391.16, 45.72, "3V3_SLOT")
     c("C18", "100nF", 391.16, 76.2, "3V3_SLOT")
-    # The open-drain buffer inputs need a defined level while the ESP32 boots.
+    # The buffer inputs need a defined level while the ESP32 boots.
     r("R24", "10k", 347.98, 99.06, "+3V3", "LED_WWAN_MCU")
     r("R25", "10k", 355.6, 99.06, "+3V3", "WAKE_MCU")
+    # The same for U6: its inputs float while the ESP32 is in reset (no internal pulls).
+    r("R26", "10k", 363.22, 99.06, "+3V3", "MDM_TX_MCU")
+    r("R27", "10k", 370.84, 99.06, "+3V3", "MDM_RTS_MCU")
+    r("R28", "10k", 378.46, 99.06, "+3V3", "RI_MCU")
 
     # ------------------------------------------------------------ slot USB
     s.text(262, 22, "Slot USB (phase 2 firmware)")
-    s.part("U4", "Power_Protection:USBLC6-2SC6", "SRV05-4", 279.4, 45.72, {
-        "1": "USB_SLOT_DN", "6": "USB_SLOT_DN", "3": "USB_SLOT_DP", "4": "USB_SLOT_DP",
-        "5": "3V3_SLOT", "2": "GND",
-    }, "Package_TO_SOT_SMD:SOT-23-6", ESD_LCSC)
+    s.part("U4", "Power_Protection:SP0502BAHT", "H5VUT2U", 279.4, 45.72, {
+        "1": "USB_SLOT_DN", "2": "USB_SLOT_DP", "3": "GND",
+    }, "Package_TO_SOT_SMD:SOT-23", ESD_LCSC)
     r("R22", "0R", 314.96, 45.72, "USB_SLOT_DN", "USB_MCU_DN")
     r("R23", "0R", 322.58, 45.72, "USB_SLOT_DP", "USB_MCU_DP")
 
@@ -199,9 +218,9 @@ def build(lib_dir):
     r("R1", "5.1k", 302.26, 101.6, "CC1", "GND")
     r("R2", "5.1k", 309.88, 101.6, "CC2", "GND")
     c("C5", "100nF", 317.5, 101.6, "VBUS")
-    s.part("U5", "Power_Protection:USBLC6-2SC6", "SRV05-4", 345.44, 104.14, {
-        "1": "DBG_DN", "6": "DBG_DN", "3": "DBG_DP", "4": "DBG_DP", "5": "VBUS", "2": "GND",
-    }, "Package_TO_SOT_SMD:SOT-23-6", ESD_LCSC)
+    s.part("U5", "Power_Protection:SP0502BAHT", "H5VUT2U", 345.44, 104.14, {
+        "1": "DBG_DN", "2": "DBG_DP", "3": "GND",
+    }, "Package_TO_SOT_SMD:SOT-23", ESD_LCSC)
     # CP2102 bus-powered (as in the owner's EasyEDA design): REGIN and VBUS on
     # USB VBUS, so the bridge only runs while the debug cable is in. VDD is the
     # internal 3.3 V regulator output. Caps per data sheet section 10, figure 6.
@@ -209,11 +228,41 @@ def build(lib_dir):
     s.part("U2", "modem-sim:CP2102-GM", "CP2102-GMR", 284.48, 172.72, {
         "VDD": "BRIDGE_3V3", "REGIN": "VBUS", "VBUS": "VBUS", "GND": "GND", "EP": "GND",
         "D+": "DBG_DP", "D-": "DBG_DN",
-        "TXD": "DBG_RX", "RXD": "DBG_TX", "~{DTR}": "DBG_DTR", "~{RTS}": "DBG_RTS",
+        "TXD": "DBG_RX_BR", "RXD": "DBG_TX_BR", "~{DTR}": "DBG_DTR", "~{RTS}": "DBG_RTS",
     }, "Package_DFN_QFN:QFN-28-1EP_5x5mm_P0.5mm_EP3.25x3.25mm", "C6568")
     c("C3", "100nF", 317.5, 152.4, "BRIDGE_3V3")
     c("C15", "4.7uF", 317.5, 137.16, "BRIDGE_3V3", fp="Capacitor_SMD:C_0603_1608Metric", lcsc="C19666")
     c("C16", "1uF", 325.12, 137.16, "VBUS", lcsc="C52923")
+    # UART0 to the CP2102 through U8, supplied from the bridge's own 3.3 V. With the
+    # debug cable out, U8 has no supply and Ioff keeps both lines off: the ESP32 TX
+    # (high when idle) cannot partly power the CP2102 through its RXD pin, and a
+    # half-powered CP2102 cannot drive DTR/RTS into the auto-download transistors.
+    # The CP2102 data sheet does not specify its pins without supply.
+    s.part("U8", "modem-sim:74LVC3G34", "SN74LVC3G34DCTR", 345.44, 233.68, {
+        "1A": "DBG_TX", "1Y": "DBG_TX_BR", "2A": "DBG_RX_BR", "2Y": "DBG_RX",
+        "3A": "GND", "VCC": "BRIDGE_3V3", "GND": "GND",
+    }, "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm", "C139356")
+    c("C19", "100nF", 370.84, 233.68, "BRIDGE_3V3")
+
+    # Spare slot pins (Quectel EC25 Mini PCIe names) to ESP32 GPIOs through solder
+    # jumpers, open as delivered: an open jumper connects nothing to the host.
+    # Each jumper is an unfitted 0402 0R (C17168): bridge it with solder, or
+    # clear DNP so that JLCPCB fits the 0R (a carrier-board build).
+    # I2C and PCM are 1.8 V signals on the EC25 (EC25 Mini PCIe HD v2.3, table 22);
+    # the ESP32 is 3.3 V. Close those only where the host side is 3.3 V.
+    s.text(262, 255, "Spare slot pins: solder jumpers, open as delivered")
+    spare = [("JP1", "COEX_RX"), ("JP2", "COEX_TX"), ("JP3", "USIM_PRES"),
+             ("JP4", "I2C_SCL"), ("JP5", "I2C_SDA"), ("JP6", "PCM_CLK"),
+             ("JP7", "PCM_DOUT"), ("JP8", "PCM_DIN"), ("JP9", "PCM_SYNC"),
+             # Standard Mini Card pins the Quectel cards leave reserved, and the SIM pins.
+             ("JP10", "CLKREQ"), ("JP11", "UIM_PWR"), ("JP12", "UIM_DATA"), ("JP13", "UIM_CLK"),
+             ("JP14", "UIM_RST"), ("JP15", "UIM_VPP"), ("JP16", "RSV19"), ("JP17", "PETP0"),
+             ("JP18", "LED_WPAN")]
+    for i, (ref, name) in enumerate(spare):
+        s.part(ref, "Jumper:SolderJumper_2_Open", name, 271.78 + (i % 9) * 12.7, 266.7 + (i // 9) * 12.7,
+               {"1": name + "_SLOT", "2": name + "_MCU"},
+               FP_R, "C17168", dnp=True)  # 0402 pads: close with solder or fit a 0R
+
     # Automatic download circuit
     sot = "Package_TO_SOT_SMD:SOT-23"
     r("R5", "10k", 332.74, 152.4, "DBG_DTR", "Q2_B")
