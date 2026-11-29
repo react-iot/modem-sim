@@ -214,7 +214,7 @@ def build(lib_dir):
     s.part("J2", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", 269.24, 114.3, {
         "VBUS": "VBUS", "GND": "GND", "SHIELD": "GND", "CC1": "CC1", "CC2": "CC2",
         "D+": "DBG_DP", "D-": "DBG_DN",
-    }, "modem-sim:USB_C_Receptacle_ShouHan_TYPE-C_16P_QTWT", "C5187472")
+    }, "modem-sim:USB_C_Receptacle_SH-U262-161N-4BVC11", "C22383468")  # through-hole shell legs
     r("R1", "5.1k", 302.26, 101.6, "CC1", "GND")
     r("R2", "5.1k", 309.88, 101.6, "CC2", "GND")
     c("C5", "100nF", 317.5, 101.6, "VBUS")

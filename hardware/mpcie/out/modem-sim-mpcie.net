@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/srmiles/gDrive/Projects/react-iot/modem-sim/.claude/worktrees/modem-sim-cloud-ee330d/hardware/mpcie/modem-sim-mpcie.kicad_sch")
-		(date "2026-11-29T11:49:46")
+		(date "2026-11-29T13:02:15")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -1287,14 +1287,14 @@
 		(comp
 			(ref "J2")
 			(value "USB-C")
-			(footprint "modem-sim:USB_C_Receptacle_ShouHan_TYPE-C_16P_QTWT")
+			(footprint "modem-sim:USB_C_Receptacle_SH-U262-161N-4BVC11")
 			(datasheet "https://www.usb.org/sites/default/files/documents/usb_type-c.zip")
 			(description "USB 2.0-only 16P Type-C Receptacle connector")
 			(fields
 				(field
-					(name "LCSC") "C5187472")
+					(name "LCSC") "C22383468")
 				(field
-					(name "Footprint") "modem-sim:USB_C_Receptacle_ShouHan_TYPE-C_16P_QTWT")
+					(name "Footprint") "modem-sim:USB_C_Receptacle_SH-U262-161N-4BVC11")
 				(field
 					(name "Datasheet") "https://www.usb.org/sites/default/files/documents/usb_type-c.zip")
 				(field
@@ -1307,7 +1307,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C5187472")
+				(value "C22383468")
 			)
 			(property
 				(name "Sheetname")

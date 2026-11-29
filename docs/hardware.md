@@ -60,9 +60,13 @@ independent of VDD (table 2), but does not say what they do without supply.
 A half-powered bridge can drive DTR and RTS into the automatic download
 transistors and reset the ESP32 or hold it in download mode.
 
-J2 has a project footprint: the KiCad HRO TYPE-C-31-M-12 footprint with the
-outer signal pads moved to the SHOU HAN drawing (centres 6.40 and 4.80 mm
-apart, KiCad has 6.50 and 4.90 mm).
+J2 is the SH-U262-161N-4BVC11 (LCSC C22383468), chosen for its through-hole
+shell: the four plated shell slots make the connector rigid and tie GND through
+all layers. Its footprint is made by `gen_footprint.py` from the KiCad HRO
+TYPE-C-31-M-12 footprint and changed to LCSC's land pattern: outer signal pads
+at 6.40 and 4.80 mm centres (HRO 6.50 and 4.90), signal pads 1.3 mm long (HRO
+1.45), shell slots 0.7 mm wide in 1.2 mm pads about 0.18 mm further forward, and
+Ø0.7 mm locating pegs 0.2 mm further forward.
 
 ## No current into a host that is off
 
@@ -234,6 +238,7 @@ Layout rules:
 | Layers | 4 | 4 |
 | Thickness | 1.0 mm | 0.8 mm |
 | Surface finish | ENIG | ENIG |
+| Solder mask / silkscreen | Blue / white | Blue / white |
 | Gold fingers | Yes, 30 degree chamfer | Yes, 20 degree chamfer |
 | Assembly | Standard PCBA, top side | Standard PCBA, top side |
 
@@ -260,7 +265,7 @@ Basic/Preferred Extended list (lrks.github.io/jlcpcb-economic-parts).
 |---|---|---|
 | Module | U1 ESP32-S3-MINI-1-N8 (C2913206) | Extended (no Basic module) |
 | Debug port | U2 CP2102-GMR (C6568) | Preferred Extended |
-| Debug port | J2 USB-C SHOU HAN TYPE-C 16P QTWT (C5187472) | Extended (the owner's standard connector) |
+| Debug port | J2 USB-C SH-U262-161N-4BVC11 (C22383468), through-hole shell | Extended (the owner's standard connector) |
 | Debug port | U5 H5VUT2U (C20615824) | Preferred Extended |
 | Debug port | Q2, Q3 SS8050 (C2150), SW1, SW2 (C318884) | Basic |
 | Power | U3 TLV75733P (C485517) | Extended. The Basic AMS1117-3.3 has 1.1 V dropout: too little margin after D1 at 4.75 V VBUS. |
@@ -273,7 +278,7 @@ Basic/Preferred Extended list (lrks.github.io/jlcpcb-economic-parts).
 The M.2 card adds three SN74LV1T34DBVR buffers (C100024, Extended), three
 100 nF capacitors and one 100k resistor.
 
-Stock on 2026-11-28: C5187472 133,130, C6568 32,178, C20615824 127,065 (2026-11-29),
+Stock on 2026-11-28: C6568 32,178, C20615824 127,065 (2026-11-29),
 C2290 2,250,418, C139356 4,171, C37708 24,575. Check again when you upload the BOM.
 
 ## KiCad files

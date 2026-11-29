@@ -11427,7 +11427,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "modem-sim:USB_C_Receptacle_ShouHan_TYPE-C_16P_QTWT"
+		(property "Footprint" "modem-sim:USB_C_Receptacle_SH-U262-161N-4BVC11"
 			(at 269.24 114.3 0)
 			(effects
 				(font
@@ -11457,7 +11457,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5187472"
+		(property "LCSC" "C22383468"
 			(at 269.24 114.3 0)
 			(effects
 				(font
